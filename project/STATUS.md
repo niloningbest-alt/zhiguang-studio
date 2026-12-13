@@ -2,9 +2,9 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
-2026-12-13（北京时间） · ZG-DEV-002 · 前序 ZG-DEV-001
+2026-12-13（北京时间） · ZG-DEV-003 · 前序 ZG-DEV-002
 
-D00 已合入 main f3815590c9b71be6aa83f49a1c24af139cea9752。D01 在 dev-d01 冻结 [C1](../contracts/README.md)，合并前验证 4 项单测。独立窗口接班和合并状态下一次回填。下游 D02、D03、D04 从同一 C1 版本独立开工。
+D00 和 D01 已合入 main，C1 起点 e886cf4f3d7eba35f9d9b30ccd2ddecfaf3dfaa6。A02–04 已核，A01 独立复核待登记。D02 本地服务、D03 界面负责人、D04 模拟服务已分派，尚待联调。集成负责人在 dev-d05 先准备工作流引擎和验证脚本，等三项合入后才执行 D05 关口。
 
 ## 本轮边界
 

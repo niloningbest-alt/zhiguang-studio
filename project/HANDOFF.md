@@ -132,3 +132,7 @@ D17 → D18、D19、D21　其中 D19 → D20
 ## ZG-DEV-002 · D01
 
 D00 起点 b325268，交付 f3815590c9b71be6aa83f49a1c24af139cea9752。接口负责人以此为基线在 contracts/ 冻结 C1。node --test project/claim.test.mjs contracts/c1.test.mjs 在 Node 26.13.1 通过 4 项。上游发 C1，接收端拒收 C0、旧基线、漏段、无报价，更新版本后重测通过。服务、界面和离线替身分别读取同一份 examples.json。真实授权、媒体和付费未测。回退至 D00 只保留分工保护。
+
+## ZG-DEV-003 · 分派记录
+
+从 e886cf4f3d7eba35f9d9b30ccd2ddecfaf3dfaa6 派出 ZG-01-2（core/server*.mjs 与 store.mjs）、ZG-01-3（ui/）、ZG-01-4（fixtures/）。各分支见任务表，由集成负责人统一收件、提交、核对版本并整合到 dev-d05。只有集成负责人写 core/engine.mjs、integration/、启动入口和共享文档。隔离测试用临时库。未经验证不覆盖 main，可回退至 C1。没有生产任务或费用。
