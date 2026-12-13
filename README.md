@@ -6,9 +6,17 @@
 
 **[查看最新进度和下一步](project/STATUS.md)** · [查看任务分工](project/tasks.tsv) · [查看验收清单](project/acceptance.tsv)
 
+## 看一眼工作台
+
+[看手机操作视频 · 31 秒](design/v1.2/mobile-demo.mp4)　·　[查看电脑和手机界面](design/README.md)　·　[前端设计规范](design/v1.2/README.md)
+
+[![织光 Studio V1.2 工作台展示版，包含昨日经营、今日进度、协作全景和待审样片](design/v1.2/desktop-home.png)](design/README.md)
+
+图中为模拟数据。要亲自试用，请下载[展示版网页](design/v1.2/index.html)，用浏览器在本地打开。使用说明和其他截图见[设计原型目录](design/README.md)。
+
 ## 换聊天时，复制这一段
 
-> 请通过 GitHub 读取私有仓库 `niloningbest-alt/zhiguang-studio` 的 `main` 最新版本。先读 `AGENTS.md` 和 `project/STATUS.md`，再核对任务表、验收表与未合并的工作。告诉我你读到的版本、已经完成的事、谁在做什么、下一步由谁负责。看不到的写“未核实”。本次先只读汇报，不修改文件。
+> 请通过 GitHub 读取私有仓库 `niloningbest-alt/zhiguang-studio` 的 `main` 最新版本。先读 `AGENTS.md` 和 `project/STATUS.md`，再核对任务表、验收表与未合并的工作。涉及前端时，先看 `design/README.md` 和对应版本的设计规范。告诉我你读到的版本、已经完成的事、谁在做什么、下一步由谁负责。看不到的写“未核实”。本次先只读汇报，不修改文件。
 
 新窗口需要能够访问这个私有仓库。打开同一个 ChatGPT 项目不会自动同步不同窗口的改动。核对时请看同一条提交记录，不能只比较文件名。没有代码经验也可以把上面这段话直接发给接手的助手。
 
@@ -31,9 +39,10 @@
 | --- | --- |
 | 助手如何接手、哪些操作已获授权 | [AI 协作规则](AGENTS.md) |
 | 当前阶段、负责人、阻塞和下一步 | [交接卡](project/STATUS.md) |
+| 展示版网页、截图、图册、手机演示及设计规范 | [设计原型](design/README.md) |
 | 本地运行、角色分工、数据格式和异常恢复 | [架构与接口草案](project/ARCHITECTURE.md) |
 | 每项任务的前置条件、产物、接收方及证据 | [开发任务表](project/tasks.tsv) |
 | 验收情景、预期结果、实测记录 | [验收表](project/acceptance.tsv) |
 | 派工、合并、冲突处理、交接表单 | [跨窗口接力手册](project/HANDOFF.md) |
 
-这里保存团队共享的管理文档。需求原件、演示文件、私人提示词、原片和密钥另行保管。仓库中的示例数据只用于解释预期行为。界面演示、计划和实际验证结果分别记录。
+这里保存团队共享的管理文档和 V1.2 展示版设计资料。需求原件、内部版网页、私人提示词、原片和密钥另行保管。仓库中的示例数据只用于解释预期行为。界面演示、计划和实际验证结果分别记录。
