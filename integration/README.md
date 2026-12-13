@@ -1,4 +1,26 @@
-# G2 本机演练与复测
+# G3 本机演练与复测
+
+[试用步骤与证据](G3-REPORT.md) · [交接](../project/HANDOFF.md) · [C1](../contracts/G3.md)
+
+### Windows 使用
+
+完整解压本轮启动包，双击外层 **Start.cmd**。程序只监听本机 127.0.0.1 的 47831 端口。随包 x64 工具在 app/tools 下，应用启动会检查版本和剪辑工具。**Start.cmd --check** 以临时库和随机端口检查首页后退出。缺少工具时按窗口中文提示补齐。若端口被其他版本占用，先关闭旧窗口。保留启动窗口，停服按 Ctrl+C。双击独立网页只能体验旧模拟流程。
+
+试剪自带样片无需安装、填密钥或另找原片。自有款请使用完整 PNG（上限 32 MiB）和逐段 MP4（每段上限 512 MiB），优先 9∶16。对白须有声，时长与已审分镜各段相差不得超过 100 毫秒。参考图待审或已撤销时先核对素材。导入前确认文件使用权，最终画面、人物、动作、实物和对白由审片人把关。
+
+### 开发者从源码复测
+
+1. 在空的独立工作目录使用 Node.js 24.13+、带 libx264 与 AAC 的 FFmpeg 和 ffprobe。加入 PATH 或配置 FFMPEG_PATH、FFPROBE_PATH。启动脚本也识别 tools 下的本机程序。执行 `node --test`。自动测试无需启动包，临时目录自建测试信号，生图、视频 HTTP 仅访问临时回环服务。
+2. 生成可观看的测试素材需要 Windows 中文 SAPI 语音、FFmpeg、Node 和 @napi-rs/canvas 1.2.1。可在独立父目录安装该模块，在仓库内运行 `node fixtures/atelier/index.mjs fixtures/kit`。脚本只补缺失文件。更换版本先使用新目录，保留原件。两个 PNG 和五个视频不进 Git。语音引擎、字体与编解码器版本可能影响摘要。
+3. 测试机安装 Playwright 和 Chrome。可设 NODE_PATH 和 ZG_CHROME。在 PowerShell 设 `$env:ZG_EVIDENCE='1'` 后依次运行 `node --test`、`node integration/browser.mjs`、`node integration/g2-browser.mjs`、`node integration/portable-check.mjs`、`node integration/g2-browser.mjs --portable`、`node integration/g3-browser.mjs`。最后一步需准备上述合成素材，输出在 test-results/g3。只归档已核对的脱敏文本与截图。
+4. 用 `ffprobe -v error -show_streams test-results/g3/pair-1440-V1.mp4` 核对时长和轨道。用 `ffmpeg -v error -xerror -i test-results/g3/pair-1440-V1.mp4 -f null -` 完整解码。用 `ffmpeg -i test-results/g3/pair-1440-V1.mp4 -vn -af silencedetect=noise=-43dB:d=0.22 -f null -` 另核尾音。按 browser.json 对照原片 ID、切点、退回前后摘要和费用。
+5. Windows 包从干净副本构建。用 PowerShell 7 执行 `./integration/package.ps1 -OutputDirectory ../release -FFmpegRoot ../ffmpeg-9.1-essentials_build`，参数指向含 bin、LICENSE 与 README.txt 的解压目录。默认使用 node.exe 所在目录的 LICENSE。仅打包列明的运行文件和合成样例，目标已存在时拒绝覆盖。复测使用签名有效的 Node.js 26.13.1，以及 [Gyan 构建](https://www.gyan.dev/ffmpeg/builds/) 的 FFmpeg 9.1 essentials，原 ZIP SHA-256 为 `B9BBBB3ACECE000CBEEC994F856649354E52C773807841E78908374B24D658FD`。
+
+### 持久化与回退
+
+仅在隔离目录测试。关闭服务再备份整个 zhiguang-data（含 studio.sqlite、相关日志和 media），该目录位于仓库或启动包 app 的上一层。升级测试将备份副本放在另一套代码旁。旧批次、历史审批及模拟编号保留。重启默认暂停在途任务，先查已有回执，未知时继续保留预留，不重复提交。回退时将 b2c6e07 和升级前冷备放进新的独立目录。不要把新库交给旧程序、把原库覆盖为演练数据或提交数据库与素材。独立网页 IndexedDB 不与服务互迁。
+
+## G2 本机演练与复测
 
 [完整体验步骤、截图及测试报告](G2-REPORT.md) · [项目状态](../project/STATUS.md)
 
@@ -6,11 +28,11 @@
 
 ### 维护者复现
 
-使用独立目录和临时库。保持工作区不含私人资料，使用 Node 24.13+。测试机提供 Playwright 和 Chrome，可分别用 NODE_PATH 和 ZG_CHROME 配置。程序运行无第三方依赖。
+使用独立目录和临时库。保持工作区不含私人资料，使用 Node 24.13+。测试机提供 Playwright 和 Chrome，可分别用 NODE_PATH 和 ZG_CHROME 配置。G2 模拟流程无第三方运行依赖。
 
 1. 运行 node --test 进行 G1 与 G2 全量测试，或 node --test integration/g2.test.mjs 单独重放 G2。模拟中会临时创建 SQLite 并验证重启。
 2. 运行 node integration/browser.mjs 复核 G1。运行 node integration/g2-browser.mjs 复核 G2 页面与操作。
-3. 运行 node integration/portable-check.mjs 构建网页并重放原流程，再运行 node integration/g2-browser.mjs --portable 复核新流程。运行 node integration/portable.mjs 可单独构建仓库旁的 Zhiguang-Studio-G2.html。
+3. 运行 node integration/portable-check.mjs 构建网页并重放原流程，再运行 node integration/g2-browser.mjs --portable 复核新流程。运行 node integration/portable.mjs 可单独构建仓库旁的 Zhiguang-Studio-G3.html（原 G2 版本输出名保留在旧提交）。
 4. 需保存测试材料时，仅在测试进程设置 ZG_EVIDENCE=1。新用例和浏览器脚本把脱敏结果写入 test-results/g2/，G1 脚本仍写 integration/ 下的忽略路径。归档时先审查内容，按候选提交另存。禁止提交本机工作数据。
 
 ### 数据与回退

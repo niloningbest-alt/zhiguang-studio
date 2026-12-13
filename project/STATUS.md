@@ -2,7 +2,15 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
-## ZG-DEV-013 · D13 集成中
+## ZG-DEV-014 · D10–D13 交付
+
+2026-12-13 北京时间 · **D00–D13 已合入 main，G3 本机联调通过，平台与业务验收待核实。** [程序 5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7) · [证据 5115697](https://github.com/niloningbest-alt/zhiguang-studio/commit/5115697d00490f2a72819362e58c0e9d9b4c1afb) · [试用与测试](../integration/G3-REPORT.md)
+
+- 三方先跑 [0a5d378](https://github.com/niloningbest-alt/zhiguang-studio/commit/0a5d3782c022bc6d1354dbe381c371360262f655) 同一正反样例，再分别在 dev-d10、dev-d11、dev-d12 开发。合流到 dev-d13，由集成负责人统一复测。四项均已交回，无在途开发。保留分支和 G2 恢复点 b2c6e07。
+- 基线 42 项通过。候选 73 项全部通过。A01–14 回归，A15–20、A30 逐项留证。按交接手册 G3 关口标“仅模拟通过”。另已实测本机真实文件、两档宽度播放与下载、退回重审、并发预算、丢回执与暂停恢复。21 秒、11 秒、18 秒及 21 秒修订均可解码。独立 HTML 仅演练。
+- 实扣 0。真实接口、账单、价格、真人连续性、口型与手机真机未验证。本次未取得 V1.3 原件，依最新指令与仓库记录执行。未开展 D14 及以后任务。下一步为用户试用与业务复核。未来实际调用需另列范围与费用后获授权。
+
+## 历史记录 ZG-DEV-013 · D13 集成中
 
 D10–D12 已依次合入 dev-d13，三分支合流点 ecc6cb6。负责人接入服务、创作台、全景及审片，初轮浏览器已实际下载合成样片。尚未合入 main。以任务表和后续同版记录为准，付费、真实平台及发布仍关闭。
 

@@ -184,3 +184,19 @@ D06、D07、D08 已合并至 dev-d09。由集成负责人独占共享文件及 i
 2. 新授权覆盖 D10–13 时，先在隔离目录复跑 G2。以 A14 证据中的 approved_story、quote.charges、分段引用和旧任务冻结为输入。由集成负责人约定请求意图、素材登记和真实文件校验格式，沿用账号、批次、款式、作品、修订和段号。
 3. D10 本地服务负责预算预留、暂停与恢复。D11 生成适配负责乱序回执、本机落盘和素材绑定。D12 剪辑负责人按已登记素材和实际音轨交接单段或双段样片。各自在新分支开发。D13 集成人在同一候选串联 A15–20、A30，回归 A01–14。未另获许可时只用合成或已授权的本地样本，不发真实请求。
 4. 回退到 G2 使用 2e82bf3 或之后仅补资料的主线，配套使用该版冷备。G1 恢复点为 591dddf。服务停止后在新目录恢复，避免覆盖当前库。现有模拟媒体编号不能冒充可读可剪的本地视频。
+
+## ZG-DEV-012 · 三方交接与开工
+
+2026-12-13，从 ZG-DEV-011 的 [b2c6e07](https://github.com/niloningbest-alt/zhiguang-studio/commit/b2c6e07588a7a607805357c3ebcd9d92d7284cd5) 开始。对照 98 个文件的远端 Git 树、dev-d00 至 dev-d09、开放 PR 和任务归属，在独立目录复跑 42 项及 G2 浏览器演练。未覆盖既有工作目录和用户资料。V1.3 原件本次不可见。按本轮授权与现有项目记录实施。三位负责人在 [0a5d378](https://github.com/niloningbest-alt/zhiguang-studio/commit/0a5d3782c022bc6d1354dbe381c371360262f655) 对同一 A14 正例和错款、无本机原件反例分别执行合同测试，确认后按 ZG-03-10、11、12 分支开发。集成负责人独占共享文件。
+
+## ZG-DEV-013 · 合流与恢复
+
+dev-d10 [28c1945](https://github.com/niloningbest-alt/zhiguang-studio/commit/28c19458daf10f7b855bdd19777fd81d5ec6e460)、dev-d11 [8116b18](https://github.com/niloningbest-alt/zhiguang-studio/commit/8116b18f6f9448e459d4998332d415188c0fb8b0)、dev-d12 [0ae6d36](https://github.com/niloningbest-alt/zhiguang-studio/commit/0ae6d36d8244322c8f3f8fb07ed283177e422d19) 依次合入 dev-d13。合流点 ecc6cb6，ZG-03-13 接入同版服务、创作台、全景与审片。集成存档 cba16c3。修正回执未知被误分为读写故障、单段返修构图及 Windows 启动脚本换行。历史演练和本机新路径分开交付。
+
+## ZG-DEV-014 · 第三轮交付
+
+2026-12-13，前序 ZG-DEV-013。程序 [5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7)、证据 [5115697](https://github.com/niloningbest-alt/zhiguang-studio/commit/5115697d00490f2a72819362e58c0e9d9b4c1afb) 和本次文档随 dev-d13 非强制快进合入 main。交付分支保留。D10–13 已交回。交接人、起始提交及证据按 [任务表](tasks.tsv) 与 [验收表](acceptance.tsv) 追溯。[本轮复测报告](../integration/G3-REPORT.md) 包含四份可下载样片的摘要和 Windows 包核验。新窗口应重新读取 GitHub 最新主线、分支和开放 PR。
+
+- 73 项通过。A01–14 回归，A15–20、A30 按离线关口记录。真实本机文件另列实测。中文合成对白接静音展示、单段、无人双段、退回重审均已用 Chrome 的手机和电脑宽度播放下载。实际用户体验与真人素材效果待验收。
+- G3 本机通过创作台核价，示例只用合成素材。自选款先审 PNG 再逐段导入 MP4。只处理首条和返修，旧编号不可当原件。独立 HTML 只演练。暂停重启不得自动发请求，未知回执先核对原单或账单。回退到 b2c6e07 与对应停服冷备，另起目录，不覆盖当前库与媒体。
+- 本次未登录、调用付费接口、产生实际扣费或发布。天悦异步映射仅经回环模拟服务验证，真实目录、Seedance 2.5 可用性和价格、账单及素材传递待核实。下一次真实试验前须另列模型、次数、时长、费用上限、发送范围并取得明确授权，密钥只经本机安全配置。授权止于 D13。

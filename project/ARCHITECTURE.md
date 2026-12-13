@@ -2,6 +2,16 @@
 
 [项目进度](STATUS.md) · [开发任务](tasks.tsv) · [验收场景](acceptance.tsv) · [接力手册](HANDOFF.md)
 
+## G3 本机文件路径
+
+[第三轮同版验证](../integration/G3-REPORT.md) · [C1 文件与预算](../contracts/G3.md) · [复测和回退](../integration/README.md)
+
+- 创作台复用 catalog、planning 与目录报价。core/originals.mjs 在确认后核验已审记录、素材审核状态与摘要、冻结的型号参数及每项报价。合成测试素材仅用于示例，不能作为商品证据。旧预览可继续演练，实际制作要求原件。
+- core/media-http.mjs 只从当前本机会话接收二进制文件与 C1 意图。core/store.mjs 用 SQLite 写事务一并保存预算、任务、批准、回执、素材元数据和事件。大文件在数据库旁的 media 目录。临时库使用单独的媒体目录，关闭后清理。
+- core/production.mjs 以范围为单位领取任务。预留及发送意图先提交，再进行异步文件处理。暂停阻止新派发，已提交结果仍可落库。重启不会调度，未能核对的任务保留预留。实际流程由文件与回执推进，界面按事件序号同步。
+- adapters/media 先完整落盘与验证。编辑端 editing/index.mjs 从 EditReady 和已绑定的资产直接读取文件，检查后按分镜顺序剪辑。CutReady 交原审片室，由人按成片版本决定。UI 使用原生 video 和 HTTP Range，旧审片与审批历史并存。
+- 天悦异步协议只使用回环模拟服务，实际端点固定关闭。示例的画面来自本机合成素材，自有原片送剪不发生成请求。仅覆盖首条样片及其重审。外部授权、实物判断和正式发布均未执行。
+
 ## G2 已落地的范围
 
 [第二轮联调](../integration/G2-REPORT.md) · [C1 补充](../contracts/README.md)
