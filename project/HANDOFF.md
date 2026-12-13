@@ -140,3 +140,7 @@ D00 起点 b325268，交付 f3815590c9b71be6aa83f49a1c24af139cea9752。接口负
 ## ZG-DEV-004 · D04 交付与引擎联测
 
 模拟服务分支 dev-d04 的 fixtures/ 在 Node 26.13.1 已接入 core/engine.mjs。node --test fixtures/mock.test.mjs core/engine.test.mjs 通过 10 项。覆盖乱序、重发、缺片、错误绑定、退回、抽查、放行与分批领取。回退至 6683677 可恢复派工状态。下一步接入 SQLite 和界面，在临时数据库联测。
+
+## ZG-DEV-005 · D02 服务自测与交接
+
+core/server.mjs、store.mjs、server.test.mjs（Node 26.13.1），同源校验、并发重发、重启回放、注入审计失败回滚四项通过。通过独立临时数据库验证两款下单及撤回，脚本与完整证据随 D05 候选版交付。启动工具为 Start.cmd，服务仅监听回环地址。UI 和 D05 尚未合入。若需回退 D02，集成前版本 918b044 仅支持内存演练。
