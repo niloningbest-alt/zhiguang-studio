@@ -1,0 +1,38 @@
+Windows x64 | 5e86225 | Node 26.13.1 + FFmpeg 9.1
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25084.4734
+
+Windows x64 | 5e86225 | Node 24.22.3 + FFmpeg 7.1.1
+ℹ tests 73
+ℹ suites 0
+ℹ pass 66
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21487.2777
+✖ A16 · 10+11 秒按清单剪辑，实测画面切点、音频尾部及展示段静音 (6837.937ms)
+✖ A16 · 单段 11 秒展示独立成片，去除原声，不加开头或字幕轨 (1518.281ms)
+✖ D13 · 单段只重做指定镜头，重审新文件，不补开场 (5271.5036ms)
+✖ A30 · 实际工作台剪辑拒收不新增视频请求，修好后只重新领取剪辑 (3780.1918ms)
+✖ D13 · 自选原图需审核，原片校验与 SQLite 重启、Range、下载及零模型费 (2678.9316ms)
+✖ D13 · 第 2 段先回，暂停中仍接收，重启不发，第一段失败后保留第二段且只计一次 (3550.9293ms)
+✖ D13 · A14 已审分镜经 D11 逆序登记，D12 对 A30 异常逐项拒收且无队列变化 (2804.7555ms)
+
+Windows x64 | b60a03e | Node 26.13.1 + FFmpeg 9.1 (first run)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 82
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79283.6801
+    [cause]: Error: connect ETIMEDOUT 127.0.0.1
+Follow-up: core/server.test.mjs 4/4, then 83/83. No changes.

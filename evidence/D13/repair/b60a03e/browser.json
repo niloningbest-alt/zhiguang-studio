@@ -1,0 +1,1090 @@
+{
+  "chrome": "158.0.8127.108",
+  "mode": "SQLite :memory:",
+  "files": "local-mp4",
+  "platform": "offline",
+  "fees": "simulated",
+  "layouts": [
+    {
+      "width": 390,
+      "name": "create-390",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "queue-390",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "pair-390-V1",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "pair-390-V2",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "network-390",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "ledger-390",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "single-390-V1",
+      "excess": 0
+    },
+    {
+      "width": 390,
+      "name": "silent-390-V1",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "create-1440",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "queue-1440",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "pair-1440-V1",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "pair-1440-V2",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "network-1440",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "ledger-1440",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "single-1440-V1",
+      "excess": 0
+    },
+    {
+      "width": 1440,
+      "name": "silent-1440-V1",
+      "excess": 0
+    }
+  ],
+  "samples": [
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-ea1b3ccf-8683-402f-9211-de91ced5ed0b",
+          "start_ms": 0,
+          "end_ms": 10000,
+          "source_duration_ms": 10000,
+          "audio": "dialogue"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-6292e38a-517a-43a1-870c-5d558cd755ec",
+          "start_ms": 10000,
+          "end_ms": 21000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 525
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "dialogue",
+            "source_has_audio": true,
+            "measured_from_ms": 0,
+            "peak": 14441,
+            "last_signal_ms": 8616,
+            "source_last_signal_ms": 8616
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 10022,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 10000,
+            "before_action": "转向镜头，展示灰色无袖背心的完整外观",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-4",
+              "REF-5"
+            ],
+            [
+              "REF-4",
+              "REF-5"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "核对出镜人物、穿搭和动作",
+          "试听对白原声、尾音并核对口型",
+          "在 10000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-6292e38a-517a-43a1-870c-5d558cd755ec",
+          "source": "offline"
+        },
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-ea1b3ccf-8683-402f-9211-de91ced5ed0b",
+          "source": "offline"
+        }
+      ],
+      "width": 390,
+      "kit": "pair",
+      "revision": 1,
+      "batch_id": "B-1002",
+      "work_id": "W-1002-01-001",
+      "cut_asset_id": "CUT-91293403-064f-45e5-9dfe-6376e70456d6",
+      "approval": {
+        "command_id": "3984743c-0221-4906-a64a-6c1195beb376",
+        "approved_at": "2026-12-13T12:44:40.058Z",
+        "amount_minor": 228
+      },
+      "simulated_minor": 228,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0",
+        "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+      ],
+      "player": {
+        "duration": 21,
+        "currentTime": 0.326107,
+        "controls": true,
+        "width": 720,
+        "height": 1280,
+        "draggedTo": 15.96,
+        "segmentStart": 10
+      },
+      "download": {
+        "name": "pair-390-V1.mp4",
+        "header": "ftyp",
+        "bytes": 10752852,
+        "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-ea1b3ccf-8683-402f-9211-de91ced5ed0b",
+          "start_ms": 0,
+          "end_ms": 10000,
+          "source_duration_ms": 10000,
+          "audio": "dialogue"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-52eb6725-5056-46f0-aae4-b3be66a575d9",
+          "start_ms": 10000,
+          "end_ms": 21000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 525
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "dialogue",
+            "source_has_audio": true,
+            "measured_from_ms": 0,
+            "peak": 14441,
+            "last_signal_ms": 8616,
+            "source_last_signal_ms": 8616
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 10022,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 10000,
+            "before_action": "转向镜头，展示灰色无袖背心的完整外观",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-4",
+              "REF-5"
+            ],
+            [
+              "REF-4",
+              "REF-5"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "核对出镜人物、穿搭和动作",
+          "试听对白原声、尾音并核对口型",
+          "在 10000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-ea1b3ccf-8683-402f-9211-de91ced5ed0b",
+          "source": "offline",
+          "reused_from_revision": 1
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-52eb6725-5056-46f0-aae4-b3be66a575d9",
+          "source": "offline"
+        }
+      ],
+      "width": 390,
+      "kit": "pair",
+      "revision": 2,
+      "batch_id": "B-1002",
+      "work_id": "W-1002-01-001",
+      "cut_asset_id": "CUT-c5941591-469f-48f3-adb5-e79200c5a682",
+      "approval": {
+        "command_id": "3984743c-0221-4906-a64a-6c1195beb376",
+        "approved_at": "2026-12-13T12:44:40.058Z",
+        "amount_minor": 228
+      },
+      "simulated_minor": 94,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0",
+        "6f5c2a79b55634b03c8e8855cdb850f1a5dd1e43dc4e6cb1e208a0aa65da6b6f"
+      ],
+      "player": {
+        "duration": 21,
+        "currentTime": 0.311106,
+        "controls": true,
+        "width": 720,
+        "height": 1280,
+        "draggedTo": 15.96,
+        "segmentStart": 10
+      },
+      "download": {
+        "name": "pair-390-V2.mp4",
+        "header": "ftyp",
+        "bytes": 10734879,
+        "sha256": "8594b1dcd2efad237876d5f91ef7f495c5312682bf68441dc3bffbec38736f3f"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-b83b829a-ae13-4b53-98ec-d63ee237db44",
+          "start_ms": 0,
+          "end_ms": 11000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 275
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 0,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-6"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-b83b829a-ae13-4b53-98ec-d63ee237db44",
+          "source": "offline"
+        }
+      ],
+      "width": 390,
+      "kit": "single",
+      "revision": 1,
+      "batch_id": "B-1003",
+      "work_id": "W-1003-01-001",
+      "cut_asset_id": "CUT-964f382b-a2ee-4054-81c9-f3c669a86cc4",
+      "approval": {
+        "command_id": "cabed34f-852a-4985-b44d-d2b2f878087a",
+        "approved_at": "2026-12-13T12:45:05.241Z",
+        "amount_minor": 138
+      },
+      "simulated_minor": 138,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d"
+      ],
+      "player": {
+        "duration": 11,
+        "currentTime": 0.3139,
+        "controls": true,
+        "width": 720,
+        "height": 1280
+      },
+      "download": {
+        "name": "single-390-V1.mp4",
+        "header": "ftyp",
+        "bytes": 5878149,
+        "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-82dd3724-ee7e-4d9b-9c7b-6b5d1a4a6841",
+          "start_ms": 0,
+          "end_ms": 7000,
+          "source_duration_ms": 7000,
+          "audio": "mute"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-7f3e1c3d-e63a-4e79-94f6-493a2c991eeb",
+          "start_ms": 7000,
+          "end_ms": 18000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 450
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 0,
+            "peak": 0,
+            "last_signal_ms": null
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 7000,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 7000,
+            "before_action": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-7"
+            ],
+            [
+              "REF-7"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "在 7000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-7f3e1c3d-e63a-4e79-94f6-493a2c991eeb",
+          "source": "offline"
+        },
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-82dd3724-ee7e-4d9b-9c7b-6b5d1a4a6841",
+          "source": "offline"
+        }
+      ],
+      "width": 390,
+      "kit": "silent",
+      "revision": 1,
+      "batch_id": "B-1004",
+      "work_id": "W-1004-01-001",
+      "cut_asset_id": "CUT-a2a5b2f1-fd33-430e-b71b-655cdbdba9ce",
+      "approval": {
+        "command_id": "0c791181-3a27-43d9-9c4e-405db13b998c",
+        "approved_at": "2026-12-13T12:45:11.424Z",
+        "amount_minor": 268
+      },
+      "simulated_minor": 268,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "1457d5f6504fe3c5294cc99d652df3688e7cea31d3721201fef28833d6c6fe20",
+        "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d"
+      ],
+      "player": {
+        "duration": 18,
+        "currentTime": 0.3189,
+        "controls": true,
+        "width": 720,
+        "height": 1280
+      },
+      "download": {
+        "name": "silent-390-V1.mp4",
+        "header": "ftyp",
+        "bytes": 8888883,
+        "sha256": "27498698bf1cd19c6c3323b88c897b956d3e22927b92953765b208d56132c5c5"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-87d38099-0c83-470a-8d06-db7c01485650",
+          "start_ms": 0,
+          "end_ms": 10000,
+          "source_duration_ms": 10000,
+          "audio": "dialogue"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c9174983-3628-455c-9b13-a19bf2b600d1",
+          "start_ms": 10000,
+          "end_ms": 21000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 525
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "dialogue",
+            "source_has_audio": true,
+            "measured_from_ms": 0,
+            "peak": 14441,
+            "last_signal_ms": 8616,
+            "source_last_signal_ms": 8616
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 10022,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 10000,
+            "before_action": "转向镜头，展示灰色无袖背心的完整外观",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-4",
+              "REF-5"
+            ],
+            [
+              "REF-4",
+              "REF-5"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "核对出镜人物、穿搭和动作",
+          "试听对白原声、尾音并核对口型",
+          "在 10000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c9174983-3628-455c-9b13-a19bf2b600d1",
+          "source": "offline"
+        },
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-87d38099-0c83-470a-8d06-db7c01485650",
+          "source": "offline"
+        }
+      ],
+      "width": 1440,
+      "kit": "pair",
+      "revision": 1,
+      "batch_id": "B-1002",
+      "work_id": "W-1002-01-001",
+      "cut_asset_id": "CUT-c49dea0b-b91a-49c9-a4a5-b6b5f3e3c0ec",
+      "approval": {
+        "command_id": "8165a2fa-f8fd-4db7-bec3-49440e97e35d",
+        "approved_at": "2026-12-13T12:45:20.461Z",
+        "amount_minor": 228
+      },
+      "simulated_minor": 228,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0",
+        "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+      ],
+      "player": {
+        "duration": 21,
+        "currentTime": 0.312342,
+        "controls": true,
+        "width": 720,
+        "height": 1280,
+        "draggedTo": 15.87,
+        "segmentStart": 10
+      },
+      "download": {
+        "name": "pair-1440-V1.mp4",
+        "header": "ftyp",
+        "bytes": 10752852,
+        "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-87d38099-0c83-470a-8d06-db7c01485650",
+          "start_ms": 0,
+          "end_ms": 10000,
+          "source_duration_ms": 10000,
+          "audio": "dialogue"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-d6116fec-0180-4102-acf4-4678e5179151",
+          "start_ms": 10000,
+          "end_ms": 21000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 525
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "dialogue",
+            "source_has_audio": true,
+            "measured_from_ms": 0,
+            "peak": 14441,
+            "last_signal_ms": 8616,
+            "source_last_signal_ms": 8616
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 10022,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 10000,
+            "before_action": "转向镜头，展示灰色无袖背心的完整外观",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-4",
+              "REF-5"
+            ],
+            [
+              "REF-4",
+              "REF-5"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "核对出镜人物、穿搭和动作",
+          "试听对白原声、尾音并核对口型",
+          "在 10000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-87d38099-0c83-470a-8d06-db7c01485650",
+          "source": "offline",
+          "reused_from_revision": 1
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-d6116fec-0180-4102-acf4-4678e5179151",
+          "source": "offline"
+        }
+      ],
+      "width": 1440,
+      "kit": "pair",
+      "revision": 2,
+      "batch_id": "B-1002",
+      "work_id": "W-1002-01-001",
+      "cut_asset_id": "CUT-a38070e3-9c2c-4201-8e33-a5bb558e7a0c",
+      "approval": {
+        "command_id": "8165a2fa-f8fd-4db7-bec3-49440e97e35d",
+        "approved_at": "2026-12-13T12:45:20.461Z",
+        "amount_minor": 228
+      },
+      "simulated_minor": 94,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0",
+        "6f5c2a79b55634b03c8e8855cdb850f1a5dd1e43dc4e6cb1e208a0aa65da6b6f"
+      ],
+      "player": {
+        "duration": 21,
+        "currentTime": 0.314088,
+        "controls": true,
+        "width": 720,
+        "height": 1280,
+        "draggedTo": 15.87,
+        "segmentStart": 10
+      },
+      "download": {
+        "name": "pair-1440-V2.mp4",
+        "header": "ftyp",
+        "bytes": 10734879,
+        "sha256": "8594b1dcd2efad237876d5f91ef7f495c5312682bf68441dc3bffbec38736f3f"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-5e131293-5578-4044-b2ee-29bed7dbce52",
+          "start_ms": 0,
+          "end_ms": 11000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 275
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 0,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-6"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-5e131293-5578-4044-b2ee-29bed7dbce52",
+          "source": "offline"
+        }
+      ],
+      "width": 1440,
+      "kit": "single",
+      "revision": 1,
+      "batch_id": "B-1003",
+      "work_id": "W-1003-01-001",
+      "cut_asset_id": "CUT-94dc7a41-b165-40a9-9436-50afe2842a62",
+      "approval": {
+        "command_id": "16666fa4-28d4-4c27-8b5b-38747640504f",
+        "approved_at": "2026-12-13T12:45:46.641Z",
+        "amount_minor": 138
+      },
+      "simulated_minor": 138,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d"
+      ],
+      "player": {
+        "duration": 11,
+        "currentTime": 0.3155,
+        "controls": true,
+        "width": 720,
+        "height": 1280
+      },
+      "download": {
+        "name": "single-1440-V1.mp4",
+        "header": "ftyp",
+        "bytes": 5878149,
+        "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518"
+      }
+    },
+    {
+      "timeline": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-7bf07334-223b-448e-958b-703dc052164f",
+          "start_ms": 0,
+          "end_ms": 7000,
+          "source_duration_ms": 7000,
+          "audio": "mute"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-2ec7ea8f-be83-486a-b8ec-e6266c00df30",
+          "start_ms": 7000,
+          "end_ms": 18000,
+          "source_duration_ms": 11000,
+          "audio": "mute"
+        }
+      ],
+      "checks": {
+        "video": {
+          "width": 720,
+          "height": 1280,
+          "fps": 25,
+          "codec": "h264",
+          "frames": 450
+        },
+        "audio": [
+          {
+            "segment_no": 1,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 0,
+            "peak": 0,
+            "last_signal_ms": null
+          },
+          {
+            "segment_no": 2,
+            "mode": "mute",
+            "source_has_audio": false,
+            "measured_from_ms": 7000,
+            "peak": 0,
+            "last_signal_ms": null
+          }
+        ],
+        "cuts": [
+          {
+            "at_ms": 7000,
+            "before_action": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+            "after_action": "沿轮廓平移"
+          }
+        ],
+        "continuity": {
+          "sku_id": "VEST-GRAY",
+          "reference_ids": [
+            [
+              "REF-7"
+            ],
+            [
+              "REF-7"
+            ]
+          ]
+        },
+        "manual_review": [
+          "对照实物核对样片款式、颜色及服饰细节",
+          "在 7000 毫秒切点核对动作衔接与声音过渡"
+        ]
+      },
+      "references": [
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-2ec7ea8f-be83-486a-b8ec-e6266c00df30",
+          "source": "offline"
+        },
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-7bf07334-223b-448e-958b-703dc052164f",
+          "source": "offline"
+        }
+      ],
+      "width": 1440,
+      "kit": "silent",
+      "revision": 1,
+      "batch_id": "B-1004",
+      "work_id": "W-1004-01-001",
+      "cut_asset_id": "CUT-8e19bc0c-ab49-4000-8e62-bbb084a4175f",
+      "approval": {
+        "command_id": "0f169c37-4317-4d26-a95c-207036d78d75",
+        "approved_at": "2026-12-13T12:45:55.724Z",
+        "amount_minor": 268
+      },
+      "simulated_minor": 268,
+      "charged_minor": 0,
+      "raw_sha256": [
+        "1457d5f6504fe3c5294cc99d652df3688e7cea31d3721201fef28833d6c6fe20",
+        "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d"
+      ],
+      "player": {
+        "duration": 18,
+        "currentTime": 0.3154,
+        "controls": true,
+        "width": 720,
+        "height": 1280
+      },
+      "download": {
+        "name": "silent-1440-V1.mp4",
+        "header": "ftyp",
+        "bytes": 8888883,
+        "sha256": "27498698bf1cd19c6c3323b88c897b956d3e22927b92953765b208d56132c5c5"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "width": 390,
+      "checks": [
+        {
+          "at": 0,
+          "value": "0",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 2.123456,
+          "value": "2.123",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 9.9994,
+          "value": "9.999",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 10,
+          "value": "10",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 10.0006,
+          "value": "10.001",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 20.9998,
+          "value": "20.999",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 21,
+          "value": "20.999",
+          "valid": true,
+          "max": "20.999"
+        }
+      ],
+      "mark": {
+        "playing": true,
+        "actual": 10.272763,
+        "valid": true,
+        "value": "10.273"
+      },
+      "by_sku": 322,
+      "by_role": 322,
+      "saved_minor": 134,
+      "decisions": [
+        {
+          "decision_id": "D-2f953538-d656-4525-b317-c51f2153f6fc",
+          "decision": "return",
+          "revision": 1,
+          "cut_asset_id": "CUT-91293403-064f-45e5-9dfe-6376e70456d6",
+          "at_ms": 10273
+        },
+        {
+          "decision_id": "D-489b247e-b8f0-4372-8185-8ee9c1026f9a",
+          "decision": "approve",
+          "revision": 2,
+          "cut_asset_id": "CUT-c5941591-469f-48f3-adb5-e79200c5a682"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "at": 0,
+          "value": "0",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 2.123456,
+          "value": "2.123",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 9.9994,
+          "value": "9.999",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 10,
+          "value": "10",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 10.0006,
+          "value": "10.001",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 20.9998,
+          "value": "20.999",
+          "valid": true,
+          "max": "20.999"
+        },
+        {
+          "at": 21,
+          "value": "20.999",
+          "valid": true,
+          "max": "20.999"
+        }
+      ],
+      "mark": {
+        "playing": true,
+        "actual": 10.267069,
+        "valid": true,
+        "value": "10.267"
+      },
+      "by_sku": 322,
+      "by_role": 322,
+      "saved_minor": 134,
+      "decisions": [
+        {
+          "decision_id": "D-a097ce08-edfa-4f2b-8979-f78d24b3ed80",
+          "decision": "return",
+          "revision": 1,
+          "cut_asset_id": "CUT-c49dea0b-b91a-49c9-a4a5-b6b5f3e3c0ec",
+          "at_ms": 10267
+        },
+        {
+          "decision_id": "D-0bc01c0e-ceb9-4284-a6f0-c6ea6338a464",
+          "decision": "approve",
+          "revision": 2,
+          "cut_asset_id": "CUT-a38070e3-9c2c-4201-8e33-a5bb558e7a0c"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

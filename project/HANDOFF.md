@@ -206,3 +206,9 @@ dev-d10 [28c1945](https://github.com/niloningbest-alt/zhiguang-studio/commit/28c
 2026-12-13，上一主线 [929e28a](https://github.com/niloningbest-alt/zhiguang-studio/commit/929e28a885984643ff045ca118424dc81de0317b) 远端读回树为 aead00547ec2b4c0d7ff99aa8ae90147e638cd6b，146 项。额外抽取 15 个关键文件逐一匹配，干净副本复跑 73 项全通过。195 MB 完整包两次在线传输超时，保留完整构建与测试记录，实际在线交付 Zhiguang-Studio-G3-QuickStart.zip 与四条完整包实测的 MP4。轻量启动只在首次缺少工具时取 Node.js、FFmpeg 与 ffprobe，摘要锁定，未访问任何模型接口。安装后再启动不需要联网。
 
 本次补充只包含发行脚本、使用说明、脱敏记录与交接。运行代码仍是 [5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7)，G3 适用范围及数据回退办法不变。[独立复测结果](../evidence/D13/A16/5a2d7b2/quick.json) 与 [准备方法](../integration/quick/README.md) 分开保留。由集成负责人在 dev-d13 上继续同一任务，非强制快进后保留分支。下次开工先核对最新远端、授权及未决账单，未开启 D14。
+
+## ZG-DEV-016 · 第三轮复查修复，未合入主线
+
+2026-12-13，集成负责人独立接手 ZG-03-F01。核对的主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 与 ZG-DEV-015 一致。保留旧分支、交付和本机数据。新成果仅在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review)，代码和回归脚本见 [b60a03e](https://github.com/niloningbest-alt/zhiguang-studio/commit/b60a03ede6965e7309f42db2278485916a47d622)。文档和证据另存后续提交。[本轮差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/5e8622523cab403acacbca9df8917d032d350820...fix/g3-recovery-review) · [完整复测](../integration/G3-REPAIR.md) · [兼容说明](../contracts/G3.md)
+
+重启不触发生成。待核对时，先从制作中心按原任务核对。查不到的预留继续保留，禁止人工补发或删账。有效调价只对未完成项重新核价、审批，允许撤销未派发项。试用版与旧版请分目录，停止运行后整套备份，需要回退就恢复配对目录。下次先核对分支是否已有后续成果与开放请求，再按新授权处理。未获合并、真实调用、发布或 D14 的本次授权。

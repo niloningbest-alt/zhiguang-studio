@@ -1,0 +1,22 @@
+{
+  "reason": {
+    "code": "SEGMENT_SET_INVALID",
+    "segment_no": 2,
+    "message": "请核对第 2 段，缺片、重号或乱序"
+  },
+  "before": [
+    "W-1002-01-001-V1-video-1",
+    "W-1002-01-001-V1-video-2"
+  ],
+  "after": [
+    "W-1002-01-001-V1-video-1",
+    "W-1002-01-001-V1-video-2"
+  ],
+  "reused": [
+    "RAW-065c4750-5c8f-4bf5-91e7-807775497805",
+    "RAW-765da5ee-20b4-489d-8c89-2c486bbb4161"
+  ],
+  "new_edit_jobs": 1,
+  "real_delta_minor": 0,
+  "simulation_delta_minor": 4
+}

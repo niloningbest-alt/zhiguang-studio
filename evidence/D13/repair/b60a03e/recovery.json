@@ -1,0 +1,312 @@
+{
+  "calls": [
+    2,
+    1,
+    1
+  ],
+  "timeline": [
+    {
+      "segment_no": 1,
+      "asset_id": "RAW-a48cd120-35fb-404d-8f5a-2229a3ab3f16",
+      "start_ms": 0,
+      "end_ms": 7000,
+      "source_duration_ms": 7000,
+      "audio": "mute"
+    },
+    {
+      "segment_no": 2,
+      "asset_id": "RAW-8f730a06-ea58-4eb7-b71a-94b60e688da1",
+      "start_ms": 7000,
+      "end_ms": 18000,
+      "source_duration_ms": 11000,
+      "audio": "mute"
+    }
+  ],
+  "paused": {
+    "paused": true,
+    "balance": {
+      "paid_minor": 0,
+      "reserved_minor": 59,
+      "simulated_minor": 209,
+      "by_role": {
+        "control": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "writer": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "director": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "quality": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 20
+        },
+        "editing": {
+          "paid_minor": 0,
+          "reserved_minor": 4,
+          "simulated_minor": 0
+        },
+        "data": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "video": {
+          "paid_minor": 0,
+          "reserved_minor": 55,
+          "simulated_minor": 165
+        }
+      },
+      "by_sku": {
+        "VEST-GRAY": {
+          "paid_minor": 0,
+          "reserved_minor": 59,
+          "simulated_minor": 209
+        }
+      },
+      "processing_ms": 163,
+      "elapsed_ms": 163,
+      "limit_minor": 10000
+    },
+    "queue": [
+      {
+        "request_id": "W-1002-01-001-V1-video-1",
+        "segment_no": 1,
+        "status": "queued",
+        "attempt": 1
+      },
+      {
+        "request_id": "W-1002-01-001-V1-video-2",
+        "segment_no": 2,
+        "status": "settled",
+        "receipt_id": "RECEIPT-W-1002-01-001-V1-video-2",
+        "attempt": 1
+      }
+    ]
+  },
+  "restart": {
+    "paused": true,
+    "balance": {
+      "paid_minor": 0,
+      "reserved_minor": 59,
+      "simulated_minor": 209,
+      "by_role": {
+        "control": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "writer": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "director": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "quality": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 20
+        },
+        "editing": {
+          "paid_minor": 0,
+          "reserved_minor": 4,
+          "simulated_minor": 0
+        },
+        "data": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "video": {
+          "paid_minor": 0,
+          "reserved_minor": 55,
+          "simulated_minor": 165
+        }
+      },
+      "by_sku": {
+        "VEST-GRAY": {
+          "paid_minor": 0,
+          "reserved_minor": 59,
+          "simulated_minor": 209
+        }
+      },
+      "processing_ms": 163,
+      "elapsed_ms": 163,
+      "limit_minor": 10000
+    },
+    "queue": [
+      {
+        "request_id": "W-1002-01-001-V1-video-1",
+        "segment_no": 1,
+        "status": "queued",
+        "attempt": 1
+      },
+      {
+        "request_id": "W-1002-01-001-V1-video-2",
+        "segment_no": 2,
+        "status": "settled",
+        "receipt_id": "RECEIPT-W-1002-01-001-V1-video-2",
+        "attempt": 1
+      }
+    ]
+  },
+  "failed": {
+    "paused": false,
+    "balance": {
+      "paid_minor": 0,
+      "reserved_minor": 4,
+      "simulated_minor": 209,
+      "by_role": {
+        "control": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "writer": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "director": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "quality": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 20
+        },
+        "editing": {
+          "paid_minor": 0,
+          "reserved_minor": 4,
+          "simulated_minor": 0
+        },
+        "data": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "video": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 165
+        }
+      },
+      "by_sku": {
+        "VEST-GRAY": {
+          "paid_minor": 0,
+          "reserved_minor": 4,
+          "simulated_minor": 209
+        }
+      },
+      "processing_ms": 174,
+      "elapsed_ms": 302,
+      "limit_minor": 10000
+    },
+    "queue": [
+      {
+        "request_id": "W-1002-01-001-V1-video-1",
+        "segment_no": 1,
+        "status": "failed",
+        "attempt": 1
+      },
+      {
+        "request_id": "W-1002-01-001-V1-video-2",
+        "segment_no": 2,
+        "status": "settled",
+        "receipt_id": "RECEIPT-W-1002-01-001-V1-video-2",
+        "attempt": 1
+      }
+    ]
+  },
+  "finished": {
+    "paused": false,
+    "balance": {
+      "paid_minor": 0,
+      "reserved_minor": 0,
+      "simulated_minor": 268,
+      "by_role": {
+        "control": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "writer": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "director": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 8
+        },
+        "quality": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 20
+        },
+        "editing": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "data": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 4
+        },
+        "video": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 220
+        }
+      },
+      "by_sku": {
+        "VEST-GRAY": {
+          "paid_minor": 0,
+          "reserved_minor": 0,
+          "simulated_minor": 268
+        }
+      },
+      "processing_ms": 2138,
+      "elapsed_ms": 2369,
+      "limit_minor": 10000
+    },
+    "queue": [
+      {
+        "request_id": "W-1002-01-001-V1-video-1",
+        "segment_no": 1,
+        "status": "failed",
+        "attempt": 1
+      },
+      {
+        "request_id": "W-1002-01-001-V1-video-2",
+        "segment_no": 2,
+        "status": "settled",
+        "receipt_id": "RECEIPT-W-1002-01-001-V1-video-2",
+        "attempt": 1
+      },
+      {
+        "request_id": "W-1002-01-001-V1-video-1-r11",
+        "segment_no": 1,
+        "status": "settled",
+        "receipt_id": "RECEIPT-W-1002-01-001-V1-video-1-r11",
+        "attempt": 2
+      }
+    ]
+  }
+}

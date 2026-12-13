@@ -2,6 +2,14 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-016 · D10–D13 复查修复 · 仅在独立分支
+
+2026-12-13 · 负责人为集成负责人，修复单 ZG-03-F01。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持 ZG-DEV-015。在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 推送了七项修复和回归。采用 [b60a03e](https://github.com/niloningbest-alt/zhiguang-studio/commit/b60a03ede6965e7309f42db2278485916a47d622) 验证程序，后续记录不改变运行代码。**未合入 main，未开始 D14。**
+
+- 从已提交快照核对原任务，保留无法核实的预留。支持相同目录续做、有效变化后重新核价与撤销未派发项。返工、上传重放、跨目录启动和工具自修复已覆盖。
+- Windows 两套版本分别 83/83。Linux 7.1.5 剪辑 4/4。390 和 1440 像素各验证四份 MP4、退回重审、两种账本，并覆盖三种人工恢复路径。实机手机、真人实物与真实平台均未验收。
+- [同版结果、初次失败与边界](../integration/G3-REPAIR.md) · [变更差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/5e8622523cab403acacbca9df8917d032d350820...fix/g3-recovery-review) · [交付记录](receipts/D13/交付记录.md)。后续复核请先确认分支，再按授权处理。旧版、数据库与媒体均应成套保留。
+
 ## ZG-DEV-015 · D13 轻量启动包
 
 上次主线 [929e28a](https://github.com/niloningbest-alt/zhiguang-studio/commit/929e28a885984643ff045ca118424dc81de0317b) 已读回，146 个文件的树摘要一致，15 个关键文件单独核对，干净副本复跑 73 项通过。由于完整包在线传输超时，补充 [QuickStart 启动包](../integration/quick/README.md) 及单独复测记录。程序仍为 [5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7)，同版服务与界面。仅首启下载通用工具，凭据、模型与发布均关闭。D10–13 已完成本机联调，真实平台与业务效果未验证。未开始 D14。

@@ -1,0 +1,214 @@
+{
+  "trace": [
+    2,
+    1
+  ],
+  "before": {
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "simulated_minor": 209,
+    "by_role": {
+      "control": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "writer": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "director": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "quality": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 20
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 4,
+        "simulated_minor": 0
+      },
+      "data": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 90,
+        "simulated_minor": 165
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 94,
+        "simulated_minor": 209
+      }
+    },
+    "processing_ms": 197,
+    "elapsed_ms": 197,
+    "limit_minor": 10000
+  },
+  "blocked": {
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "simulated_minor": 209,
+    "by_role": {
+      "control": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "writer": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "director": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "quality": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 20
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 4,
+        "simulated_minor": 0
+      },
+      "data": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 90,
+        "simulated_minor": 165
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 94,
+        "simulated_minor": 209
+      }
+    },
+    "processing_ms": 197,
+    "elapsed_ms": 197,
+    "limit_minor": 10000
+  },
+  "cancelled": {
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "simulated_minor": 209,
+    "by_role": {
+      "control": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "writer": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "director": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "quality": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 20
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 0
+      },
+      "data": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 165
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 209
+      }
+    },
+    "processing_ms": 197,
+    "elapsed_ms": 197,
+    "limit_minor": 10000
+  },
+  "after": {
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "simulated_minor": 333,
+    "by_role": {
+      "control": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "writer": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "director": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "quality": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 20
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "data": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 285
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 333
+      }
+    },
+    "processing_ms": 2405,
+    "elapsed_ms": 2530,
+    "limit_minor": 10000
+  }
+}

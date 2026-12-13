@@ -1,0 +1,20 @@
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+--- START ---
+[32m✔ A15 · 仅链接、账号或修订错位时在剪辑前按段拒收 [90m(285.585121ms)[39m[39m
+[32m✔ A16 · 10+11 秒按清单剪辑，实测画面切点、音频尾部及展示段静音 [90m(164850.964313ms)[39m[39m
+[32m✔ A16 · 单段 11 秒展示独立成片，去除原声，不加开头或字幕轨 [90m(45706.253848ms)[39m[39m
+[32m✔ A30 · 缺片、重号、错款、异人、损坏逐段退回，保留合格文件 [90m(28558.682759ms)[39m[39m
+[34mℹ tests 4[39m
+[34mℹ suites 0[39m
+[34mℹ pass 4[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 241719.855549[39m
+D12_EXIT=0
+--- END ---
+[  270.285889] reboot: Restarting system

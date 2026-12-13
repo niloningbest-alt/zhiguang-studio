@@ -1,0 +1,65 @@
+
+final-server.test
+✔ 本机 Host、Origin、会话、方法和静态资源边界 (71.5945ms)
+✔ 拒收旧协议、错误账号、格式和超限请求，不污染命令号或游标 (27.7366ms)
+✔ 两个本机会话同时批准、相同编号改内容、旧版本及重启后回放 (69.5147ms)
+✔ 审计写入失败，快照、事件和回执一起回滚，原号可恢复 (46.0971ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.4166
+
+final-g3-browser
+G3 pair-390-V1
+G3 pair-390-V2
+G3 single-390-V1
+G3 silent-390-V1
+G3 pair-1440-V1
+G3 pair-1440-V2
+G3 single-1440-V1
+G3 silent-1440-V1
+G3 OK 8 MP4
+
+final-repair-browser
+OK 390 recover
+OK 390 price
+OK 390 base
+OK 1440 recover
+OK 1440 price
+OK 1440 base
+
+final-quick-check
+PASS Windows QuickStart · 坏缓存拒收，残缺 Node / FFmpeg / ffprobe 可修复，三个 SHA-256 一致，正常工具与无关文件不变，可重复启动
+
+final-g2-browser
+24 个页面宽度组合无横向溢出
+7 + 11 秒，两种模型，退回第二段、重审、补 1 条、导出 2 条、刷新、协作记录、两种汇总均为 804 分，实扣 0
+角色独立配置、模拟刷新下架、时长冲突、旧任务快照
+TXT 导入、锁定暂停、单次例外、低分剧本上限、手选异款图被拒
+本机图片缩略、审核后双段复用、创意扩写、单段 8 秒审片
+G2 SQLite OK
+
+final-browser
+布局 320 通过
+布局 390 通过
+布局 768 通过
+布局 1024 通过
+布局 1280 通过
+布局 1440 通过
+初始 24/4/3/9
+通过未领 25/4/2/9
+已领两条 25/6/2/7
+九条已领 25/13/2/0
+电脑刷新 25/13/2/0
+手机宽度刷新 25/13/2/0
+界面完成退回到导出、刷新恢复 1440
+界面完成退回到导出、刷新恢复 390
+浏览器联调通过
+
+final-portable-check
+
+独立预览通过，返工、确认、领取、交付 10 条、刷新恢复、无 HTTP 请求

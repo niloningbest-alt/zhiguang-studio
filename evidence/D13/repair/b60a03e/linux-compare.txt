@@ -1,0 +1,13 @@
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+--- before ---
+stream|avg_frame_rate=13125/524|duration=20.960000|nb_frames=525
+stream|avg_frame_rate=6875/274|duration=10.960000|nb_frames=275
+D12_EXIT=1
+--- app ---
+stream|avg_frame_rate=25/1|duration=21.000000|nb_frames=525
+stream|avg_frame_rate=25/1|duration=11.000000|nb_frames=275
+D12_EXIT=0
+--- END ---

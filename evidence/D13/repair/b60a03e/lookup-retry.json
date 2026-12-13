@@ -1,0 +1,57 @@
+{
+  "rejected": 11,
+  "held": 224,
+  "sends": 1,
+  "after": {
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "simulated_minor": 268,
+    "by_role": {
+      "control": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "writer": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "director": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 8
+      },
+      "quality": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 20
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "data": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 4
+      },
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 220
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 268
+      }
+    },
+    "processing_ms": 4563,
+    "elapsed_ms": 4591,
+    "limit_minor": 10000
+  }
+}
