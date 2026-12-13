@@ -2,6 +2,14 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-012 · G3 本机联调开工
+
+2026-12-13。以主线 b2c6e07 为恢复点。核对 dev-d00 至 dev-d09 均无领先提交，无开放 PR。独立副本 98 文件 Git 树 2125ae9e1503449868b18aea013ae8b5cb34db06 与远端一致。42 项及 G2 浏览器演练通过。
+
+集成负责人管理 dev-d13、共享文件及所有合并。[ZG-03-C1](../contracts/G3.md) 起点 0a5d378，三方各自确认 A14 正例、错款和缺本机登记的拒收样例后，在 dev-d10、dev-d11、dev-d12 按任务表分别开发。D13 待三方交回再做同版验证。真实调用、付费及发布关闭。旧目录和用户资料不参与测试。
+
+## 上轮交付
+
 2026-12-13（北京时间） · ZG-DEV-011 · 前序 ZG-DEV-010
 
 **D00–D09 已合入 main。G0 通过，G1、G2 离线模拟通过。** [程序 2e82bf3](https://github.com/niloningbest-alt/zhiguang-studio/commit/2e82bf3c6ba41c0abc1eab12e53a19158b6854fc) · [证据 0da9e09](https://github.com/niloningbest-alt/zhiguang-studio/commit/0da9e09f0ab080581905d204e075f52ba4eef9a9) · [试用与测试报告](../integration/G2-REPORT.md)
