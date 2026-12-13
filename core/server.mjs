@@ -1,4 +1,5 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { resolve } from 'node:path'
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { once } from 'node:events'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -7,6 +8,10 @@ import { openStore, rejected } from './store.mjs'
 
 const host = '127.0.0.1'
 const defaultDb = fileURLToPath(new URL('../../zhiguang-data/studio.sqlite', import.meta.url))
+// Compare the installation and its data location without exposing either path to a client.
+export function workspaceId(dbPath=defaultDb){
+  return createHash('sha256').update(JSON.stringify([import.meta.url,resolve(dbPath)])).digest('hex')
+}
 const limit = 32 * 1024
 const security = {
   'Cache-Control': 'no-store',
@@ -80,7 +85,7 @@ async function acceptCommand(req, res, store, media, studio=false) {
     return reply(res,rejected(400,'INVALID','仅接受创作操作','请从创作工作台提交。'))
   const result=store.execute(command)
   reply(res,result)
-  if(result.http===200)media?.wake(command)
+  if(result.http===200&&!result.replayed)media?.wake(command)
 }
 
 export async function createStudio({ dbPath = defaultDb, port = 47831, engine, page, mediaOptions } = {}) {
@@ -89,8 +94,7 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
   engine ??= media.engine
   page ??= (await import('../ui/page.mjs')).page
   const html = Buffer.from(page())
-  const store = openStore(dbPath, engine)
-  let url, authority, session
+  let store, url, authority, session
 
   async function route(req, res) {
     const { method, headers } = req
@@ -113,6 +117,7 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
       return reply(res, rejected(405, 'METHOD', '请求方式不支持', '请检查请求方式。'))
 
     if (path === '/') {
+      res.setHeader('X-ZG-Workspace',workspaceId(dbPath))
       res.setHeader('Set-Cookie', session.issue())
       return send(res, 200, 'text/html', html)
     }
@@ -148,6 +153,8 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
   try {
     server.listen(port, host)
     await once(server, 'listening')
+    // Acquire the listener before creating, upgrading or pausing any database.
+    store = openStore(dbPath, engine)
     const actual = server.address().port
     authority = host + ':' + actual
     url = 'http://' + authority
@@ -156,7 +163,7 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
   } catch (error) {
     if(server.listening) server.close()
     await media?.close()
-    store.close()
+    store?.close()
     throw error
   }
 

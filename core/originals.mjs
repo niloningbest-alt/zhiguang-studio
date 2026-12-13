@@ -71,7 +71,11 @@ export function context(b,s,w=s.works[0]){
     plan_version:b.plan_version,work_id:w.work_id,revision:w.revision,story_id:s.story.id})
 }
 
-export function verifyOriginals(dir,state,b,s){
+// The revision is a refresh counter. Keep all prices, configurations and capabilities in the comparison.
+export function sameTerms({revision:ignored,...live},{revision:previous,...approved}){
+  return isDeepStrictEqual(live,approved)
+}
+export function verifyOriginals(dir,state,b,s,approved=s.story?.plan.quote){
   const story=s.story, plan=story?.plan
   guard(story&&b.approved&&b.approval?.amount_minor===b.amount_minor&&story.account_id===state.account_id&&
     plan.product.sku_id===s.sku_id&&plan.product.account_id===ACCOUNT&&b.amount_minor===plan.quote.amount_minor*s.target,
@@ -82,7 +86,7 @@ export function verifyOriginals(dir,state,b,s){
   checkBindings(state.studio,story)
   const current=quoteModels(state.studio.models,plan.segments,plan.quote.segments.map(({model_id,params})=>({model_id,params})))
   guard(!current.issues.length,'MODEL_UNAVAILABLE','模型已下架或参数不兼容，请改选后重新核价')
-  guard(isDeepStrictEqual(current,plan.quote),'PRICE_CHANGED','模型目录或报价已变更，请重新评审并核价')
+  if(approved)guard(sameTerms(current,approved),'PRICE_CHANGED','模型目录或报价已变更，请重新评审并核价')
   for(const shot of plan.segments)for(const id of shot.asset_ids){
     const ref=state.studio.library.assets.find(a=>a.asset_id===id),a=ref?.original
     let valid=false
@@ -92,4 +96,5 @@ export function verifyOriginals(dir,state,b,s){
     }
     guard(valid,'ASSET_NOT_LOCAL','第 '+shot.segment_no+' 段 '+id+' 缺合格原件。缩略图或模拟编号不能送剪，请登记原图并重新审核分镜')
   }
+  return current
 }

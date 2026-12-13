@@ -136,8 +136,30 @@ async function trial(width) {
   }
   async function review() {
     const first=await sample('pair')
-    await click('[data-action=return]')
-    await p.fill('[name=seconds]','10.3')
+    const checks=[]
+    const movie=find('video#movie')
+    for(const [at,expected] of [[0,0],[2.123456,2123],[9.9994,9999],[10,10000],[10.0006,10001],[20.9998,20999],[21,20999]]){
+      await movie.evaluate((v,sec)=>{v.pause();v.currentTime=sec},at)
+      await p.waitForFunction(()=>!document.querySelector('#movie').seeking)
+      await click('[data-action=return]')
+      const sample=await find('[name=seconds]').evaluate(i=>({value:i.value,valid:i.validity.valid,max:i.max}))
+      assert.equal(sample.valid,true,JSON.stringify(sample))
+      assert.equal(Math.round(+sample.value*1000),expected)
+      checks.push({at,...sample})
+      await click('dialog [data-action=close]')
+    }
+    // Submit the untouched timestamp while playing. Capture the player's clock on the same click.
+    await movie.evaluate(async v=>{v.currentTime=10.123456;await v.play()})
+    await p.waitForFunction(()=>document.querySelector('#movie').currentTime>10.25)
+    const mark=await find('[data-action=return]').evaluate(button=>{
+      const player=document.querySelector('#movie')
+      const playing=!player.paused
+      button.click()
+      const input=document.querySelector('dialog [name=seconds]')
+      return {playing,actual:player.currentTime,valid:input.validity.valid,value:input.value}
+    })
+    assert.ok(mark.playing&&mark.valid,JSON.stringify(mark))
+    assert.equal(Math.round(+mark.value*1000),Math.round(mark.actual*1000))
     await p.fill('[name=feedback]',feedback)
     await click('[data-op=ReviewDecided]')
     const returned=await snapshot()
@@ -145,7 +167,7 @@ async function trial(width) {
     assert.equal(returned.work.revision,2)
     const decision=returned.scope.decisions[0]
     assert.equal(decision.feedback,feedback)
-    assert.equal(decision.at_ms,10300)
+    assert.equal(decision.at_ms,Math.round(+mark.value*1000))
     assert.equal(decision.analysis.segment_no,2)
     const second=await sample('pair',2)
     assert.equal(second.work_id,first.work_id)
@@ -173,7 +195,7 @@ async function trial(width) {
     assert.equal(by_sku,first.simulated_minor+second.simulated_minor)
     await capture('ledger-'+width)
     await click('[data-action=close]')
-    report.reviews.push({width,by_sku,by_role,saved_minor:first.simulated_minor-second.simulated_minor,
+    report.reviews.push({width,checks,mark,by_sku,by_role,saved_minor:first.simulated_minor-second.simulated_minor,
       decisions:scope.decisions.map(({decision_id,decision,revision,cut_asset_id,at_ms})=>
         ({decision_id,decision,revision,cut_asset_id,at_ms}))})
   }

@@ -42,3 +42,5 @@
  .raw-row input{width:100%}
  #movie{max-height:51vh}
 }
+
+.local-box .pending-order{overflow-wrap:anywhere}

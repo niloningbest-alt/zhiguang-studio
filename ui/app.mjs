@@ -76,7 +76,7 @@ function prepare(s) {
   const finish = stats.run - Number(!!generation)
   const complete = stats.done===s.target
   const r=s.local?.runs.find(r=>r.revision===s.works[0].revision)
-  const phase={queued:'已预留',rendering:'原片回收',cutting:'正在粗剪',error:'需要处理',unknown:'待核对'}
+  const phase={queued:'已预留',rendering:'原片回收',cutting:'正在粗剪',error:'需要处理',unknown:'待核对',checking:'核对中',cancelled:'已撤销未派发项'}
   const stage = !batch.approved?'待确认报价':s.frozen?'变更待核对':s.paused?'已暂停':
     phase[r?.status]??(waiting?(waiting.sample?'样片待审':'待抽检'):generation?(generation.revision>1?'导演返工':'样片制作'):
     finish?'批量制作':ready?'等待领取':s.exported?'已导出':'已完成')
@@ -230,7 +230,7 @@ function actions(j) {
   const approval=j.decisions.findLast(d=>d.decision==='approve')
   if(j.local||j.story?.kit)return `<div class="actions">
     ${j.wait?`<button class="primary" data-review="${j.sku_id}">去审片</button>`:''}
-    ${j.paused?op('Resume','恢复制作'):j.generation?op('Pause','暂停制作','outline'):''}
+    ${j.paused?op('Resume',localInfo(j).r?.status==='unknown'?'核对原任务并恢复':'恢复制作'):j.generation&&!['checking','unknown','cancelled'].includes(localInfo(j).r?.status)?op('Pause','暂停制作','outline'):''}
     ${approval?act('withdraw','申请撤回','','flat'):''}</div>
     ${localPanel(j,state)}${j.done&&j.queue?'<p>样片已通过。后续批量制作尚未开放。</p>':''}`
   return `<div class="actions">
@@ -332,9 +332,13 @@ function play() {
 }
 function decision(action) {
   const j=reviewPin,w=j.waiting, yes=action==='approve'
+  stopPlayer()
+  const last=Math.max(0,Math.round(seconds(j)*1000)-1)
+  const position=$('movie')?.currentTime??+$('seek').value
+  const at=Math.max(0,Math.min(last,Math.round((Number.isFinite(position)?position:0)*1000)))
   modal(yes?'确认通过':'退回导演',`<form id="decision" data-choice="${action}"><p>${j.name} · 第 ${w.revision} 版 · ${w.work_id}</p>
     ${yes?`<div class="infoBox">仅确认当前款式和版本。${j.queue?'其余 '+j.queue+' 条仍需领取。':''}</div>`:
-    `<label class="dialogRow">问题位置（秒）<input name="seconds" type="number" min="0" max="${seconds(j)-.001}" step="0.001" required value="${Math.min(seconds(j)-.001,$('movie')?.currentTime??+$('seek').value)}"></label>
+    `<label class="dialogRow">问题位置（秒）<input name="seconds" type="number" min="0" max="${last/1000}" step="0.001" required value="${at/1000}"></label>
     <textarea rows="4" required maxlength="500" name="feedback" aria-label="退回意见" placeholder="请描述问题，例如领口颜色不符"></textarea>
     <p>原话和时间点会交给导演。重做后仍需人工确认。${w.local_cut?'保留其他片段，重做前另行核价。':'模拟估费另计 '+money(unit(j))+'。'}</p>`}
     ${op('ReviewDecided',yes?'确认通过':'提交退回','primary maxi')}</form>`,j)
@@ -462,8 +466,9 @@ async function submit(operation,extra={},scope=selected,file) {
       const d=scope.decisions.findLast(row=>row.decision==='approve')
       extra={work_id:d.work_id,revision:d.revision,round:d.round,cut_asset_id:d.cut_asset_id}
     }
-    if(['LocalSample','Limit','ImportRaw'].includes(operation)){
-      const {price,w}=localInfo(scope)
+    if(['LocalSample','Limit','ImportRaw','Reconcile','Requote','CancelPending','ApproveRemainder'].includes(operation)){
+      const {price,w,r}=localInfo(scope)
+      if(operation==='ApproveRemainder')extra={amount_minor:r.proposal.amount_minor,proposal_id:r.proposal.id}
       extra={...extra,work_id:w.work_id,revision:w.revision,confirm:true,...(operation==='LocalSample'&&{amount_minor:price})}
     }
     const c=checkCommand(command(operation,operation==='PlanProposed'?null:batch,scope,extra))
@@ -484,7 +489,7 @@ async function submit(operation,extra={},scope=selected,file) {
     }
     await sync(true)
     go(operation==='Generate'?'review':'flow',selected.sku_id)
-    const messages={LocalSample:'本机任务已登记，可在协作全景查看',ImportRaw:'已校验并登记原片',Limit:'模拟总额度已调整',PlanProposed:'方案已保存，尚未派工',PlanApproved:'报价已确认，各款先制作一条样片',Generate:'模拟样片已送审',Claim:'已领取 '+extra.count+' 条',
+    const messages={Reconcile:'已请求核对原任务',Requote:'请核对剩余项目及金额',CancelPending:'已释放未派发项的预留',ApproveRemainder:'已批准剩余报价',LocalSample:'本机任务已登记，可在协作全景查看',ImportRaw:'已校验并登记原片',Limit:'模拟总额度已调整',PlanProposed:'方案已保存，尚未派工',PlanApproved:'报价已确认，各款先制作一条样片',Generate:'模拟样片已送审',Claim:'已领取 '+extra.count+' 条',
       Finish:'模拟批量制作完成',Export:'已请求下载模拟清单',Withdraw:'已保留原决定，登记变更单',Pause:'已暂停本款制作',Resume:'已恢复本款制作',
       ReviewDecided:extra.decision==='approve'?'已通过，仅计入本款目标':'退回意见已交导演，新版仍需人工确认'}
     flash(messages[operation])

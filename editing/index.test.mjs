@@ -57,6 +57,21 @@ test('A15 · 仅链接、账号或修订错位时在剪辑前按段拒收',async
   }
 })
 
+async function verifyCadence(file,frames){
+  const {stdout}=await run(process.env.FFPROBE_PATH||'ffprobe',['-v','error','-select_streams','v:0',
+    '-show_entries','stream=avg_frame_rate,duration,nb_frames:packet=pts_time,duration_time',
+    '-of','json','-protocol_whitelist','file','-f','mov','-i',file],{windowsHide:true})
+  const {streams:[video],packets}=JSON.parse(stdout)
+  assert.equal(video.avg_frame_rate,'25/1')
+  assert.equal(+video.nb_frames,frames)
+  assert.equal(+video.duration,frames/25)
+  assert.equal(packets.length,frames)
+  for(const [i,p] of packets.sort((a,b)=>a.pts_time-b.pts_time).entries()){
+    assert.equal(+p.pts_time,i/25)
+    assert.equal(+p.duration_time,0.04)
+  }
+}
+
 test('A16 · 10+11 秒按清单剪辑，实测画面切点、音频尾部及展示段静音',async t=>{
   const data=await fixture(t)
   data.assets.reverse()
@@ -71,6 +86,7 @@ test('A16 · 10+11 秒按清单剪辑，实测画面切点、音频尾部及展�
   assert.equal(asset.duration_ms,21000)
   assert.deepEqual([asset.width,asset.height],[720,1280])
   const file=join(data.dir,mediaName(asset))
+  await verifyCadence(file,525)
   const bytes=await readFile(file)
   assert.equal(sha(bytes),asset.sha256)
   assert.equal(bytes.length,asset.bytes)
@@ -101,6 +117,7 @@ test('A16 · 单段 11 秒展示独立成片，去除原声，不加开头或字
   assert.equal(payload.timeline.length,1)
   assert.equal(payload.timeline[0].start_ms,0)
   assert.equal(asset.duration_ms,11000)
+  await verifyCadence(join(data.dir,mediaName(asset)),275)
   assert.equal(asset.has_audio,false)
   const {stdout}=await run(process.env.FFPROBE_PATH||'ffprobe',['-v','error','-show_entries',
     'stream=codec_type,codec_name,width,height','-of','json','-protocol_whitelist','file','-f','mov',

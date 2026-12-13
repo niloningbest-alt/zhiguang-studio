@@ -44,7 +44,7 @@ async function signature(file,n) {
 // Decode the entire video to a null sink and retain only mono PCM for measurements.
 async function inspect(file,n) {
   const {streams}=await invoke(true,['-show_entries',
-    'stream=codec_type,codec_name,width,height,duration,start_time,nb_frames:stream_disposition=attached_pic',
+    'stream=codec_type,codec_name,width,height,duration,start_time,nb_frames,avg_frame_rate:stream_disposition=attached_pic',
     '-of','json',...input(file)],n)
   const videos=streams.filter(s=>s.codec_type==='video'), [video]=videos
   const audios=streams.filter(s=>s.codec_type==='audio'), [audio]=audios
@@ -154,13 +154,14 @@ async function encode(rows,output) {
   }
   await invoke(false,[...rows.flatMap(r=>input(r.file)),'-filter_complex',filters.join(';'),...maps,
     '-map_metadata','-1','-map_chapters','-1','-sn','-dn','-c:v','libx264','-preset','veryfast',
-    '-crf','18','-pix_fmt','yuv420p',...audio?['-c:a','aac','-b:a','192k']:['-an'],
+    // Give the muxer a duration for the last frame too (concat uses a microsecond time base).
+    '-r:v','25','-fps_mode:v','cfr','-crf','18','-pix_fmt','yuv420p',...audio?['-c:a','aac','-b:a','192k']:['-an'],
     '-movflags','+faststart','-n',output])
 }
 
 async function review(rows,output,ctx) {
   const {video,audio,pcm,duration_ms}=await inspect(output)
-  check(video.width===width && video.height===height && video.codec_name==='h264' &&
+  check(video.width===width && video.height===height && video.codec_name==='h264' && video.avg_frame_rate==='25/1' &&
     duration_ms===rows.at(-1).end && Number(video.nb_frames)===duration_ms/frameMs &&
     Boolean(audio)===rows.some(r=>r.dialogue),'CUT_FAILED','样片画面、帧数、时长或音轨复核失败')
   const checks={video:{width,height,fps:25,codec:video.codec_name,frames:Number(video.nb_frames)},

@@ -208,7 +208,7 @@ export function apply(state,c) {
         if(s.story) checkBindings(state.studio,s.story)
         guard(!(s.local || s.story?.kit),'LOCAL_REQUIRED','本批使用本机文件，请按分段送剪。批量流程不在本轮开放')
       }
-      guard(!['LocalSample','ImportRaw','Limit'].includes(op),'LOCAL_REQUIRED','请从本机服务操作')
+      guard(!['LocalSample','ImportRaw','Limit','Reconcile','Requote','ApproveRemainder','CancelPending'].includes(op),'LOCAL_REQUIRED','请从本机服务操作')
       switch(op) {
         case 'Generate': {
           const w=s.works.find(w=>w.status==='run' && (w.sample||w.revision>1))

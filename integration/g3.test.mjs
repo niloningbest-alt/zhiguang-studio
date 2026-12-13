@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {DatabaseSync} from 'node:sqlite'
+import {cp,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {mkdtemp,rm,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -19,8 +21,13 @@ async function evidence(name,data){
   await writeFile(new URL(name+'.json',folder),JSON.stringify(data,null,2)+'\n')
 }
 // Decodable test signals for transport and error injection only. The browser exercise uses the animated originals.
-async function setup(t,options={}){
+async function setup(t,options={},snapshot){
   const root=await mkdtemp(join(tmpdir(),'zg-local-')),dir=join(root,'media')
+  if(snapshot){
+    const db=new DatabaseSync(join(snapshot,'test.sqlite'),{readOnly:true})
+    try{ db.prepare('VACUUM INTO ?').run(join(root,'test.sqlite')) }finally{db.close()}
+    await cp(join(snapshot,'media'),dir,{recursive:true,filter:path=>!/[\\/]\.[^\\/]+$/.test(path)})
+  }
   let app,cookie
   const start=async()=>{
     app=await createStudio({dbPath:join(root,'test.sqlite'),port:0,mediaOptions:{kitDir:root,...options}})
@@ -65,7 +72,7 @@ async function setup(t,options={}){
     throw Error('等待本机任务超时')
   }
   await start()
-  return {state,get,send,order,studio,make,approve,kit,until,root,dir,restart:async()=>{await app.close();await start()}}
+  return {state,get,send,order,studio,make,approve,kit,until,root,dir,fork:opts=>setup(t,opts,root),restart:async()=>{await app.close();await start()}}
 }
 test('D13 · 单段只重做指定镜头，重审新文件，不补开场',async t=>{
   const h=await setup(t)
@@ -268,4 +275,195 @@ test('D13 · A14 已审分镜经 D11 逆序登记，D12 对 A30 异常逐项拒�
   assert.equal(asset.duration_ms,18000)
   assert.deepEqual(payload.timeline.map(s=>s.asset_id),assets.toReversed().map(a=>a.asset_id))
   await evidence('rejected',{ctx,edit,failures,repaired:payload.timeline,source:'本机技术测试信号，仅验证文件与顺序'})
+})
+
+// Hold a real worker after its send transaction. VACUUM INTO includes committed WAL frames.
+const latest=x=>x.batches.at(-1).scopes[0]
+async function suspended(t,editing=false,models){
+  const trace=[],gate=Promise.withResolvers(),claimed=Promise.withResolvers()
+  const render=async({shot,file})=>{
+    trace.push(shot.segment_no)
+    if(!editing&&shot.segment_no===2){claimed.resolve();await gate.promise}
+    await copyFile(join(h.root,shot.segment_no===2?'product.mp4':'silent.mp4'),file)
+  }
+  const h=await setup(t,{render,editor:async args=>{
+    if(editing){claimed.resolve();await gate.promise}
+    return cut(args)
+  }})
+  h.make('product',11)
+  h.make('silent',7)
+  await h.approve(await h.studio('kit',{preset:'silent',confirm:true,sku_id:'VEST-GRAY',models},'kit'))
+  assert.equal((await h.order('LocalSample')).status,'accepted')
+  await claimed.promise
+  return {h,trace,release:gate.resolve}
+}
+test('修复 1 · 已提交快照，恢复查原号且只结算一次，未登记前不能自动发单',async t=>{
+  const {h,release}=await suspended(t),trace=[]
+  let copy
+  try{
+    const before=await h.state()
+    assert.equal(before.budget.jobs.find(j=>j.segment_no===2).status,'submitted')
+    assert.equal(latest(before).local.runs[0].raw.length,0)
+    copy=await h.fork({lookup:async j=>{
+      trace.push('lookup-'+j.segment_no)
+      return {...j,file:join(h.root,'product.mp4')}
+    },render:async({file,shot})=>{
+      trace.push('send-'+shot.segment_no)
+      await copyFile(join(h.root,'silent.mp4'),file)
+    }})
+  }finally{release()}
+  const start=await copy.state(),s=latest(start)
+  assert.equal(s.paused,true)
+  assert.equal(start.balance.reserved_minor,224)
+  assert.deepEqual(trace,[])
+  const c=command('Resume',start.batches.at(-1),s)
+  const r=await copy.send(c)
+  assert.equal(r.status,'accepted')
+  assert.deepEqual(await copy.send(c),r)
+  await wait(90)
+  assert.equal(trace[0],'lookup-2','恢复必须查询原编号')
+  const done=await copy.until(s=>s.works[0].status==='wait')
+  assert.deepEqual(trace,['lookup-2','send-1'])
+  assert.equal(done.balance.reserved_minor,0)
+  assert.equal(done.balance.simulated_minor,268)
+  assert.equal(done.budget.jobs.filter(j=>j.segment_no===2).length,1)
+  assert.equal(done.budget.jobs.find(j=>j.segment_no===2).status,'settled')
+  await evidence('resume',{trace,held:start.balance.reserved_minor,after:done.balance})
+})
+test('修复 1 · 查不到、错号、错版、错款、文件损坏都需保留预留，允许再次明确核对',async t=>{
+  const {h,release}=await suspended(t)
+  let copy,count=0,sends=0
+  const invalid=[null,{request_id:'other'},{task_id:'other'},{revision:2},{sku_id:'TOP'},{segment_no:1},{file:join(h.root,'product.png')},{sha256:'0'.repeat(64)}]
+  try{
+    copy=await h.fork({lookup:async j=>{
+      const patch=invalid[count++]
+      return patch&&{...j,file:join(h.root,'product.mp4'),...patch}
+    },render:()=>{sends++}})
+  }finally{release()}
+  for(let n=0;n<invalid.length;n++){
+    const result=await copy.order(n?'Reconcile':'Resume')
+    assert.equal(result.status,'accepted',result.message)
+    const x=await copy.until(s=>s.local.runs[0].status==='unknown')
+    assert.equal(count,n+1)
+    assert.equal(x.balance.reserved_minor,224)
+    assert.equal(x.balance.simulated_minor,44)
+    assert.equal(sends,0)
+    assert.equal(latest(x).local.runs[0].raw.length,0)
+    assert.equal((await copy.order('LocalSample')).code,'UNKNOWN')
+    assert.equal((await copy.order('CancelPending')).code,'UNKNOWN')
+  }
+  await copy.restart()
+  assert.equal(count,invalid.length)
+  assert.equal((await copy.state()).balance.reserved_minor,224)
+})
+test('修复 1 · 本机剪辑中断仅恢复同一剪辑任务，不再生成片段',async t=>{
+  const {h,release}=await suspended(t,true)
+  let copy,edits=0
+  try{
+    copy=await h.fork({render:()=>assert.fail('不应重发视频'),editor:args=>{edits++;return cut(args)}})
+  }finally{release()}
+  const paused=await copy.state()
+  assert.equal(paused.balance.reserved_minor,4)
+  assert.equal(edits,0)
+  assert.equal((await copy.order('Resume')).status,'accepted')
+  const done=await copy.until(s=>s.works[0].status==='wait')
+  assert.equal(edits,1)
+  assert.equal(done.balance.simulated_minor,268)
+  assert.equal(done.balance.reserved_minor,0)
+  assert.equal(done.budget.jobs.length,paused.budget.jobs.length)
+  assert.deepEqual(latest(paused).local.runs[0].raw,latest(done).local.runs[0].raw)
+})
+async function pauseWithResult(t,models){
+  const {h,trace,release}=await suspended(t,false,models)
+  try{assert.equal((await h.order('Pause')).status,'accepted')}finally{release()}
+  await h.until(s=>s.local.runs[0].raw.length===1)
+  return {h,trace}
+}
+test('修复 2 · 相同目录刷新后继续原审批，保留已结算的第二段',async t=>{
+  const {h,trace}=await pauseWithResult(t)
+  const before=await h.state()
+  assert.equal(before.balance.reserved_minor,59)
+  await h.studio('models',{action:'refresh',scenario:'base'})
+  assert.deepEqual((await h.state()).studio.models.changes,[])
+  assert.equal((await h.order('Resume')).status,'accepted')
+  const done=await h.until(s=>s.works[0].status==='wait')
+  assert.deepEqual(trace,[2,1])
+  assert.equal(done.balance.reserved_minor,0)
+  assert.deepEqual(latest(done).story,latest(before).story)
+  assert.deepEqual(done.budget.jobs.find(j=>j.segment_no===2),before.budget.jobs.find(j=>j.segment_no===2))
+})
+test('修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余报价，不改历史或重发第二段',async t=>{
+  const {h,trace}=await pauseWithResult(t,['ty-standard','ty-pro'])
+  const before=await h.state()
+  await h.studio('models',{action:'refresh',scenario:'price'})
+  await h.order('Resume')
+  const blocked=await h.until(s=>s.local.runs[0].status==='error')
+  assert.equal(latest(blocked).local.runs[0].error.code,'PRICE_CHANGED')
+  assert.equal(blocked.balance.reserved_minor,94)
+  assert.equal((await h.order('CancelPending')).status,'accepted')
+  const cleared=await h.state()
+  assert.equal(cleared.balance.reserved_minor,0)
+  assert.equal(cleared.balance.simulated_minor,before.balance.simulated_minor)
+  assert.equal((await h.order('Requote')).status,'accepted')
+  const p=latest(await h.state()).local.runs[0].proposal
+  assert.equal(p.amount_minor,124)
+  assert.equal((await h.order('ApproveRemainder',{proposal_id:p.id,amount_minor:94})).code,'PRICE_CHANGED')
+  await h.studio('models',{action:'refresh',scenario:'base'})
+  assert.equal((await h.order('ApproveRemainder',{proposal_id:p.id,amount_minor:p.amount_minor})).code,'PRICE_CHANGED')
+  await h.studio('models',{action:'refresh',scenario:'price'})
+  assert.equal((await h.order('ApproveRemainder',{proposal_id:p.id,amount_minor:p.amount_minor})).status,'accepted')
+  const done=await h.until(s=>s.works[0].status==='wait')
+  assert.deepEqual(trace,[2,1])
+  assert.deepEqual(latest(done).story,latest(before).story)
+  assert.equal(done.balance.simulated_minor,before.balance.simulated_minor+124)
+  assert.equal(done.balance.reserved_minor,0)
+  assert.deepEqual(done.budget.jobs.find(j=>j.segment_no===2),before.budget.jobs.find(j=>j.segment_no===2))
+  await evidence('reprice',{trace,before:before.balance,blocked:blocked.balance,cancelled:cleared.balance,after:done.balance})
+})
+
+test('修复 5 · PNG 同号连续及并发重放只存一个原件，过期与冲突不留垃圾',async t=>{
+  const h=await setup(t)
+  const image=await readFile(join(h.root,'product.png'))
+  const input={kind:'product',sku_id:request.sku_id,label:'单次登记'}
+  const cmd=command('Studio',null,null,{area:'original',input,expected_version:(await h.state()).studio.version})
+  const send=(c=cmd,bytes=image)=>h.send(c,'original',bytes)
+  const receipts=await Promise.all([send(),send(),send()])
+  assert.equal(receipts[0].status,'accepted')
+  for(const receipt of receipts)assert.deepEqual(receipt,receipts[0])
+  assert.deepEqual(await send(),receipts[0])
+  const files=await readdir(h.dir)
+  assert.equal(files.length,1)
+  assert.equal((await send(cmd,image.subarray(0,40))).code,'COMMAND_CONFLICT')
+  assert.equal((await send({...cmd,account_id:'OTHER'})).code,'SCOPE_MISMATCH')
+  assert.equal((await send({...cmd,command_id:'OLD-IMAGE'})).code,'STALE_VERSION')
+  assert.deepEqual(await readdir(h.dir),files)
+  assert.deepEqual(await readFile(join(h.dir,files[0])),image)
+  await h.restart()
+  assert.deepEqual(await send(),receipts[0])
+})
+test('修复 5 · MP4 重放先验归属和摘要，并发只确认一份，旧版本失败保留已登记文件',async t=>{
+  const h=await setup(t)
+  h.make('one',11)
+  h.make('two',10)
+  const image=await readFile(join(h.root,'product.png')),one=await readFile(join(h.root,'one.mp4'))
+  const a=await h.studio('original',{kind:'product',sku_id:request.sku_id,label:'外观'},'original',image)
+  await h.studio('library',{action:'reviewAsset',asset_id:a.asset_id,approved:true})
+  await h.approve(await h.studio('draft',{action:'plan',request:{...request,refs:[[a.asset_id]]}}))
+  const b=(await h.state()).batches.at(-1),s=b.scopes[0],w=s.works[0]
+  const c=command('ImportRaw',b,s,{segment_no:1,confirm:true,work_id:w.work_id,revision:1})
+  const send=(cmd=c,bytes=one)=>h.send(cmd,'raw',bytes)
+  const [r,x]=await Promise.all([send(),send()])
+  assert.equal(r.status,'accepted')
+  assert.deepEqual(x,r)
+  assert.deepEqual(await send(),r)
+  assert.equal((await send({...c,account_id:'OTHER'})).code,'SCOPE_MISMATCH')
+  assert.equal((await send({...c,work_id:'OTHER'})).code,'COMMAND_CONFLICT')
+  assert.equal((await send(c,await readFile(join(h.root,'two.mp4')))).code,'COMMAND_CONFLICT')
+  assert.equal((await send({...c,command_id:'OLD-RAW'})).code,'STALE_VERSION')
+  await h.restart()
+  assert.deepEqual(await send(),r)
+  const assets=latest(await h.state()).local.imports
+  assert.equal(assets.length,1)
+  assert.deepEqual(await readFile(join(h.dir,mediaName(assets[0]))),one)
+  assert.equal((await readdir(h.dir)).length,2)
 })

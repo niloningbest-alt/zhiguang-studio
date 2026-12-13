@@ -1,19 +1,21 @@
-import {copyFile} from 'node:fs/promises'
+import {copyFile,unlink} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {requireC1 as guard} from '../contracts/c1.mjs'
-import {sameBinding} from '../contracts/g3.mjs'
+import {sameBinding,mediaName,fields} from '../contracts/g3.mjs'
 import {apply,emit} from './engine.mjs'
-import {context,installImages,presets,verifyOriginals} from './originals.mjs'
+import {context,installImages,presets,verifyOriginals,sameTerms} from './originals.mjs'
 import * as q from './queue/index.mjs'
-import {generateOffline,editReady} from '../adapters/media/index.mjs'
+import {generateOffline,registerRaw,editReady} from '../adapters/media/index.mjs'
 const cut=async input=>(await import('../editing/index.mjs')).cut(input)
 
 const now=()=>new Date().toISOString()
 const current=s=>s.local?.runs.find(r=>r.revision===s.works[0].revision)
-const running=r=>['queued','rendering','cutting'].includes(r?.status)
+const running=r=>['queued','rendering','cutting','checking'].includes(r?.status)
 const jobs=(l,r)=>l.jobs.filter(j=>j.work_id===r.work_id&&j.revision===r.revision&&j.status!=='failed')
 function update(state,s){
   const l=state.budget
@@ -33,12 +35,74 @@ export function selected(state,c){
   const w=s.works[0],ctx=context(b,s)
   sameBinding(c,ctx)
   guard(s.version===c.expected_version,'STALE_VERSION','进度已变，请刷新')
-  guard(w.status==='run'&&w.released&&!s.paused,'PAUSED','仅允许正在制作且未暂停的首条样片')
+  guard(w.status==='run'&&w.released&&(!s.paused||c.operation==='CancelPending'),'PAUSED','仅允许正在制作且未暂停的首条样片')
   return {b,s,w,ctx,plan:s.story.plan}
 }
 function affected(s){
   const w=s.works[0]
   return w.revision>1?s.decisions.findLast(d=>d.revision===w.revision-1&&d.work_id===w.work_id)?.analysis?.segment_no:null
+}
+// Price changes affect only unfinished operations. Never edit the original quote or settled rows.
+function remainder(state,b,s,c,r,dir,log){
+  const l=state.budget
+  guard(r&&['error','cancelled'].includes(r.status)||r?.status==='queued'&&s.paused,'JOB_STATE','请先暂停或等待正在执行的任务完成')
+  const rows=l.jobs.filter(j=>j.work_id===r.work_id&&j.revision===r.revision&&!j.retried_by&&j.status!=='settled')
+  guard(rows.length&&rows.every(j=>['queued','failed'].includes(j.status)),'JOB_STATE','仍有任务待核对，不可调整预留')
+  const release=()=>{
+    for(const j of rows)if(j.status==='queued'){
+      q.fail(l,j.request_id)
+      j.cancelled_by=c.command_id
+    }
+  }
+  if(c.operation==='CancelPending'){
+    guard(rows.some(j=>j.status==='queued'),'JOB_STATE','没有可撤销的未派发项')
+    release()
+    r.status='cancelled'
+    delete r.proposal
+    delete r.error
+    log('已撤销未派发项，保留成功片段与历史费用',{kept:r.raw.map(a=>a.asset_id)})
+    return
+  }
+  const quote=verifyOriginals(dir,state,b,s,null)
+  const entries=rows.map(j=>{
+    const row=s.local.mode==='import'&&j.agent==='editing'
+      ?{agent:'editing',role:'editing',amount_minor:0,model_id:'local-ffmpeg'}
+      :quote.charges.find(x=>x.agent===j.agent&&(x.segment_no??0)===j.segment_no)
+    guard(row&&!r.raw.some(a=>a.segment_no===j.segment_no),'JOB_STATE','剩余任务不匹配，请核对分镜')
+    return {...row,prior:j.request_id}
+  })
+  const amount_minor=entries.reduce((n,x)=>n+x.amount_minor,0)
+  if(c.operation==='Requote'){
+    r.proposal={id:c.command_id,quote,entries,amount_minor}
+    log('请核对剩余任务报价，确认后才会领取',{remaining_minor:amount_minor})
+    return
+  }
+  const p=r.proposal
+  guard(p&&p.id===c.proposal_id&&p.amount_minor===c.amount_minor&&amount_minor===p.amount_minor&&
+    sameTerms(quote,p.quote)&&isDeepStrictEqual(p.entries,entries),'PRICE_CHANGED','报价已变化，请重新核价')
+  // Releasing and reserving share the SQLite transaction. A budget refusal rolls back both.
+  release()
+  for(const [i,old] of rows.entries()){
+    const row=entries[i],n=old.segment_no,shot=s.story.plan.segments[n-1]
+    const j=q.enqueue(l,{...r,...row,segment_no:n,simulated:true,asset_ids:shot?.asset_ids??[],
+      request_id:r.work_id+'-V'+r.revision+'-reprice-'+l.jobs.length})
+    j.approval_id=c.command_id
+    if(shot)j.config=structuredClone(quote.segments[n-1])
+    j.replaces=old.request_id
+    old.retried_by=j.request_id
+  }
+  ;(r.approvals??=[]).push({...p,approved_by:c.command_id,approved_at:now()})
+  r.approved_quote=p.quote
+  delete r.proposal
+  delete r.retry_minor
+  delete r.error
+  r.status='queued'
+  log('已批准剩余任务新报价，已结算项保持不变',{reserved_minor:amount_minor,proposal_id:p.id})
+}
+function checking(r){
+  guard(r?.status==='unknown','JOB_STATE','当前没有待核对的任务')
+  r.status='checking'
+  delete r.error
 }
 function localOrder(state,c,dir,trusted){
   const {b,s,w,ctx,plan}=selected(state,c)
@@ -50,10 +114,16 @@ function localOrder(state,c,dir,trusted){
   if(c.operation==='Limit'){
     q.adjustLimit(l,c.limit_minor,c.command_id)
     log('本机模拟总额度已确认',{limit_minor:l.limit_minor})
+  }else if(c.operation==='Reconcile'){
+    checking(r)
+    log('正在核对原任务，不重复派发',{})
+  }else if(['Requote','CancelPending','ApproveRemainder'].includes(c.operation)){
+    guard(!jobs(l,ctx).some(j=>j.status==='unknown'),'UNKNOWN','请先核对原任务')
+    remainder(state,b,s,c,r,dir,log)
   }else{
-    verifyOriginals(dir,state,b,s)
     guard(!running(r),'ALREADY_CLAIMED','已领取本次制作，请查看进度')
     guard(!jobs(l,ctx).some(j=>j.status==='unknown'),'UNKNOWN','回执待核对，已停止重发')
+    verifyOriginals(dir,state,b,s,r?.approved_quote)
     const redo=affected(s), prior=local.runs.find(x=>x.revision===w.revision-1)
     guard(w.revision===1||prior?.cut&&redo,'STALE_VERSION','旧任务没有可复用原片，请在创作台新建分镜')
     if(c.operation==='ImportRaw'){
@@ -75,6 +145,7 @@ function localOrder(state,c,dir,trusted){
         j.retried_by=id
       }
       r.status='queued'
+      delete r.proposal
       delete r.retry_minor
       delete r.error
       log('人工继续本次任务，复用已完成片段',{kept:r.raw.map(a=>a.asset_id)})
@@ -108,11 +179,12 @@ function localOrder(state,c,dir,trusted){
 }
 export function applyLocal(dir,state,c,trusted){
   if(c.operation==='Studio'&&['kit','original'].includes(c.area))return installImages(state,c,trusted?.images)
-  if(['LocalSample','ImportRaw','Limit'].includes(c.operation))return localOrder(state,c,dir,trusted)
+  if(['LocalSample','ImportRaw','Limit','Reconcile','Requote','CancelPending','ApproveRemainder'].includes(c.operation))return localOrder(state,c,dir,trusted)
   const result=apply(state,c)
   const b=state.batches.find(x=>x.batch_id===c.batch_id),s=b?.scopes.find(x=>x.scope_id===c.scope_id)
   if(s?.local){
     if(['Pause','Resume'].includes(c.operation)) q.pause(state.budget,s.scope_id,s.paused)
+    if(c.operation==='Resume'&&current(s)?.status==='unknown')checking(current(s))
     if(c.operation==='ReviewDecided')s.local.runs.at(-1).status=c.decision==='approve'?'approved':'returned'
   }
   return result
@@ -129,10 +201,39 @@ function complete(state,b,s,j,message,extra={}){
     duration_ms:Date.parse(j.finished_at)-Date.parse(j.started_at),
     charges:[{agent:j.agent,model_id:j.model_id,amount_minor:j.amount_minor}],...extra})
 }
-function next(state,b,s,dir){
+function pendingMessage(j){
+  const name=j.segment_no?'第 '+j.segment_no+' 段':'本机剪辑'
+  return {code:'RECONCILE',segment_no:j.segment_no,request_id:j.request_id,task_id:j.task_id,
+    amount_minor:j.amount_minor,message:name+'回执不明，已保留预留。请按原任务核对，不会自动重发。'}
+}
+function checkOriginal(state,b,s,r,j){
+  const ctx=context(b,s),plan=s.story.plan
+  sameBinding(r,ctx)
+  sameBinding(j,ctx)
+  guard(b.approved&&!s.frozen&&s.works[0].status==='run'&&j.simulated&&
+    j.task_id&&j.task_id==='OFFLINE-'+j.request_id,'EVIDENCE_MISMATCH','原任务或审批不符')
+  if(j.agent==='editing'){
+    const edit=state.events.find(e=>e.event_id===r.edit_id&&e.event_type==='EditReady')
+    sameBinding(edit,ctx)
+    return {job:j,ctx,edit,plan,assets:r.raw,checking:true}
+  }
+  const shot=plan.segments[j.segment_no-1]
+  const config=(r.approved_quote??plan.quote).segments[j.segment_no-1]
+  guard(j.agent==='video'&&shot?.segment_no===j.segment_no&&j.model_id===shot.model_id&&
+    j.amount_minor===config.amount_minor&&isDeepStrictEqual(config,j.config)&&isDeepStrictEqual(shot.asset_ids,j.asset_ids)&&
+    !r.raw.some(a=>a.segment_no===j.segment_no),'EVIDENCE_MISMATCH','已登记或分段配置不符')
+  return {job:j,ctx,shot,kit:s.story.kit,checking:true}
+}
+function next(state,b,s,dir,kitDir){
   const r=current(s),l=state.budget,plan=s.story.plan
   if(!running(r)||s.paused||s.frozen) return null
-  verifyOriginals(dir,state,b,s)
+  const unresolved=jobs(l,r).find(j=>j.status==='unknown')
+  if(unresolved){
+    guard(r.status==='checking','UNKNOWN','需要用户确认核对原任务')
+    return checkOriginal(state,b,s,r,unresolved)
+  }
+  guard(r.status!=='checking','JOB_STATE','找不到待核对任务')
+  verifyOriginals(dir,state,b,s,r.approved_quote)
   const pending=jobs(l,r).filter(j=>j.status==='queued')
   // Consume rule-based preparation charges once. Video and editing settle only with a registered result.
   for(const j of pending.filter(x=>!x.segment_no&&x.agent!=='editing')){
@@ -143,6 +244,8 @@ function next(state,b,s,dir){
   if(job){
     const n=job.segment_no,shot=plan.segments[n-1]
     guard(!r.raw.some(a=>a.segment_no===n),'ALREADY_DONE','已有合格片段，不再派发')
+    const source=kitDir&&kitCopy({shot,ctx:r,kit:s.story.kit},kitDir)
+    if(source)job.local_sha256=createHash('sha256').update(readFileSync(source)).digest('hex')
     take(l,job)
     r.status='rendering'
     report(state,b,s,'SegmentReady','media','video','已领取第 '+n+' 段 · '+job.model_id,{
@@ -166,9 +269,16 @@ function next(state,b,s,dir){
 function accept(state,b,s,t,result){
   const r=current(s),j=jobs(state.budget,r).find(j=>j.request_id===t.job.request_id)
   sameBinding(r,t.ctx)
+  sameBinding(context(b,s),t.ctx)
+  if(t.checking&&t.edit&&j?.status==='unknown'){
+    checkOriginal(state,b,s,r,j)
+    q.reconcile(state.budget,j.request_id,{source:'platform',task_id:j.task_id})
+  }
   guard(j?.status==='submitted','JOB_STATE','回执不属于当前任务')
   if(t.shot){
     sameBinding(result,t.ctx,j.segment_no)
+    guard(result.segment_no===j.segment_no&&!r.raw.some(a=>a.segment_no===j.segment_no)&&
+      isDeepStrictEqual(result.asset_ids,j.asset_ids),'SCOPE_MISMATCH','请核对回执段号和引用')
     r.raw.push(result)
     complete(state,b,s,j,'第 '+j.segment_no+' 段已入库 · 本机合成测试',{asset_id:result.asset_id})
     r.status='queued'
@@ -192,12 +302,16 @@ function accept(state,b,s,t,result){
   }
   update(state,s)
 }
+function kitCopy(t,kitDir){
+  const key=presets[t.kit]?.files[t.shot.segment_no-1]
+  if(!key||(t.ctx.revision!==1&&key!=='show'))return null
+  const alternate=key==='show'&&t.ctx.revision%2===0
+  return join(kitDir,(alternate?'show2':key)+'.mp4')
+}
 async function fromKit(t,kitDir,file){
-  const n=t.shot.segment_no,key=presets[t.kit].files[n-1]
-  if(t.ctx.revision===1||key==='show'){
-    const alternate=key==='show' && t.ctx.revision%2===0
-    return copyFile(join(kitDir,(alternate?'show2':key)+'.mp4'),file)
-  }
+  const source=kitCopy(t,kitDir)
+  if(source)return copyFile(source,file)
+  const key=presets[t.kit].files[t.shot.segment_no-1]
   // A second framing for the offline example only. Match the original at each end of the shot.
   const frames=t.shot.duration_ms/40
   const scale=t.ctx.revision%2===0?'0.075':'0.035'
@@ -218,12 +332,12 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
     transaction(id,(state,b,s)=>{
       const r=current(s),l=state.budget
       if(!running(r))return
-      const j=t&&jobs(l,r).find(x=>x.request_id===t.job.request_id)
-      if(j&&['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT','MEDIA_PENDING','DOWNLOAD_FAILED'].includes(error.code)){
+      const j=jobs(l,r).find(x=>t?x.request_id===t.job.request_id:x.status==='unknown')
+      if(j&&(j.status==='unknown'||['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT','MEDIA_PENDING','DOWNLOAD_FAILED'].includes(error.code))){
         q.reconcile(l,j.request_id,{source:'unavailable'})
         r.status='unknown'
-        r.error={code:'RECONCILE',segment_no:j.segment_no,message:'任务回执不明，已保留预留，等待核对原任务或账单。不会自动重发。'}
-        report(state,b,s,'CallUnknown','video','control',r.error.message,{...r.error,request_id:j.request_id})
+        r.error=pendingMessage(j)
+        report(state,b,s,'CallUnknown',j.role,'control',r.error.message,{...r.error,request_id:j.request_id})
         update(state,s)
         s.version++
         return
@@ -241,28 +355,48 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
       s.version++
     })
   }
+  async function recover(id,t){
+    const j=t.job
+    let raw
+    try{
+      const source=kitCopy(t,kitDir)
+      const proof=lookup?await lookup(structuredClone(j)):
+        j.local_sha256&&source?{request_id:j.request_id,task_id:j.task_id,file:source,sha256:j.local_sha256}:null
+      guard(proof?.request_id===j.request_id&&j.task_id&&proof.task_id===j.task_id&&proof.file&&
+        [...fields,'segment_no','model_id','agent','role','amount_minor','simulated'].every(k=>proof[k]===undefined||proof[k]===j[k])&&
+        (!proof.asset_ids||isDeepStrictEqual(j.asset_ids,proof.asset_ids)),'EVIDENCE_MISMATCH','原任务回执不匹配')
+      raw=await registerRaw({dir,file:proof.file,source:'offline',ctx:t.ctx,shot:t.shot})
+      guard((!proof.sha256||raw.sha256===proof.sha256)&&(!j.local_sha256||raw.sha256===j.local_sha256)&&
+        (proof.bytes===undefined||raw.bytes===proof.bytes),'ASSET_INVALID','原片校验不符')
+      transaction(id,(state,b,s)=>{
+        const job=jobs(state.budget,current(s)).find(x=>x.request_id===j.request_id)
+        checkOriginal(state,b,s,current(s),job)
+        guard(job.task_id===j.task_id&&['unknown','submitted'].includes(job.status),'JOB_STATE','回执状态已变更')
+        q.reconcile(state.budget,j.request_id,{source:'platform',task_id:j.task_id})
+        accept(state,b,s,t,raw)
+      })
+      return true
+    }catch{
+      // Only this attempt's new UUID can be discarded. The lookup source is read-only.
+      if(raw)await unlink(join(dir,mediaName(raw))).catch(()=>{})
+      return false
+    }
+  }
   async function run(id){
     while(!closing){
       let t
       try{
-        t=transaction(id,(state,b,s)=>next(state,b,s,dir))
+        t=transaction(id,(state,b,s)=>next(state,b,s,dir,render?null:kitDir))
         if(!t)return
+        if(t.checking&&t.shot){
+          if(await recover(id,t))continue
+          reject(id,{code:'RECEIPT_UNKNOWN'},t)
+          return
+        }
         const result=t.shot?await generateOffline({...t,dir,render:render??(({file})=>fromKit(t,kitDir,file))}):await editor({...t,dir})
         transaction(id,(state,b,s)=>accept(state,b,s,t,result))
       }catch(e){
-        if(t?.shot && lookup && ['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT'].includes(e.code)){
-          const proof=await Promise.resolve().then(()=>lookup(t.job)).catch(()=>null)
-          if(proof?.task_id===t.job.task_id&&proof?.request_id===t.job.request_id&&proof?.file){
-            try{
-              const raw=await generateOffline({...t,dir,render:({file})=>copyFile(proof.file,file)})
-              transaction(id,(state,b,s)=>{
-                q.reconcile(state.budget,t.job.request_id,{source:'platform',task_id:proof.task_id})
-                accept(state,b,s,t,raw)
-              })
-              continue
-            }catch{}
-          }
-        }
+        if(t?.shot&&!t.checking&&lookup&&['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT'].includes(e.code)&&await recover(id,t))continue
         reject(id,e,t);return
       }
     }
@@ -281,10 +415,10 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
       const l=state.budget
       s.paused=true
       q.pause(l,s.scope_id,true)
-      for(const j of jobs(l,r).filter(j=>['sending','submitted'].includes(j.status))){
+      for(const j of jobs(l,r).filter(j=>['sending','submitted','unknown'].includes(j.status))){
         q.reconcile(l,j.request_id,{source:'unavailable'})
         r.status='unknown'
-        r.error={code:'RECONCILE',message:'上次中断，未找到完成回执。保留预留，待核对，不重发。'}
+        r.error=pendingMessage(j)
       }
       report(state,b,s,'Paused','control','human',r.error?.message??'重启后暂停，等待人工恢复')
       update(state,s)

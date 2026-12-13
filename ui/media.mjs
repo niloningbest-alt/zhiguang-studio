@@ -31,22 +31,34 @@ export function localPanel(j,state){
   if(!nativeMode||!j.story||j.frozen||!j.works[0])return ''
   const {r,w,redo,price}=localInfo(j)
   if(!j.local&&!j.story.kit&&(w.status!=='run'||w.revision>1))return '<p>历史模拟任务没有本机原片。请从创作台登记完整原图，重新核对分镜和原片。</p>'
-  const shots=j.story.plan.segments,kit=!!j.story.kit,active=['queued','rendering','cutting'].includes(r?.status)
+  const shots=j.story.plan.segments,kit=!!j.story.kit,active=['queued','rendering','cutting','checking'].includes(r?.status)
+  const pending=state.budget?.jobs.filter(x=>x.work_id===w.work_id&&x.revision===w.revision&&x.status==='queued')??[]
+  const canCancel=pending.length&&(r?.status==='error'||r?.status==='queued'&&j.paused)
+  const stopped=['error','cancelled'].includes(r?.status)
+  const needsQuote=r?.status==='cancelled'||r?.proposal||['PRICE_CHANGED','MODEL_UNAVAILABLE'].includes(r?.error?.code)
   const photos=new Set(state.studio.library.assets.filter(a=>a.original&&a.approved).map(a=>a.asset_id))
   const missing=[...new Set(shots.flatMap(s=>s.asset_ids).filter(id=>!photos.has(id)))]
   const raw=r?.raw??j.local?.imports.filter(a=>a.revision===w.revision)??[]
   const balance=state.balance
-  const label={queued:'已预留 · 等待领取',rendering:'正在回收、核验原片',cutting:'正在解码与剪辑',error:'任务已停止',unknown:'待核对',review:'样片已送审',approved:'样片已通过'}
+  const label={queued:'已预留 · 等待领取',rendering:'正在回收、核验原片',cutting:'正在解码与剪辑',error:'任务已停止',unknown:'待核对',checking:'正在核对原任务',cancelled:'已撤销未派发项',review:'样片已送审',approved:'样片已通过'}
   return `<div class="local-box"><div class="between"><h3>${kit?'合成动画':'自选原片'} · 本机剪辑</h3><b class="mint">${j.paused?'已暂停':label[r?.status]??'待确认'}</b></div>
     ${missing.length?`<p class="amber">请补齐 ${esc(missing.join('、'))} 的已审原件。仅有缩略图或模拟编号时，请从创作台登记完整原图并重新评审分镜。</p>`:''}
     ${shots.map(s=>{
       const a=raw.find(x=>x.segment_no===s.segment_no),use=redo&&redo!==s.segment_no
       return `<div class="raw-row"><b>0${s.segment_no}　${s.audio==='mute'?'静音':'对白'} · ${s.duration_ms/1000} 秒</b><span>${use?'复用已核验片段':a?'原片已入库':active?'等待回收':kit?'合成测试源':'待导入'}</span>
-      ${!kit&&!active&&!use&&!missing.length&&!j.paused&&w.status==='run'?`<label>确认有权使用并${a?'替换':'导入'}本段 <input data-raw="${s.segment_no}" type="file" accept="video/mp4"></label>`:''}</div>`
+      ${!kit&&!active&&r?.status!=='unknown'&&!use&&!missing.length&&!j.paused&&w.status==='run'?`<label>确认有权使用并${a?'替换':'导入'}本段 <input data-raw="${s.segment_no}" type="file" accept="video/mp4"></label>`:''}</div>`
     }).join('')}
     ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
+    ${r?.status==='unknown'?`<p class="pending-order">待核对 · ${esc(r.error?.task_id||r.error?.request_id||'原任务')} · 本项 ${amount(r.error?.amount_minor??j.local.totals.reserved_minor)}</p>
+      ${j.paused?'':`<button class="primary" data-op="Reconcile">按原编号核对并继续</button>`}`:''}
+    ${canCancel?`<button class="outline" data-op="CancelPending">撤销未派发项 · 释放 ${amount(pending.reduce((n,x)=>n+x.amount_minor,0))}</button>`:''}
+    ${stopped&&!j.paused?`<div class="actions"><button class="outline" data-op="Requote">重新核价剩余项</button>
+      ${needsQuote?'<button class="flat" data-action="limit">调整模拟总上限</button>':''}</div>
+      ${r.proposal?`<p>保留已完成片段和原账单。以下金额仅含剩余任务。</p>
+        ${r.proposal.entries.map(x=>`<p>${x.segment_no?'第 '+x.segment_no+' 段':'本机剪辑'} · ${esc(x.model_id)} · ${amount(x.amount_minor)}</p>`).join('')}
+        <button class="primary" data-op="ApproveRemainder">批准剩余 ${amount(r.proposal.amount_minor)} 并继续</button>`:''}`:''}
     ${r?.cut?`<p>竖屏 MP4 · ${r.cut.duration_ms/1000} 秒 · 第 ${w.revision} 版</p>${link(w)}`:''}
-    ${w.status==='run'&&!j.paused&&!active&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'确认恢复 · 重新预留':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
+    ${w.status==='run'&&!j.paused&&!active&&!needsQuote&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'确认恢复 · 重新预留':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
     <button class="flat" data-action="limit">模拟总上限 ${amount(balance?.limit_minor??10000)}</button></div>
     <p>${kit?'演练按本次模拟报价预留，实扣 ¥ 0。返工使用本机备选镜头或重新构图，不会自动理解文字改款。':'使用自有原片，不发模型请求，剪辑免费。'}${redo?'保留合格片段，完成后需再次人工审核。':''}</p>`:''}
     ${j.local?balanceLine(j.local.totals):''}

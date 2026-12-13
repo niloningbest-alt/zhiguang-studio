@@ -1,7 +1,7 @@
 import {spawn,spawnSync} from 'node:child_process'
 import {existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {createStudio} from './core/server.mjs'
+import {createStudio,workspaceId} from './core/server.mjs'
 
 const local=name=>fileURLToPath(new URL(name,import.meta.url))
 for(const name of ['ffmpeg','ffprobe']){
@@ -34,23 +34,23 @@ try {
       console.log('本机工作台启动检查通过 · HTTP 200')
     }finally{await app.close()}
   }else{
-  show()
-  console.log('保留此窗口即可继续操作。按 Ctrl+C 关闭服务，下一次启动时保留进度。')
-  process.once('SIGINT',app.close)
-  process.once('SIGTERM',app.close)
+    show()
+    console.log('保留此窗口即可继续操作。按 Ctrl+C 关闭服务，下一次启动时保留进度。')
+    process.once('SIGINT',app.close)
+    process.once('SIGTERM',app.close)
   }
 } catch(error) {
   let running=false
   if(error.code==='EADDRINUSE') {
     try {
       const r=await fetch(home,{redirect:'error',signal:AbortSignal.timeout(3000)})
-      running=r.ok && r.headers.get('set-cookie')?.startsWith('zg_'+port+'=') &&
+      running=r.ok && r.headers.get('x-zg-workspace')===workspaceId() && r.headers.get('set-cookie')?.startsWith('zg_'+port+'=') &&
         (await r.text()).includes('织光 Studio · G3 本机工作台')
     } catch {}
   }
   if(running) show()
   else {
-    console.error(error.code==='EADDRINUSE'?'请先关闭其他版本或占用 47831 端口的程序。':'无法启动，请检查程序文件及数据目录。')
+    console.error(error.code==='EADDRINUSE'?'端口 '+port+' 已被其他目录的工作台或其他程序占用。未打开浏览器，未写入本目录的数据库。请先关闭占用端口的程序。':'无法启动，请检查程序文件及数据目录。')
     process.exitCode=1
   }
 }

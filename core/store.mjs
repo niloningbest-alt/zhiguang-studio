@@ -115,7 +115,7 @@ export function openStore(dbPath, engine) {
       }
     })
 
-    function execute(c, trusted) {
+    function execute(c, trusted, replayOnly=false) {
       // A wrong account or protocol must not probe or reserve a valid receipt ID.
       if (c?.contract_version !== version || c.account_id !== ACCOUNT || !validId(c.command_id)) {
         try { checkCommand(c) } catch (error) { return businessError(error, c) }
@@ -133,12 +133,14 @@ export function openStore(dbPath, engine) {
       return transact(() => {
         const id = c.command_id
         const found = lookup.get(id)
+        if(replayOnly&&!found)return null
         const row = read.get()
         let result, outcome
         if (found) {
           if (found.digest === hash) {
             outcome = 'replayed'
             result = { http: found.http, body: JSON.parse(found.response) }
+            Object.defineProperty(result,'replayed',{value:true})
           } else {
             outcome = 'conflict'
             result = rejected(409, 'COMMAND_CONFLICT', '同一操作编号对应不同内容',
@@ -176,7 +178,12 @@ export function openStore(dbPath, engine) {
     const poll = db.prepare('SELECT data FROM snapshot WHERE singleton = 1 AND event_seq <> ?')
     return {
       snapshot: after => poll.get(after ?? -1)?.data,
-      execute,
+      execute:(c,trusted)=>execute(c,trusted),
+      // Resolve the original receipt before mutable scope/version checks. No insert on a miss.
+      replayMedia(c,sha256){
+        checkCommand(c)
+        return execute(c,c.operation==='ImportRaw'?{raw:{sha256}}:{images:[{sha256}]},true)
+      },
       // Internal worker transitions use the same write lock and event cursor as UI commands.
       mutate(fn) {
         return transact(()=>{
