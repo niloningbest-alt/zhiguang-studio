@@ -1,0 +1,140 @@
+{
+  "source": "local synthetic SQLite or test clock, no charge",
+  "ledger": {
+    "currency": "CNY",
+    "limit_minor": 10000,
+    "jobs": [
+      {
+        "account_id": "AC-01",
+        "batch_id": "B-1002",
+        "scope_id": "S-1002-01",
+        "sku_id": "VEST-GRAY",
+        "plan_version": 1,
+        "work_id": "W-1002-01-001",
+        "revision": 1,
+        "story_id": "P-0001",
+        "request_id": "platform",
+        "segment_no": 1,
+        "role": "video",
+        "agent": "video",
+        "amount_minor": 800,
+        "simulated": true,
+        "model_id": "ty-fast",
+        "asset_ids": [
+          "REF-1"
+        ],
+        "status": "settled",
+        "attempt": 1,
+        "queued_at": "2026-12-13T10:12:51.713Z",
+        "checks": [
+          {
+            "at": "2026-12-13T10:12:51.720Z",
+            "source": "platform",
+            "outcome": "submitted"
+          }
+        ],
+        "started_at": "2026-12-13T10:12:51.713Z",
+        "task_id": "ORIGINAL",
+        "submitted_at": "2026-12-13T10:12:51.720Z",
+        "receipt_id": "B1",
+        "settled_minor": 800,
+        "finished_at": "2026-12-13T10:12:51.721Z"
+      },
+      {
+        "account_id": "AC-01",
+        "batch_id": "B-1002",
+        "scope_id": "S-1002-01",
+        "sku_id": "VEST-GRAY",
+        "plan_version": 1,
+        "work_id": "W-1002-01-001",
+        "revision": 1,
+        "story_id": "P-0001",
+        "request_id": "bill",
+        "segment_no": 1,
+        "role": "video",
+        "agent": "video",
+        "amount_minor": 800,
+        "simulated": true,
+        "model_id": "ty-fast",
+        "asset_ids": [
+          "REF-1"
+        ],
+        "status": "settled",
+        "attempt": 1,
+        "queued_at": "2026-12-13T10:12:51.714Z",
+        "checks": [
+          {
+            "at": "2026-12-13T10:12:51.724Z",
+            "source": "bill",
+            "outcome": "settled"
+          }
+        ],
+        "started_at": "2026-12-13T10:12:51.714Z",
+        "unknown_at": "2026-12-13T10:12:51.722Z",
+        "receipt_id": "B2",
+        "settled_minor": 800,
+        "finished_at": "2026-12-13T10:12:51.724Z"
+      },
+      {
+        "account_id": "AC-01",
+        "batch_id": "B-1002",
+        "scope_id": "S-1002-01",
+        "sku_id": "VEST-GRAY",
+        "plan_version": 1,
+        "work_id": "W-1002-01-001",
+        "revision": 1,
+        "story_id": "P-0001",
+        "request_id": "unresolved",
+        "segment_no": 1,
+        "role": "video",
+        "agent": "video",
+        "amount_minor": 800,
+        "simulated": true,
+        "model_id": "ty-fast",
+        "asset_ids": [
+          "REF-1"
+        ],
+        "status": "unknown",
+        "attempt": 1,
+        "queued_at": "2026-12-13T10:12:51.714Z",
+        "checks": [
+          {
+            "at": "2026-12-13T10:12:51.724Z",
+            "source": "platform",
+            "outcome": "unknown"
+          },
+          {
+            "at": "2026-12-13T10:12:51.724Z",
+            "source": "bill",
+            "outcome": "unknown"
+          }
+        ],
+        "started_at": "2026-12-13T10:12:51.715Z",
+        "unknown_at": "2026-12-13T10:12:51.724Z"
+      }
+    ],
+    "paused": [],
+    "adjustments": []
+  },
+  "balance": {
+    "paid_minor": 0,
+    "reserved_minor": 800,
+    "simulated_minor": 1600,
+    "by_role": {
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 800,
+        "simulated_minor": 1600
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 800,
+        "simulated_minor": 1600
+      }
+    },
+    "processing_ms": 33,
+    "elapsed_ms": 17
+  }
+}

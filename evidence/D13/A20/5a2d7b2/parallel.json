@@ -1,0 +1,102 @@
+{
+  "source": "local synthetic SQLite or test clock, no charge",
+  "ledger": {
+    "currency": "CNY",
+    "limit_minor": 10000,
+    "jobs": [
+      {
+        "account_id": "AC-01",
+        "batch_id": "B-1002",
+        "scope_id": "S-1002-01",
+        "sku_id": "VEST-GRAY",
+        "plan_version": 1,
+        "work_id": "W-1002-01-001",
+        "revision": 1,
+        "story_id": "P-0001",
+        "request_id": "video",
+        "segment_no": 1,
+        "role": "video",
+        "agent": "video",
+        "amount_minor": 800,
+        "simulated": true,
+        "model_id": "ty-fast",
+        "asset_ids": [
+          "REF-1"
+        ],
+        "status": "settled",
+        "attempt": 1,
+        "queued_at": "2026-12-13T00:00:00.000Z",
+        "checks": [],
+        "started_at": "2026-12-13T00:00:00.000Z",
+        "task_id": "T1",
+        "submitted_at": "2026-12-13T00:00:00.000Z",
+        "receipt_id": "B1",
+        "settled_minor": 800,
+        "finished_at": "2026-12-13T00:00:05.000Z"
+      },
+      {
+        "account_id": "AC-01",
+        "batch_id": "B-1002",
+        "scope_id": "S-2",
+        "sku_id": "TOP",
+        "plan_version": 1,
+        "work_id": "W-2",
+        "revision": 1,
+        "story_id": "P-0001",
+        "request_id": "cut",
+        "segment_no": 0,
+        "role": "editing",
+        "agent": "editing",
+        "amount_minor": 100,
+        "simulated": true,
+        "model_id": "text-lite",
+        "asset_ids": [
+          "REF-1"
+        ],
+        "status": "settled",
+        "attempt": 1,
+        "queued_at": "2026-12-13T00:00:00.000Z",
+        "checks": [],
+        "started_at": "2026-12-13T00:00:02.000Z",
+        "task_id": "T2",
+        "submitted_at": "2026-12-13T00:00:02.000Z",
+        "receipt_id": "B2",
+        "settled_minor": 100,
+        "finished_at": "2026-12-13T00:00:06.000Z"
+      }
+    ],
+    "paused": [],
+    "adjustments": []
+  },
+  "result": {
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "simulated_minor": 900,
+    "by_role": {
+      "video": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 800
+      },
+      "editing": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 100
+      }
+    },
+    "by_sku": {
+      "VEST-GRAY": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 800
+      },
+      "TOP": {
+        "paid_minor": 0,
+        "reserved_minor": 0,
+        "simulated_minor": 100
+      }
+    },
+    "processing_ms": 9000,
+    "elapsed_ms": 6000
+  }
+}

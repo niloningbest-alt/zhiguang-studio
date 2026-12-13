@@ -1,0 +1,233 @@
+{
+  "ctx": {
+    "account_id": "AC-01",
+    "batch_id": "B-1002",
+    "scope_id": "S-1002-01",
+    "sku_id": "VEST-GRAY",
+    "plan_version": 1,
+    "work_id": "W-1002-01-001",
+    "revision": 1,
+    "story_id": "P-0001"
+  },
+  "edit": {
+    "account_id": "AC-01",
+    "batch_id": "B-1002",
+    "scope_id": "S-1002-01",
+    "sku_id": "VEST-GRAY",
+    "plan_version": 1,
+    "work_id": "W-1002-01-001",
+    "revision": 1,
+    "story_id": "P-0001",
+    "event_id": "EDIT-d13a0fc8-0d8c-45b2-8336-27e87d32f92c",
+    "event_seq": 1,
+    "contract_version": "C1",
+    "event_type": "EditReady",
+    "occurred_at": "2026-12-13T10:09:38.540Z",
+    "from_role": "media",
+    "to_role": "editing",
+    "payload": {
+      "shot_plan_version": 1,
+      "segment_count": 2,
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "message": "2 段本机原片已按分镜顺序交给剪辑"
+    }
+  },
+  "failures": [
+    {
+      "reason": "缺段",
+      "code": "SEGMENT_SET_INVALID",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "sku_id": "VEST-GRAY",
+      "revision": 1,
+      "message": "请核对第 2 段，缺片、重号或乱序",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    },
+    {
+      "reason": "错款",
+      "code": "SCOPE_MISMATCH",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "sku_id": "TOP-BEIGE",
+      "revision": 1,
+      "message": "第 2 段的款式不符，请重新核对",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    },
+    {
+      "reason": "段号重复",
+      "code": "SEGMENT_SET_INVALID",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "sku_id": "VEST-GRAY",
+      "revision": 1,
+      "message": "请核对第 2 段，缺片、重号或乱序",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    },
+    {
+      "reason": "旧修订",
+      "code": "STALE_VERSION",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "sku_id": "VEST-GRAY",
+      "revision": 2,
+      "message": "第 2 段的修订不符，请重新核对",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    },
+    {
+      "reason": "只有链接",
+      "code": "ASSET_NOT_LOCAL",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 2,
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false,
+          "url": "https://example.invalid/file"
+        }
+      ],
+      "sku_id": "VEST-GRAY",
+      "revision": 1,
+      "message": "第 2 段必须先登记本机原片，链接或模拟编号无效",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    },
+    {
+      "reason": "损坏文件",
+      "code": "ASSET_INVALID",
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+          "duration_ms": 7000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ],
+      "sku_id": "VEST-GRAY",
+      "revision": 1,
+      "message": "第 2 段原片大小或摘要不符，请重新取回",
+      "retained": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "job_delta": 0,
+      "paid_delta": 0
+    }
+  ],
+  "repaired": [
+    {
+      "segment_no": 1,
+      "asset_id": "RAW-684e4a30-36c6-40dd-9360-e56d2f79ac44",
+      "start_ms": 0,
+      "end_ms": 7000,
+      "source_duration_ms": 7000,
+      "audio": "mute"
+    },
+    {
+      "segment_no": 2,
+      "asset_id": "RAW-c5f91d26-7286-4929-aa29-e91e2cbef441",
+      "start_ms": 7000,
+      "end_ms": 18000,
+      "source_duration_ms": 11000,
+      "audio": "mute"
+    }
+  ],
+  "source": "本机技术测试信号，仅验证文件与顺序"
+}

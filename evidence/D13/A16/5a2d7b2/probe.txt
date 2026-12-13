@@ -1,0 +1,30 @@
+Zhiguang-G3-21s.mp4 021663690D743CED8064E7E807CF4EE6216A3B9723588C82B72F36CAA9082D71
+stream|codec_name=h264|width=720|height=1280|duration=21.000000|nb_frames=525
+stream|codec_name=aac|duration=21.000000|nb_frames=986
+silence_start: 0
+silence_end: 0.293896 | silence_duration: 0.293896
+silence_start: 1.679312
+silence_end: 2.092958 | silence_duration: 0.413646
+silence_start: 2.976062
+silence_end: 3.390792 | silence_duration: 0.414729
+silence_start: 5.392437
+silence_end: 6.070396 | silence_duration: 0.677958
+silence_start: 8.562708
+silence_end: 21 | silence_duration: 12.437292
+Zhiguang-G3-21s-V2.mp4 8FF9365777622CFA6812CB623864674D03F1862F17F9DB2D43CC46F6A92875F3
+stream|codec_name=h264|width=720|height=1280|duration=21.000000|nb_frames=525
+stream|codec_name=aac|duration=21.000000|nb_frames=986
+silence_start: 0
+silence_end: 0.293896 | silence_duration: 0.293896
+silence_start: 1.679312
+silence_end: 2.092958 | silence_duration: 0.413646
+silence_start: 2.976062
+silence_end: 3.390792 | silence_duration: 0.414729
+silence_start: 5.392437
+silence_end: 6.070396 | silence_duration: 0.677958
+silence_start: 8.562708
+silence_end: 21 | silence_duration: 12.437292
+Zhiguang-G3-18s.mp4 5F81F4F3980DF8C5F39586160477497FB99D2AE8DDF6BE7819ED14BF690BE8BE
+stream|codec_name=h264|width=720|height=1280|duration=18.000000|nb_frames=450
+Zhiguang-G3-11s.mp4 830DF5762A98E198EFB0C48C41ED51A789E65513C2FD4DCB6A89C196B40D6E46
+stream|codec_name=h264|width=720|height=1280|duration=11.000000|nb_frames=275
