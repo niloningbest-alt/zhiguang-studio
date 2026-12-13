@@ -123,8 +123,9 @@ function localOrder(state,c,dir,trusted){
   }else{
     guard(!running(r),'ALREADY_CLAIMED','已领取本次制作，请查看进度')
     guard(!jobs(l,ctx).some(j=>j.status==='unknown'),'UNKNOWN','回执待核对，已停止重发')
-    verifyOriginals(dir,state,b,s,r?.approved_quote)
     const redo=affected(s), prior=local.runs.find(x=>x.revision===w.revision-1)
+    const approved=r?.approved_quote??prior?.approved_quote
+    verifyOriginals(dir,state,b,s,approved)
     guard(w.revision===1||prior?.cut&&redo,'STALE_VERSION','旧任务没有可复用原片，请在创作台新建分镜')
     if(c.operation==='ImportRaw'){
       guard(mode==='import'&&trusted?.raw,'ASSET_NOT_LOCAL','请在本机选择已授权的 MP4 原片')
@@ -151,7 +152,7 @@ function localOrder(state,c,dir,trusted){
       log('人工继续本次任务，复用已完成片段',{kept:r.raw.map(a=>a.asset_id)})
     }else{
       const charges=mode==='import'?[{agent:'editing',role:'editing',model_id:'local-ffmpeg',amount_minor:0}]:
-        plan.quote.charges.filter(x=>!redo||x.segment_no===redo||x.agent==='editing')
+        (approved??plan.quote).charges.filter(x=>!redo||x.segment_no===redo||x.agent==='editing')
       const total=charges.reduce((n,x)=>n+x.amount_minor,0)
       guard(c.amount_minor===total,'PRICE_CHANGED','本次增量报价有变，请核对后再制作')
       const raw=local.imports.filter(a=>a.revision===ctx.revision)
@@ -167,9 +168,9 @@ function localOrder(state,c,dir,trusted){
         const job=q.enqueue(l,{...ctx,...row,simulated:true,segment_no:n,asset_ids:shot?.asset_ids??[],
           request_id:ctx.work_id+'-V'+ctx.revision+'-'+row.agent+'-'+n})
         job.approval_id=c.command_id
-        if(shot) job.config=structuredClone(plan.quote.segments[n-1])
+        if(shot) job.config=structuredClone((approved??plan.quote).segments[n-1])
       }
-      local.runs.push({...ctx,raw,approval_id:c.command_id,amount_minor:total,status:'queued',started_at:now()})
+      local.runs.push({...ctx,raw,...(approved&&{approved_quote:approved}),approval_id:c.command_id,amount_minor:total,status:'queued',started_at:now()})
       log('本次费用已预留，等待领取',{reserved_minor:total,kept:raw.map(a=>a.asset_id),affected:redo})
     }
   }
@@ -211,7 +212,7 @@ function checkOriginal(state,b,s,r,j){
   sameBinding(r,ctx)
   sameBinding(j,ctx)
   guard(b.approved&&!s.frozen&&s.works[0].status==='run'&&j.simulated&&
-    j.task_id&&j.task_id==='OFFLINE-'+j.request_id,'EVIDENCE_MISMATCH','原任务或审批不符')
+    j.task_id&&j.request_id&&j.task_id==='OFFLINE-'+j.request_id,'EVIDENCE_MISMATCH','原任务或审批不符')
   if(j.agent==='editing'){
     const edit=state.events.find(e=>e.event_id===r.edit_id&&e.event_type==='EditReady')
     sameBinding(edit,ctx)
@@ -337,7 +338,7 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
         q.reconcile(l,j.request_id,{source:'unavailable'})
         r.status='unknown'
         r.error=pendingMessage(j)
-        report(state,b,s,'CallUnknown',j.role,'control',r.error.message,{...r.error,request_id:j.request_id})
+        report(state,b,s,'CallUnknown',j.role,'control',r.error.message,{...r.error,reserved_minor:j.amount_minor,amount_minor:0})
         update(state,s)
         s.version++
         return
@@ -364,9 +365,11 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
         j.local_sha256&&source?{request_id:j.request_id,task_id:j.task_id,file:source,sha256:j.local_sha256}:null
       guard(proof?.request_id===j.request_id&&j.task_id&&proof.task_id===j.task_id&&proof.file&&
         [...fields,'segment_no','model_id','agent','role','amount_minor','simulated'].every(k=>proof[k]===undefined||proof[k]===j[k])&&
-        (!proof.asset_ids||isDeepStrictEqual(j.asset_ids,proof.asset_ids)),'EVIDENCE_MISMATCH','原任务回执不匹配')
+        (proof.config===undefined||isDeepStrictEqual(j.config,proof.config))&&
+        (proof.ctx===undefined||fields.every(k=>proof.ctx?.[k]===j[k]))&&
+        (proof.asset_ids===undefined||isDeepStrictEqual(j.asset_ids,proof.asset_ids)),'EVIDENCE_MISMATCH','原任务回执不匹配')
       raw=await registerRaw({dir,file:proof.file,source:'offline',ctx:t.ctx,shot:t.shot})
-      guard((!proof.sha256||raw.sha256===proof.sha256)&&(!j.local_sha256||raw.sha256===j.local_sha256)&&
+      guard((proof.sha256===undefined||raw.sha256===proof.sha256)&&(!j.local_sha256||raw.sha256===j.local_sha256)&&
         (proof.bytes===undefined||raw.bytes===proof.bytes),'ASSET_INVALID','原片校验不符')
       transaction(id,(state,b,s)=>{
         const job=jobs(state.budget,current(s)).find(x=>x.request_id===j.request_id)

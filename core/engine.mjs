@@ -136,7 +136,7 @@ function review(s,c,log,result) {
     result.released=release(s,log)
   } else {
     log('ReworkRequested','control','director','导演收到返工要求，保留原话与时间位置',w,{
-      ...decision, next_revision:w.revision+1, extra_estimate_minor:w.local_cut?reworkCost(s.story.plan,decision.analysis.segment_no,s.local.mode):s.story?.plan.quote.amount_minor??unit_minor,
+      ...decision, next_revision:w.revision+1, extra_estimate_minor:w.local_cut?reworkCost(s.story.plan,decision.analysis.segment_no,s.local.mode,s.local.runs.at(-1)?.approved_quote):s.story?.plan.quote.amount_minor??unit_minor,
       hypothesis:decision.analysis?.hypothesis??'由导演复核对应分镜、参考图与生成结果', evidence:w.cut_asset_id
     })
     delete w.local_cut
@@ -146,8 +146,8 @@ function review(s,c,log,result) {
     result.released=0
   }
 }
-export function reworkCost(plan,no,mode) {
-  return mode==='import'?0:plan.quote.charges.filter(x=>x.segment_no===no||x.agent==='editing').reduce((sum,c)=>sum+c.amount_minor,0)
+export function reworkCost(plan,no,mode,quote=plan.quote) {
+  return mode==='import'?0:quote.charges.filter(x=>x.segment_no===no||x.agent==='editing').reduce((sum,c)=>sum+c.amount_minor,0)
 }
 function manifest(state,batch,s) {
   const product=s.story?.plan.product??catalog.find(p=>p.sku_id===s.sku_id)

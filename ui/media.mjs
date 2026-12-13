@@ -21,7 +21,8 @@ export function testPanel(studio){
 export function localInfo(j){
   const w=j.works[0],r=j.local?.runs.find(r=>r.revision===w?.revision)
   const redo=w?.revision>1?j.decisions.findLast(d=>d.decision==='return')?.analysis?.segment_no:0
-  const price=j.story?.kit?(redo?j.story.plan.quote.charges.filter(c=>c.segment_no===redo||c.agent==='editing').reduce((n,c)=>n+c.amount_minor,0):j.story.plan.quote.amount_minor):0
+  const quote=j.local?.runs.at(-1)?.approved_quote??j.story?.plan.quote
+  const price=j.story?.kit?(redo?quote.charges.filter(c=>c.segment_no===redo||c.agent==='editing').reduce((n,c)=>n+c.amount_minor,0):j.story.plan.quote.amount_minor):0
   return {r,w,redo,price:r?r.retry_minor??0:price}
 }
 export function link(w){
@@ -33,6 +34,7 @@ export function localPanel(j,state){
   if(!j.local&&!j.story.kit&&(w.status!=='run'||w.revision>1))return '<p>历史模拟任务没有本机原片。请从创作台登记完整原图，重新核对分镜和原片。</p>'
   const shots=j.story.plan.segments,kit=!!j.story.kit,active=['queued','rendering','cutting','checking'].includes(r?.status)
   const pending=state.budget?.jobs.filter(x=>x.work_id===w.work_id&&x.revision===w.revision&&x.status==='queued')??[]
+  const unknown=state.budget?.jobs.find(x=>x.work_id===w.work_id&&x.revision===w.revision&&x.status==='unknown')??r?.error
   const canCancel=pending.length&&(r?.status==='error'||r?.status==='queued'&&j.paused)
   const stopped=['error','cancelled'].includes(r?.status)
   const needsQuote=r?.status==='cancelled'||r?.proposal||['PRICE_CHANGED','MODEL_UNAVAILABLE'].includes(r?.error?.code)
@@ -49,8 +51,8 @@ export function localPanel(j,state){
       ${!kit&&!active&&r?.status!=='unknown'&&!use&&!missing.length&&!j.paused&&w.status==='run'?`<label>确认有权使用并${a?'替换':'导入'}本段 <input data-raw="${s.segment_no}" type="file" accept="video/mp4"></label>`:''}</div>`
     }).join('')}
     ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
-    ${r?.status==='unknown'?`<p class="pending-order">待核对 · ${esc(r.error?.task_id||r.error?.request_id||'原任务')} · 本项 ${amount(r.error?.amount_minor??j.local.totals.reserved_minor)}</p>
-      ${j.paused?'':`<button class="primary" data-op="Reconcile">按原编号核对并继续</button>`}`:''}
+    ${r?.status==='unknown'?`<p class="pending-order">待核对 · ${unknown?.segment_no?'第 '+unknown.segment_no+' 段':'本机剪辑'} · 本项 ${amount(unknown?.amount_minor??j.local.totals.reserved_minor)}<br>任务 ${esc(unknown?.task_id||'尚无编号')}<br>请求 ${esc(unknown?.request_id||'待核对')}</p>
+      ${j.paused?'点「恢复」核对原任务。':`<button class="primary" data-op="Reconcile">按原编号核对并继续</button>`}`:''}
     ${canCancel?`<button class="outline" data-op="CancelPending">撤销未派发项 · 释放 ${amount(pending.reduce((n,x)=>n+x.amount_minor,0))}</button>`:''}
     ${stopped&&!j.paused?`<div class="actions"><button class="outline" data-op="Requote">重新核价剩余项</button>
       ${needsQuote?'<button class="flat" data-action="limit">调整模拟总上限</button>':''}</div>

@@ -107,7 +107,7 @@ export async function nativeMedia(dbPath,engine,options={}){
               const state=JSON.parse(store.snapshot())
               const {b,s,ctx,plan}=selected(state,c)
               guard(!s.story.kit,'SCOPE_MISMATCH','演练片与自选原片分开使用')
-              verifyOriginals(dir,state,b,s,s.local?.runs.find(r=>r.revision===ctx.revision)?.approved_quote)
+              verifyOriginals(dir,state,b,s,s.local?.runs.at(-1)?.approved_quote)
               const shot=plan.segments[c.segment_no-1]
               guard(shot,'SEGMENT_SET_INVALID','段号不符')
               trusted.raw=await registerRaw({dir,file,ctx,shot})
