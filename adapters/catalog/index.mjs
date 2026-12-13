@@ -159,7 +159,8 @@ export function quoteModels(models,segments,overrides=[]) {
   requireC1(Array.isArray(overrides)&&overrides.length<=segments.length&&
     overrides.every(o=>only(o,['model_id','params'])&&
       (o.model_id===undefined||typeof o.model_id==='string'&&/^[\w-]{1,80}$/.test(o.model_id))&&
-      (o.params===undefined||record(o.params))),
+      (o.params===undefined||only(o.params,['ratio','resolution'])&&
+        Object.values(o.params).every(v=>typeof v==='string'&&v.length<=16))),
     'MODEL_PARAMS','分段模型或参数格式不正确，请重新选择。')
   const agents={},charges=[],issues=[],shots=[]
   function snapshot(config,shot,override={}) {
@@ -173,7 +174,7 @@ export function quoteModels(models,segments,overrides=[]) {
       if(!checked.issues.length) charges.push({role:config.role,agent:config.id,model_id,
         amount_minor:checked.amount_minor,...(shot&&{segment_no:shot.segment_no})})
     }
-    return {...model,model_id,params:checked.issues.some(i=>i.code==='MODEL_PARAMS')?null:params,
+    return {...model,model_id,name:model?.name??model_id,params,
       available:!!model,base_minor:model?.amount_minor??null,amount_minor:checked.amount_minor}
   }
   for(const d of duties) agents[d.id]={...d,...snapshot(models.agents[d.id])}
