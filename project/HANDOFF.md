@@ -200,3 +200,9 @@ dev-d10 [28c1945](https://github.com/niloningbest-alt/zhiguang-studio/commit/28c
 - 73 项通过。A01–14 回归，A15–20、A30 按离线关口记录。真实本机文件另列实测。中文合成对白接静音展示、单段、无人双段、退回重审均已用 Chrome 的手机和电脑宽度播放下载。实际用户体验与真人素材效果待验收。
 - G3 本机通过创作台核价，示例只用合成素材。自选款先审 PNG 再逐段导入 MP4。只处理首条和返修，旧编号不可当原件。独立 HTML 只演练。暂停重启不得自动发请求，未知回执先核对原单或账单。回退到 b2c6e07 与对应停服冷备，另起目录，不覆盖当前库与媒体。
 - 本次未登录、调用付费接口、产生实际扣费或发布。天悦异步映射仅经回环模拟服务验证，真实目录、Seedance 2.5 可用性和价格、账单及素材传递待核实。下一次真实试验前须另列模型、次数、时长、费用上限、发送范围并取得明确授权，密钥只经本机安全配置。授权止于 D13。
+
+## ZG-DEV-015 · D13 启动交付补充
+
+2026-12-13，上一主线 [929e28a](https://github.com/niloningbest-alt/zhiguang-studio/commit/929e28a885984643ff045ca118424dc81de0317b) 远端读回树为 aead00547ec2b4c0d7ff99aa8ae90147e638cd6b，146 项。额外抽取 15 个关键文件逐一匹配，干净副本复跑 73 项全通过。195 MB 完整包两次在线传输超时，保留完整构建与测试记录，实际在线交付 Zhiguang-Studio-G3-QuickStart.zip 与四条完整包实测的 MP4。轻量启动只在首次缺少工具时取 Node.js、FFmpeg 与 ffprobe，摘要锁定，未访问任何模型接口。安装后再启动不需要联网。
+
+本次补充只包含发行脚本、使用说明、脱敏记录与交接。运行代码仍是 [5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7)，G3 适用范围及数据回退办法不变。[独立复测结果](../evidence/D13/A16/5a2d7b2/quick.json) 与 [准备方法](../integration/quick/README.md) 分开保留。由集成负责人在 dev-d13 上继续同一任务，非强制快进后保留分支。下次开工先核对最新远端、授权及未决账单，未开启 D14。

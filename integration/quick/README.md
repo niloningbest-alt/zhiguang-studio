@@ -1,0 +1,23 @@
+# G3 轻量启动包
+
+Windows x64 · 2026-12-13 · 离线工作台的第二种包装方式
+
+完整解压 **Zhiguang-Studio-G3-QuickStart.zip**，双击最外层 **Start.cmd**，保持窗口开启。首启需要能访问 nodejs.org 和 www.gyan.dev，下载总计约 220 MB。之后在原目录直接启动。脚本不上传素材、提示词、密钥或数据库，不会打开模型接口。若网络不通，请使用已准备好工具的完整版。旧目录和数据需单独保留。
+
+本目录 Start.cmd 是发行包最外层的脚本，运行时要求旁边存在 app 目录。直接从源码启动用仓库根目录的 Start.cmd。两份脚本用途不同。轻量脚本使用 Windows 10/11 的 curl.exe、Windows PowerShell 和 .NET。工具写入发行目录内的 app/tools，不改系统 PATH 或注册表。只校验和安装下列锁定版本。
+
+| 工具 | 地址及校验 |
+| --- | --- |
+| Node.js 26.13.1 | [Windows x64](https://nodejs.org/dist/v26.13.1/win-x64/node.exe)，校验可执行文件 SHA-256 |
+| FFmpeg 9.1 essentials | [压缩包](https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip)，先校验 ZIP，再提取 ffmpeg.exe 和 ffprobe.exe。启动前复核三个程序的摘要 |
+
+指纹见 [Start.cmd](Start.cmd)。若下载失效或校验不符，请停止并核对上游版本。脚本会报告错误，不自动切换来源。
+
+## 维护者重新打包
+
+1. 使用 [完整包脚本](../package.ps1) 在新的独立目录生成未运行过的发行包。以其中的静态文件作为白名单。不要从已使用的运行目录取文件。
+2. 建立新发行目录，保留 app 下的运行代码、参考 PNG 和许可说明，略过三个 exe 与五个 MP4。外层使用本目录的 Start.cmd，按 CRLF 保存。使用说明开头说明首次联网和压缩素材。
+3. 将原五个合成视频分别以同名压缩到新包 app/fixtures/kit。命令模板为 `ffmpeg -nostdin -v error -i INPUT.mp4 -map 0:v:0 -map "0:a?" -vf "hqdn3d=2.8:2.0:5:4" -threads 4 -preset medium -crf 22 -c:v libx264 -pix_fmt yuv420p -c:a copy -movflags +faststart OUTPUT.mp4`。只对演练素材做此操作。
+4. 单独压缩发行目录，解压到另一新目录。执行两遍 `Start.cmd --check` 检查首次安装及依赖复用。按 [复测说明](../README.md) 在解压副本的 app 中运行 G3 浏览器脚本，脚本使用包内工具路径，测试文件不进包。轻量素材重新编码后衍生 MP4 的字节摘要与完整版不同。
+
+[主版本报告](../G3-REPORT.md) · [工作台与回退](../README.md)

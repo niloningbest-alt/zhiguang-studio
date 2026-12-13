@@ -2,6 +2,10 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-015 · D13 轻量启动包
+
+上次主线 [929e28a](https://github.com/niloningbest-alt/zhiguang-studio/commit/929e28a885984643ff045ca118424dc81de0317b) 已读回，146 个文件的树摘要一致，15 个关键文件单独核对，干净副本复跑 73 项通过。由于完整包在线传输超时，补充 [QuickStart 启动包](../integration/quick/README.md) 及单独复测记录。程序仍为 [5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7)，同版服务与界面。仅首启下载通用工具，凭据、模型与发布均关闭。D10–13 已完成本机联调，真实平台与业务效果未验证。未开始 D14。
+
 ## ZG-DEV-014 · D10–D13 交付
 
 2026-12-13 北京时间 · **D00–D13 已合入 main，G3 本机联调通过，平台与业务验收待核实。** [程序 5a2d7b2](https://github.com/niloningbest-alt/zhiguang-studio/commit/5a2d7b2ab6578bbf5f62e91e8f09f42ebaa25ff7) · [证据 5115697](https://github.com/niloningbest-alt/zhiguang-studio/commit/5115697d00490f2a72819362e58c0e9d9b4c1afb) · [试用与测试](../integration/G3-REPORT.md)
