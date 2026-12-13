@@ -14,6 +14,8 @@
 input[type=number]{width:82px;background:var(--soft);padding:9px;border:1px solid var(--line);border-radius:9px;text-align:center}
 input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .actions,.actions form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.scopeMetrics{display:flex;flex-wrap:wrap;gap:5px 14px}
+.scopeMetrics span{white-space:nowrap}
 .box{padding:22px;display:grid;gap:14px;min-width:0;margin-bottom:var(--gap)}
 .box .cover{width:min(100%,225px);height:245px;margin:auto}
 .box p,.box small,details{color:var(--sub);overflow-wrap:anywhere;font-size:13px;line-height:1.7}
@@ -23,6 +25,16 @@ summary{cursor:pointer}
 .progress.dense{gap:0}
 .progress.dense b{min-width:0;border-radius:0}
 .eventText,.roleComment,.detailEvent,.tip,.verdict{overflow-wrap:anywhere}
+.l12-item summary{min-height:44px;color:var(--text)}
+.l12-item[open] summary>svg{transform:rotate(180deg);color:var(--mint)}
+.l12-box>p{margin-top:15px}
+.flowInfo+.box,.revLayout+.box,.taskTabs+.box{margin-top:var(--gap)}
+.report .tip{width:100%}
+.report .reviewMarks{margin-bottom:15px}
+.report .verdict{margin-top:auto}
+.report details{margin-bottom:16px}
+.report details p{font-size:12px}
+.box details summary{padding-block:5px}
 dialog[open]{overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
 body[aria-busy] button{cursor:progress}
@@ -43,6 +55,13 @@ body[aria-busy] button{cursor:progress}
  .revLayout~.box{margin-top:var(--gap)}
  .revLayout .report{min-width:0}
  #nodeFocus{scroll-margin-bottom:90px}
+}
+@media(max-width:680px){
+ .report .decide{position:fixed;z-index:19;inset:auto 0 calc(65px + env(safe-area-inset-bottom));padding:9px var(--pad);background:var(--panel);border-top:1px solid var(--line)}
+ .report .decide button{min-height:42px}
+ #main:has(.report .decide){padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+ body:has(.report .decide) #toast{bottom:calc(136px + env(safe-area-inset-bottom))}
+ .filmBtns,.filmSeq{scroll-margin-bottom:145px}
 }
 @media(max-width:485px){
  .overview .growth{left:152px}

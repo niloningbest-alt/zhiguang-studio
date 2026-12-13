@@ -194,18 +194,18 @@ function flow() {
   const current=j.wait?7:j.generation?.revision>1?1:j.run?4:j.complete?8:4
   const k=node??Math.min(7,current)
   const series=['ScriptReady','ShotPlanReady',null,'SegmentReady','CallUpdated','CutReady','QualityChecked','ReviewDecided']
-  const latest=j.log.find(e=>e.event_type===series[k])
+  const latest=j.log.find(e=>e.event_type===series[k] || (k===1 && e.event_type==='ReworkRequested') || (k===7 && e.event_type==='ReviewRequested'))
   return `<div class="flowPg">${header('制作中心','本批 '+jobs.length+' 款商品 · 按款独立推进',nav('network','协作全景'))}
     <div class="taskTabs">${jobs.map(t=>`<button class="panel ${j===t?'current':''}" data-sku="${t.sku_id}">${thumb(t)}<div class="desc"><h4>${t.name}</h4><p>${t.stage} <span class="tabAmt">${t.done} / ${t.target} 条</span></p></div></button>`).join('')}</div>
     <section class="panel box"><div class="between"><h2>${j.name} · ${j.stage}</h2>${ledgerButton()}</div>
-    <p>完成 ${j.done} / ${j.target} 条　制作中 ${j.run}　待审 ${j.wait}　排队 ${j.queue}　可领取 ${!j.frozen&&!j.paused?j.ready:0}</p>
+    <p class="scopeMetrics"><span>完成 ${j.done} / ${j.target} 条</span><span>制作中 ${j.run}</span><span>待审 ${j.wait}</span><span>排队 ${j.queue}</span><span>可领取 ${!j.frozen&&!j.paused?j.ready:0}</span></p>
     ${j.generation?.revision>1?`<p>导演待处理第 ${j.generation.revision} 版 · ${esc(j.decisions.at(-1).feedback)}</p>`:''}
     ${actions(j)}</section>
     <section class="panel board"><div class="between flowbar"><h2>${i('Workflow',19)} 协作流程</h2><small>${duration(j.log)} · ${money(expense(j.log))}</small></div>
     ${diagram(current,j.paused||j.frozen||j.complete,k,n=>n===current?j.stage:series[n]===null?'未模拟':j.log.some(e=>e.event_type===series[n])?'有记录':'待处理')}
     <div class="flowlegend">${i('MousePointer2',15)} 点击环节查看最近一次交接</div></section>
     <section class="panel flowInfo" id="nodeFocus">${thumb(j)}<div class="fdesc"><h2>${flowRoles[k][2]}</h2>
-    <p>${latest?esc(latest.payload.message):'本款暂无该环节记录'}</p></div>${latest?`<button class="outline" data-event="${latest.event_seq}">查看交接</button>`:''}</section>
+    <p>${latest?esc(latest.payload.message):'本款暂无该环节记录'}${latest?.payload.feedback?' · '+esc(latest.payload.feedback):''}</p></div>${latest?`<button class="outline" data-event="${latest.event_seq}">查看交接</button>`:''}</section>
     ${history(j)}<section class="panel box"><details><summary>作品清单 · ${j.scope_id} · ${j.works.length} 条</summary>
     ${j.works.map(w=>`<p>${w.work_id}　V${w.revision}　${meter().find(o=>o.k===w.status).t} ${w.status==='queue'?(w.released?'已放行':'待放行'):''}</p>`).join('')}</details></section></div>`
 }
@@ -227,6 +227,7 @@ function review() {
     <div class="filmSeq"><button data-sec="0" class="segOn"><span>01</span>对白<b>10s</b></button><button data-sec="10"><span>02</span>静音展示<b>11s</b></button></div></section>
     <aside class="panel report"><div class="row tags"><span>${w.sample?'样片':'抽检'}</span><b>第 ${w.revision} 版 · 21 秒</b></div><h2>${j.name}</h2><p class="muted">${w.work_id}</p>
     <div class="tip"><b>${i('ScanEye',16)}模拟质检</b><p>${esc(check?.payload.message??'暂无记录')}</p></div>
+    <div class="reviewMarks"><div>${i('MessagesSquare',15)}00:00 – 00:10　对白</div><div>${i('VolumeX',15)}00:10 – 00:21　静音展示</div></div>
     <details><summary>核对样片编号</summary><p>${w.cut_asset_id}</p></details>
     ${w.revision>1?`<div class="tip">上次退回 · ${j.decisions.at(-1).at_ms/1000} 秒<p>${esc(j.decisions.at(-1).feedback)}</p></div>`:''}
     <div class="verdict"><p>${w.sample?'本条计入目标 '+j.target+' 条，余下 '+j.queue+' 条等待领取。':'通过后计入完成数量，不增加目标。'}${j.paused?'本款已暂停。':''}</p>
@@ -277,10 +278,14 @@ function handoff(seq) {
 function ledger(byRole=false) {
   const rows=byRole?roles.map((r,k)=>[names[k],events.filter(e=>e.from_role===r)]):jobs.map(j=>[j.name,j.log])
   const rework=expense(events.filter(e=>e.revision>1))
+  const pct=Math.round(amount()*1000/batch.amount_minor)/10
   modal('本批费用与耗时',`<div class="l12-box"><div class="l12-sum"><div><span class="l12-label">${i('Wallet',15)}模拟费用</span><strong>${money(amount())}</strong>
-    <p>方案估价 ${money(batch.amount_minor)} · 已发生返工 ${money(rework)}</p></div></div>
-    <div class="l12-switch"><button data-action="ledger" aria-pressed="${!byRole}">按商品</button><button data-action="roles" aria-pressed="${byRole}">按角色</button></div>
-    ${rows.map(([name,list])=>`<details class="l12-item"><summary class="l12-row"><span class="l12-name">${name}</span>
+    <p>方案估价 ${money(batch.amount_minor)}<br>已发生返工 ${money(rework)}</p></div>
+    <div class="l12-ring"><svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="43" stroke="var(--line)" stroke-width="5"/>
+    <circle cx="48" cy="48" r="43" pathLength="100" stroke="${pct>100?'var(--amber)':'var(--mint)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${Math.min(100,pct)} 100" transform="rotate(-90 48 48)"/></svg><span>占估价</span><strong>${pct}%</strong></div></div>
+    <div class="l12-switch"><button data-action="ledger" aria-pressed="${!byRole}">${i('Package',15)}按商品</button><button data-action="roles" aria-pressed="${byRole}">${i('Users',15)}按角色</button></div>
+    <div class="l12-row l12-head"><span>${byRole?'角色':'商品'}</span><span>累计处理</span><span>模拟费用</span></div>
+    ${rows.map(([name,list],ix)=>`<details class="l12-item"><summary class="l12-row"><span class="l12-name">${byRole?`<span class="l12-avatar">${roleMark(ix,'cost')}</span>`:thumb(jobs[ix])}${name}</span>
       <span class="l12-time">${duration(list)}</span><strong>${money(expense(list))}</strong>${i('ChevronDown',14)}</summary>
       <div class="l12-list">${(byRole?jobs:roles).map((x,k)=>{const cost=expense(list.filter(e=>byRole?e.sku_id===x.sku_id:e.from_role===x))
         return `<div><span>${byRole?x.name:names[k]}</span><span class="l12-track"><span style="width:${100*cost/(expense(list)||1)}%"></span></span><span>${money(cost)}</span></div>`}).join('')}</div></details>`).join('')}
