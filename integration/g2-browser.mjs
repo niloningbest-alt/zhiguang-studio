@@ -37,7 +37,7 @@ async function snap(name) {
   if(!save) return
   await p.evaluate(()=>document.fonts.ready)
   await p.waitForSelector('#toast.show',{state:'hidden'})
-  const buf=await p.screenshot({type:'jpeg',quality:78,animations:'disabled',fullPage:true})
+  const buf=await p.screenshot({type:'jpeg',quality:78,animations:'disabled',fullPage:p.viewportSize().width>800})
   await writeFile(new URL(name+'-'+p.viewportSize().width+'.jpg',dir),buf)
 }
 const build=async()=>{
