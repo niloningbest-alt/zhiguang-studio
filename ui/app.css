@@ -1,0 +1,63 @@
+/* G1 uses the v1.2 tokens, spacing, map and mobile breakpoints. */
+#barline{height:40px;justify-content:flex-end;gap:16px;color:var(--sub);font-size:12px;padding-top:10px}
+#barline select,option{color:var(--text);background:var(--panel)}
+#barline select{height:30px;border-radius:8px;padding:0 8px;cursor:pointer}
+#barline .flat{color:var(--mint)}
+#barline+#main{padding-top:14px}
+#sync{margin-right:auto;color:var(--mint)}
+#warning{color:var(--amber);margin-top:8px}
+#popup{color:var(--text);width:min(470px,94vw)}
+#popup::backdrop{background:var(--fog);backdrop-filter:blur(12px)}
+#popup form{display:grid;gap:12px}
+#popup .infoBox{margin:6px 0}
+.dialogRow>b,.dialogRow>input{margin-left:auto}
+input[type=number]{width:82px;background:var(--soft);padding:9px;border:1px solid var(--line);border-radius:9px;text-align:center}
+input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.actions,.actions form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.box{padding:22px;display:grid;gap:14px;min-width:0;margin-bottom:var(--gap)}
+.box .cover{width:min(100%,225px);height:245px;margin:auto}
+.box p,.box small,details{color:var(--sub);overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+summary{cursor:pointer}
+.box h2{font-size:17px}
+.box>.between{gap:10px;flex-wrap:wrap}
+.progress.dense{gap:0}
+.progress.dense b{min-width:0;border-radius:0}
+.eventText,.roleComment,.detailEvent,.tip,.verdict{overflow-wrap:anywhere}
+dialog[open]{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+body[aria-busy] button{cursor:progress}
+#activityPane{scroll-margin-top:10px}
+#toast{overflow-wrap:anywhere}
+#main .roleV12 .refRow{width:100%}
+@media(max-width:800px){
+ #barline{padding-top:0;height:34px;gap:8px;font-size:11px}
+ #barline select{padding:0 4px;max-width:40vw}
+ #barline .flat{font-size:12px;gap:2px;white-space:nowrap}
+ #toast{bottom:84px}
+ .box{padding:15px;gap:12px}
+ #popup{padding:18px}
+ .actions,.actions form{gap:7px}
+ .actions button{padding-inline:10px;font-size:13px}
+ .actions input{width:60px;padding-inline:4px}
+ .verdict{margin-top:16px}
+ .revLayout~.box{margin-top:var(--gap)}
+ .revLayout .report{min-width:0}
+ #nodeFocus{scroll-margin-bottom:90px}
+}
+@media(max-width:485px){
+ .overview .growth{left:152px}
+}
+@media(max-width:365px){
+ .overview .growth{left:142px;font-size:9px}
+ .overview .growth svg{display:none}
+ .overview .kicker,.overview .headline{font-size:12px}
+ #barline{font-size:10px;gap:5px}
+ #barline select{max-width:36vw}
+ .dialogRow{gap:6px;font-size:13px}
+ #popup input[type=number]{width:62px;padding-inline:5px}
+ .decide button{font-size:12px}
+ .labels>span{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{animation:none!important;transition:none!important}
+}
