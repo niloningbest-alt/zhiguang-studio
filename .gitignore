@@ -8,3 +8,6 @@ test-results/
 playwright-report/
 *.pem
 *.key
+/integration/*.jpg
+/integration/browser.json
+/integration/scenario.json

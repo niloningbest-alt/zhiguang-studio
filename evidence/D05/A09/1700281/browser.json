@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "nodes": 9,
+      "overlap": false,
+      "overflow": false
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "初始",
+      "event_seq": 338,
+      "numbers": [
+        24,
+        4,
+        3,
+        9
+      ],
+      "last": "ReviewRequested"
+    },
+    {
+      "label": "通过未领",
+      "event_seq": 340,
+      "numbers": [
+        25,
+        4,
+        2,
+        9
+      ],
+      "last": "BatchReleased"
+    },
+    {
+      "label": "已领两条",
+      "event_seq": 341,
+      "numbers": [
+        25,
+        6,
+        2,
+        7
+      ],
+      "last": "Claimed"
+    },
+    {
+      "label": "九条已领",
+      "event_seq": 342,
+      "numbers": [
+        25,
+        13,
+        2,
+        0
+      ],
+      "last": "Claimed"
+    },
+    {
+      "label": "电脑刷新",
+      "event_seq": 342,
+      "numbers": [
+        25,
+        13,
+        2,
+        0
+      ],
+      "last": "Claimed"
+    },
+    {
+      "label": "手机宽度刷新",
+      "event_seq": 342,
+      "numbers": [
+        25,
+        13,
+        2,
+        0
+      ],
+      "last": "Claimed"
+    }
+  ],
+  "failures": []
+}

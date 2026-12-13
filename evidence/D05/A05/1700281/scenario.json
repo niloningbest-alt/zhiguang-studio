@@ -1,0 +1,865 @@
+{
+  "track": [
+    {
+      "stage": "等待确认",
+      "event_seq": 339,
+      "A": {
+        "done": 0,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 0,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      }
+    },
+    {
+      "stage": "确认后每款一条",
+      "event_seq": 341,
+      "A": {
+        "done": 0,
+        "run": 1,
+        "wait": 0,
+        "queue": 9
+      },
+      "B": {
+        "done": 0,
+        "run": 1,
+        "wait": 0,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "两款待审",
+      "event_seq": 365,
+      "A": {
+        "done": 0,
+        "run": 0,
+        "wait": 1,
+        "queue": 9
+      },
+      "B": {
+        "done": 0,
+        "run": 0,
+        "wait": 1,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "甲通过，乙退回，甲重复批准",
+      "event_seq": 369,
+      "A": {
+        "done": 1,
+        "run": 0,
+        "wait": 0,
+        "queue": 9
+      },
+      "B": {
+        "done": 0,
+        "run": 1,
+        "wait": 0,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "仅甲续做",
+      "event_seq": 370,
+      "A": {
+        "done": 1,
+        "run": 9,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 0,
+        "run": 1,
+        "wait": 0,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "乙第二版待审",
+      "event_seq": 382,
+      "A": {
+        "done": 1,
+        "run": 9,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 0,
+        "run": 0,
+        "wait": 1,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "重启恢复",
+      "event_seq": 382,
+      "A": {
+        "done": 1,
+        "run": 9,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 0,
+        "run": 0,
+        "wait": 1,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "甲交付，不依赖乙重审",
+      "event_seq": 492,
+      "A": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 0,
+        "run": 0,
+        "wait": 1,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "乙重审通过",
+      "event_seq": 494,
+      "A": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 1,
+        "run": 0,
+        "wait": 0,
+        "queue": 9
+      }
+    },
+    {
+      "stage": "两款均已导出",
+      "event_seq": 605,
+      "A": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      }
+    },
+    {
+      "stage": "撤回登记变更，原批准保留",
+      "event_seq": 606,
+      "A": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      },
+      "B": {
+        "done": 10,
+        "run": 0,
+        "wait": 0,
+        "queue": 0
+      }
+    }
+  ],
+  "approval": {
+    "status": "accepted",
+    "command_id": "e1195bcf-2cb6-4e5f-befd-5499538f423b",
+    "simulated": true,
+    "charged_minor": 0,
+    "batch_id": "B-1002",
+    "scope_id": "S-1002-01",
+    "decision_id": "D-e1195bcf-2cb6-4e5f-befd-5499538f423b",
+    "released": 9,
+    "event_seq": 367
+  },
+  "claimed": [
+    "W-1002-01-002",
+    "W-1002-01-003",
+    "W-1002-01-004",
+    "W-1002-01-005",
+    "W-1002-01-006",
+    "W-1002-01-007",
+    "W-1002-01-008",
+    "W-1002-01-009",
+    "W-1002-01-010"
+  ],
+  "retry": "replayed",
+  "duplicate": "STALE_VERSION",
+  "reused_id": "COMMAND_CONFLICT",
+  "director": {
+    "account_id": "AC-01",
+    "batch_id": "B-1002",
+    "plan_version": 1,
+    "scope_id": "S-1002-02",
+    "sku_id": "TOP-BEIGE",
+    "work_id": "W-1002-02-001",
+    "revision": 1,
+    "contract_version": "C1",
+    "event_seq": 369,
+    "event_id": "E-369",
+    "occurred_at": "2026-12-13T08:29:31.044Z",
+    "event_type": "ReworkRequested",
+    "from_role": "control",
+    "to_role": "director",
+    "payload": {
+      "currency": "CNY",
+      "amount_minor": 0,
+      "duration_ms": 0,
+      "command_id": "557d012d-d0aa-4f48-bd60-023dd5579ae6",
+      "decision_id": "D-557d012d-d0aa-4f48-bd60-023dd5579ae6",
+      "work_id": "W-1002-02-001",
+      "revision": 1,
+      "cut_asset_id": "MOCK-CUT-W-1002-02-001-R1-8e039cb04cb805ed4fd0a953",
+      "round": 1,
+      "decision": "return",
+      "decided_at": "2026-12-13T08:29:31.044Z",
+      "feedback": "领口颜色不符",
+      "at_ms": 10300,
+      "next_revision": 2,
+      "extra_estimate_minor": 228,
+      "hypothesis": "由导演复核对应分镜、参考图与生成结果",
+      "evidence": "MOCK-CUT-W-1002-02-001-R1-8e039cb04cb805ed4fd0a953",
+      "message": "导演收到返工要求，保留原话与时间位置",
+      "simulated": true,
+      "charged_minor": 0
+    }
+  },
+  "versions": [
+    {
+      "command_id": "557d012d-d0aa-4f48-bd60-023dd5579ae6",
+      "decision_id": "D-557d012d-d0aa-4f48-bd60-023dd5579ae6",
+      "work_id": "W-1002-02-001",
+      "revision": 1,
+      "cut_asset_id": "MOCK-CUT-W-1002-02-001-R1-8e039cb04cb805ed4fd0a953",
+      "round": 1,
+      "decision": "return",
+      "decided_at": "2026-12-13T08:29:31.044Z",
+      "feedback": "领口颜色不符",
+      "at_ms": 10300
+    },
+    {
+      "command_id": "64001adc-65ef-450d-af2f-94fe829f4068",
+      "decision_id": "D-64001adc-65ef-450d-af2f-94fe829f4068",
+      "work_id": "W-1002-02-001",
+      "revision": 2,
+      "cut_asset_id": "MOCK-CUT-W-1002-02-001-R2-108e43045da3d37e9a092c3c",
+      "round": 2,
+      "decision": "approve",
+      "decided_at": "2026-12-13T08:29:31.271Z"
+    }
+  ],
+  "change": {
+    "change_id": "CH-a6c57781-e9c5-4d2a-a10f-44e0afcc57eb",
+    "decision_id": "D-e1195bcf-2cb6-4e5f-befd-5499538f423b",
+    "work_id": "W-1002-01-001",
+    "created_at": "2026-12-13T08:29:31.404Z",
+    "status": "pending",
+    "affected": []
+  },
+  "release": [
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "contract_version": "C1",
+      "event_seq": 367,
+      "event_id": "E-367",
+      "occurred_at": "2026-12-13T08:29:31.029Z",
+      "event_type": "BatchReleased",
+      "from_role": "control",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 0,
+        "decision_id": "D-e1195bcf-2cb6-4e5f-befd-5499538f423b",
+        "work_ids": [
+          "W-1002-01-002",
+          "W-1002-01-003",
+          "W-1002-01-004",
+          "W-1002-01-005",
+          "W-1002-01-006",
+          "W-1002-01-007",
+          "W-1002-01-008",
+          "W-1002-01-009",
+          "W-1002-01-010"
+        ],
+        "command_id": "e1195bcf-2cb6-4e5f-befd-5499538f423b",
+        "message": "余下 9 条已放行，等待领取",
+        "simulated": true,
+        "charged_minor": 0
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-02",
+      "sku_id": "TOP-BEIGE",
+      "contract_version": "C1",
+      "event_seq": 494,
+      "event_id": "E-494",
+      "occurred_at": "2026-12-13T08:29:31.271Z",
+      "event_type": "BatchReleased",
+      "from_role": "control",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 0,
+        "decision_id": "D-64001adc-65ef-450d-af2f-94fe829f4068",
+        "work_ids": [
+          "W-1002-02-002",
+          "W-1002-02-003",
+          "W-1002-02-004",
+          "W-1002-02-005",
+          "W-1002-02-006",
+          "W-1002-02-007",
+          "W-1002-02-008",
+          "W-1002-02-009",
+          "W-1002-02-010"
+        ],
+        "command_id": "64001adc-65ef-450d-af2f-94fe829f4068",
+        "message": "余下 9 条已放行，等待领取",
+        "simulated": true,
+        "charged_minor": 0
+      }
+    }
+  ],
+  "manifests": [
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "contract_version": "C1",
+      "product": "加绒保暖背心",
+      "variant": "灰色",
+      "simulated": true,
+      "published": false,
+      "currency": "CNY",
+      "charged_minor": 0,
+      "estimate_minor": 2280,
+      "note": "离线模拟交付清单。编号均指向模拟记录，无视频文件，未发布，未扣费。",
+      "items": [
+        {
+          "work_id": "W-1002-01-001",
+          "slot_no": 1,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-001-R1-b07a60686092be820928d4bb",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-001-R1-b07a60686092be820928d4bb-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-001-R1-b07a60686092be820928d4bb-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": "D-e1195bcf-2cb6-4e5f-befd-5499538f423b"
+        },
+        {
+          "work_id": "W-1002-01-002",
+          "slot_no": 2,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-002-R1-cb91a61d800e0821ee123282",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-003",
+          "slot_no": 3,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-003-R1-f2797cdc76c082a80516ce2a",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-003-R1-f2797cdc76c082a80516ce2a-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-003-R1-f2797cdc76c082a80516ce2a-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-004",
+          "slot_no": 4,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-004-R1-9fc6d9ac5402eb3c177855a2",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-004-R1-9fc6d9ac5402eb3c177855a2-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-004-R1-9fc6d9ac5402eb3c177855a2-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-005",
+          "slot_no": 5,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-005-R1-4bb81c94cbdca185d558ded8",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-005-R1-4bb81c94cbdca185d558ded8-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-005-R1-4bb81c94cbdca185d558ded8-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-006",
+          "slot_no": 6,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-006-R1-48e323ef9c37f22738e379f2",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-006-R1-48e323ef9c37f22738e379f2-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-006-R1-48e323ef9c37f22738e379f2-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-007",
+          "slot_no": 7,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-007-R1-f9e06b6f036d4d7956d95173",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-007-R1-f9e06b6f036d4d7956d95173-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-007-R1-f9e06b6f036d4d7956d95173-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-008",
+          "slot_no": 8,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-008-R1-f3af98f449ce3b88d18187b5",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-008-R1-f3af98f449ce3b88d18187b5-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-008-R1-f3af98f449ce3b88d18187b5-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-009",
+          "slot_no": 9,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-009-R1-8231a84385e28f02ade85c35",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-009-R1-8231a84385e28f02ade85c35-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-009-R1-8231a84385e28f02ade85c35-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-01-010",
+          "slot_no": 10,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-01-010-R1-011c677dc9d31a5b8dbf21da",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-01-010-R1-011c677dc9d31a5b8dbf21da-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-01-010-R1-011c677dc9d31a5b8dbf21da-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        }
+      ]
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-02",
+      "sku_id": "TOP-BEIGE",
+      "contract_version": "C1",
+      "product": "米杏色保暖衣",
+      "variant": "米杏",
+      "simulated": true,
+      "published": false,
+      "currency": "CNY",
+      "charged_minor": 0,
+      "estimate_minor": 2508,
+      "note": "离线模拟交付清单。编号均指向模拟记录，无视频文件，未发布，未扣费。",
+      "items": [
+        {
+          "work_id": "W-1002-02-001",
+          "slot_no": 1,
+          "revision": 2,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-001-R2-108e43045da3d37e9a092c3c",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-001-R2-108e43045da3d37e9a092c3c-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-001-R2-108e43045da3d37e9a092c3c-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": "D-64001adc-65ef-450d-af2f-94fe829f4068"
+        },
+        {
+          "work_id": "W-1002-02-002",
+          "slot_no": 2,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-002-R1-7d10910ea8d5ddcde82703b1",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-002-R1-7d10910ea8d5ddcde82703b1-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-002-R1-7d10910ea8d5ddcde82703b1-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-003",
+          "slot_no": 3,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-003-R1-b6c57b969ff1c16705f6a2c5",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-003-R1-b6c57b969ff1c16705f6a2c5-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-003-R1-b6c57b969ff1c16705f6a2c5-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-004",
+          "slot_no": 4,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-004-R1-5a67e53bb23673fa4f9fbc2b",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-004-R1-5a67e53bb23673fa4f9fbc2b-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-004-R1-5a67e53bb23673fa4f9fbc2b-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-005",
+          "slot_no": 5,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-005-R1-12da2138fb8bb4d6d0688fbf",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-005-R1-12da2138fb8bb4d6d0688fbf-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-005-R1-12da2138fb8bb4d6d0688fbf-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-006",
+          "slot_no": 6,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-006-R1-a04335f2749c225c3d0c58e5",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-006-R1-a04335f2749c225c3d0c58e5-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-006-R1-a04335f2749c225c3d0c58e5-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-007",
+          "slot_no": 7,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-007-R1-5ec72678c57887540990d482",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-007-R1-5ec72678c57887540990d482-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-007-R1-5ec72678c57887540990d482-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-008",
+          "slot_no": 8,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-008-R1-399559f24fb5d009b3b16e7e",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-008-R1-399559f24fb5d009b3b16e7e-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-008-R1-399559f24fb5d009b3b16e7e-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-009",
+          "slot_no": 9,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-009-R1-4af27b751be13c037f3d6e42",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-009-R1-4af27b751be13c037f3d6e42-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-009-R1-4af27b751be13c037f3d6e42-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        },
+        {
+          "work_id": "W-1002-02-010",
+          "slot_no": 10,
+          "revision": 1,
+          "cut_asset_id": "MOCK-CUT-W-1002-02-010-R1-cb3696c9ea93fa9d8d29cc2a",
+          "segments": [
+            {
+              "segment_no": 1,
+              "duration_ms": 10000,
+              "audio": "dialogue",
+              "asset_id": "MOCK-RAW-W-1002-02-010-R1-cb3696c9ea93fa9d8d29cc2a-1"
+            },
+            {
+              "segment_no": 2,
+              "duration_ms": 11000,
+              "audio": "mute",
+              "captions": false,
+              "music": false,
+              "asset_id": "MOCK-RAW-W-1002-02-010-R1-cb3696c9ea93fa9d8d29cc2a-2"
+            }
+          ],
+          "simulated": true,
+          "decision_id": null
+        }
+      ]
+    }
+  ]
+}
