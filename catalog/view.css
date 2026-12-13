@@ -1,0 +1,85 @@
+/* Reuse the main shell's dark/light tokens and the original product photographs. */
+.lib-catalog{min-width:0;overflow-wrap:anywhere}
+.lib-catalog [hidden]{display:none!important}
+.lib-catalog :is(button,input,textarea,select){font:inherit;min-width:0}
+.lib-catalog button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lib-catalog button{transition:color .15s,background .15s,border-color .15s}
+.lib-catalog button:is(.primary,.outline,.flat){min-height:38px;font-size:13px}
+.lib-catalog .actions{gap:10px}
+.lib-catalog :is(.g-field,.g-row,form,.lib-layout>*,.lib-meta){min-width:0}
+.lib-catalog form input[type=file]{padding:8px;font-size:13px}
+.lib-catalog input[type=file]::file-selector-button{font:inherit;margin-right:12px;border:0;border-radius:7px;padding:6px 12px;color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent);cursor:pointer}
+.lib-catalog input[readonly]{color:var(--sub);background:var(--soft)}
+.lib-catalog button:disabled{opacity:.5;cursor:wait}
+.lib-heading,.lib-filters,.lib-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lib-heading,.lib-filters{margin-bottom:var(--gap)}
+.lib-filters select{max-width:260px}
+.lib-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lib-tabs button{padding:9px 13px;font-weight:600;color:var(--sub);border-radius:11px}
+.lib-tabs button:hover,.lib-choice:hover,.lib-bound:hover{background:var(--soft)}
+.lib-tabs .lib-selected,.lib-tabs .lib-selected:hover{color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.lib-tabs small{font-variant-numeric:tabular-nums;margin-left:4px;font-size:12px}
+.lib-layout{display:grid;grid-template-columns:minmax(260px,29%) minmax(0,1fr);gap:var(--gap);align-items:start}
+.lib-rail{display:grid;gap:6px;padding:12px}
+.lib-rail input{margin-bottom:6px}
+.lib-choice,.lib-bound{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent}
+.lib-choice[aria-pressed=true]{background:color-mix(in srgb,var(--mint) 6%,var(--panel));border-color:color-mix(in srgb,var(--mint) 42%,transparent)}
+.lib-choice small,.lib-bound small,.lib-asset small{display:block;margin-top:4px;color:var(--sub);font-size:12px;line-height:1.5}
+.lib-choice>svg,.lib-bound>svg{color:var(--faint)}
+.lib-choice[aria-pressed=true]>svg{color:var(--mint)}
+.lib-square,.lib-tile,.lib-cover,.lib-image,.lib-preview{display:block;position:relative;overflow:hidden;background:var(--soft);border-radius:12px}
+.lib-square,.lib-tile{width:53px;height:58px}
+.lib-tile,.lib-placeholder{display:grid;place-items:center;background:linear-gradient(130deg,color-mix(in srgb,var(--blue) 22%,transparent),transparent);color:var(--blue)}
+.lib-tile.opening{background:linear-gradient(130deg,color-mix(in srgb,var(--violet) 25%,transparent),transparent);color:var(--violet)}
+.lib-placeholder{width:100%;height:100%;color:var(--faint);background:var(--soft)}
+.lib-catalog :is(.lib-square,.lib-cover,.lib-image,.lib-preview) :is(.still,img){position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.lib-product{grid-template-columns:minmax(145px,26%) minmax(0,1fr);align-items:center}
+.lib-cover{aspect-ratio:1.1}
+.lib-meta{display:grid;gap:12px;justify-items:start}
+.lib-meta h2{font-size:22px;line-height:1.25}
+.lib-meta p{margin:0}
+.lib-bound{grid-template-columns:auto minmax(0,1fr) auto auto;padding:0 10px 0 0}
+.lib-bound .lib-square{width:50px;height:50px}
+.lib-catalog .lib-fields{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lib-editor{display:grid;gap:14px;padding:16px;background:var(--soft);border-radius:12px}
+.lib-version summary{color:var(--text)}
+.lib-version .lib-fields{margin-block:12px}
+.lib-version pre{font:inherit;background:var(--field);border-radius:12px;padding:12px;white-space:pre-wrap;overflow:auto;max-height:295px}
+.lib-catalog .lib-locks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lib-catalog :is(.lib-locks label,.lib-check){display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
+.lib-locks label{background:var(--soft);border:1px solid var(--line);padding:9px 14px;border-radius:9px}
+.lib-locks label:has(:checked){color:var(--amber);background:color-mix(in srgb,var(--amber) 9%,transparent);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+.lib-catalog input[type=checkbox]{appearance:auto;display:inline;width:16px;height:16px;margin:0;padding:0;accent-color:var(--mint);flex:none}
+.lib-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:var(--gap)}
+.lib-image{border-radius:16px 16px 0 0;aspect-ratio:1.42}
+.lib-image .g-pill{position:absolute;right:12px;top:12px;box-shadow:0 0 0 2px var(--panel);background:var(--panel)}
+.lib-asset-info{display:grid;gap:5px;padding:16px}
+.lib-asset-info p{margin:0;font-size:13px;color:var(--sub)}
+.lib-asset-info .actions{margin-top:9px}
+.lib-preview{width:170px;height:160px}
+.lib-preview img{object-fit:contain!important}
+@media(max-width:900px){
+ .lib-layout{grid-template-columns:1fr}
+ .lib-rail{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:5px;padding:8px}
+ .lib-rail input{grid-column:1/-1}
+ .lib-choice{padding:9px}
+ .lib-square,.lib-tile{width:42px;height:44px;border-radius:9px}
+}
+@media(max-width:610px){
+ .lib-catalog .lib-fields,.lib-product{grid-template-columns:1fr}
+ .lib-cover{aspect-ratio:2.05}
+ .lib-meta h2{font-size:19px}
+ .lib-tabs{gap:3px}
+ .lib-tabs button{padding:8px;font-size:13px;min-height:39px}
+ .lib-tabs small{font-size:11px;margin-left:0}
+ .lib-bound{gap:8px;padding:0}
+ .lib-bound>svg{display:none}
+ .lib-bound .lib-square{width:40px;height:44px}
+ .lib-filters select{max-width:100%}
+ .lib-version pre{max-height:165px}
+ .lib-version .lib-fields{gap:7px}
+ .lib-rail{max-height:244px;overflow:auto}
+ .lib-locks label{padding:8px 10px}
+ .lib-catalog .actions{flex-wrap:wrap}
+}
+@media(max-width:365px){.lib-tabs button{font-size:12px;padding:5px}.lib-tabs small{display:none}}

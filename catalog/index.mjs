@@ -194,8 +194,12 @@ function rewrite(lib,product,template,request,index,report,facts) {
   const duration_ms=request.durations?.[index]??duration
   ensure(Number.isSafeInteger(duration_ms) && duration_ms>0,'请填写有效的分段时长')
   const title=product.name.includes(product.variant)?product.name:product.variant+product.name
+  const provided=request.refs?.[index]
+  if(provided!=null) ensure(Array.isArray(provided)&&provided.length<=30 &&
+    provided.every(id=>typeof id==='string'&&/^[\w-]{1,90}$/.test(id)),'请按段填写素材编号')
   const approved=lib.assets.filter(a=>a.account_id===ACCOUNT && a.approved)
-  const exterior=approved.find(a=>a.kind==='product' && !a.generated && a.sku_id===product.sku_id)
+  const exterior=approved.findLast(a=>a.kind==='product' && !a.generated && a.sku_id===product.sku_id &&
+    (!provided || provided.includes(a.asset_id)))
   const actor=approved.find(a=>a.kind==='person')
   const silent=open && mode==='silent'
   const originalPerson=open ? !/无人|不出镜|无人物/.test(v.text) : /人物出镜|人物：[^无]|人物:([^无])|模特上身/.test(v.text)
@@ -204,9 +208,6 @@ function rewrite(lib,product,template,request,index,report,facts) {
   const custom=open && ['custom','ai'].includes(mode)
   const idea=custom?request.idea:''
   const sourceText=custom?idea:silent?'':v.text
-  const provided=request.refs?.[index]
-  if(provided!=null) ensure(Array.isArray(provided)&&provided.length<=30 &&
-    provided.every(id=>typeof id==='string'&&/^[\w-]{1,90}$/.test(id)),'请按段填写素材编号')
   const matchingFacts=facts.filter(f=>!provided || provided.includes(f.evidence_id))
   const missing=Object.entries(detailTerms).filter(([k,re])=>re.test(sourceText)&&!matchingFacts.some(f=>f.aspect===k))
   const gaps=missing.map(([k])=>factLabels[k])
