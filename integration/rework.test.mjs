@@ -32,7 +32,7 @@ async function returned(t,kit,at_ms){
   }else h.make('product',11)
   await h.approve(await h.kit(kit))
   assert.equal((await h.order('LocalSample')).status,'accepted')
-  const first=await h.until(s=>s.works[0].status==='wait')
+  const first=await h.until(s=>s.works[0].status==='wait',{waitForMedia:true})
   assert.equal(first.balance.simulated_minor,kit==='pair'?228:138)
   assert.equal((await h.order('ReviewDecided',{decision:'return',round:1,cut_asset_id:work(first).cut_asset_id,at_ms,feedback:'调整这一段构图'})).status,'accepted')
   const start=await h.state()
@@ -42,7 +42,7 @@ async function returned(t,kit,at_ms){
   return {h,start}
 }
 async function verifyReview(h,start,n,cost){
-  const done=await h.until(s=>s.works[0].status==='wait')
+  const done=await h.until(s=>s.works[0].status==='wait',{waitForMedia:true})
   assert.equal(work(done).revision,2)
   assert.equal(scope(done).local.runs.length,2)
   assert.deepEqual(scope(done).local.runs[0],run(start))

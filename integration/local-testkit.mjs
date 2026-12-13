@@ -65,12 +65,14 @@ export async function setup(t,options={},snapshot,prepare){
     assert.equal((await send(command('PlanApproved',b,null,{amount_minor:b.amount_minor}))).status,'accepted')
   }
   const kit=(preset='silent')=>studio('kit',{preset,confirm:true,sku_id:'VEST-GRAY'},'kit')
-  const until=async fn=>{
+  const until=async (fn,{waitForMedia=false}={})=>{
     for(let i=0;i<500;i++){
       const snap=await state(),s=snap.batches.at(-1).scopes[0]
       if(fn(s))return snap
       if(s.local?.runs.at(-1)?.error)throw Error(JSON.stringify(s.local.runs.at(-1).error))
-      await wait(60)
+      // A second encode plus a cut may take minutes under CPU emulation. Back off only while
+      // awaiting media. Keep the poll limit, fail immediately on worker errors and never retry commands.
+      await wait(waitForMedia ? Math.min(1000,60+20*i) : 60)
     }
     throw Error('等待本机任务超时')
   }
