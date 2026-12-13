@@ -6,7 +6,19 @@
 
 **[查看最新进度和下一步](project/STATUS.md)** · [查看任务分工](project/tasks.tsv) · [查看验收清单](project/acceptance.tsv)
 
-## 试用 G1 离线版
+## 试用 G2 创作台
+
+**D00–D09 已合入 main，G2 离线模拟联调通过。** [体验步骤与测试报告](integration/G2-REPORT.md) · [接手记录](project/HANDOFF.md) · [C1 扩展](contracts/README.md)
+
+Windows 上双击 **Start.cmd**（需 Node.js 24.13 或更新版），或用 Chrome / Edge 打开独立体验网页。点击右上角 **创作台**，保留默认无人开场，点 **评审并生成分镜**。核对证据、模型、分段和报价后，再送到制作中心。可以模拟退回重审、补做余量和下载清单。
+
+- 素材库管理商品款式、卖点证据、模板原稿与版本、参考图及审核。默认没有固定人物。示例素材为合成演练记录。
+- AI 团队配置 14 位助手，支持刷新本地模拟目录。可在创作台单独配置开场与展示。旧方案保留当时的型号、参数和试算结果。
+- 本机规则模拟剧情与评分。审片使用静态分镜，导出为 JSON，没有制作真实视频。未调用付费接口，未发布。独立网页与本机数据库分开存储。
+
+[![织光 Studio G2 创作台](evidence/D09/A11/2e82bf3/create-1440.jpg)](integration/G2-REPORT.md)
+
+## G1 快速演练入口仍保留
 
 **D00–D05 已合入主线，离线联调通过。** [操作步骤](integration/README.md) · [测试与截图](integration/REPORT.md) · [C1 格式](contracts/README.md)
 

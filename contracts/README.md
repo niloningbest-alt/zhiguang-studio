@@ -23,3 +23,43 @@ state = {contract_version:'C1',account_id:'AC-01',event_seq,batches:[batch],even
 ## 变化与回退
 
 将架构中的 PlanProposed、PlanApproved、ReviewDecided、EditReady 等冻结为 G1 子集，新增本地推进命令。真实媒体、预算、平台与多人授权仍用后续任务设计。C1 可增可选字段；改名、删字段、改单位或语义须提 C2，列生产端、消费端、转换及失败样例，先兼容读后迁移写。旧协议直接拒绝，旧基线另开分支重测。回退前停止服务，冷备数据库及关联文件，使用对应版本副本恢复，禁止用旧数据覆盖现用库。
+
+## C1 可选扩展 · G2 · 2e82bf3
+
+变更号 ZG-02-C1。原 G1 命令和计价保持兼容。仓库外的工作数据包括模板原文、缩略图和本机草稿。不要把它们用于测试提交。演练使用[合成输入与拒绝路径](../integration/g2.test.mjs)。
+
+### 请求与版本
+
+- `GET /api/state` 增加 `studio={version,resources,library,models,drafts}`。旧 SQLite 快照在同一事务补上该字段，保留表、批次、事件和审批。在浏览器版使用 G2 独立存储。
+- `POST /api/studio` 用相同账号、同源会话、审计、命令号与回执。仅接受 Studio 操作，UTF-8 JSON 不超过 256 KiB。`/api/command` 保持原 32 KiB 限制。每次成功写入都增加工作台版本与事件序号。输入以 `command('Studio',null,null,{area,expected_version:state.studio.version,input})` 构造。
+- `area=library` 调用 catalog/index.mjs。action 可为 saveProduct、saveTemplate、restoreTemplate、favorite、saveFact、addAsset、reviewAsset。模板不可覆盖旧版本。原文最多 32,000 字。图片在浏览器缩略，后端只接收数据 URI 或索引，实物证据核对账号、款式、细节类别及审核，不接受生成图作证。
+- `area=models` 调用 adapters/catalog/index.mjs。refresh 选择 base、removed、price 三种本机情景，configure 设置角色、型号及参数。单独保存目录修订号、每段能力与报价快照。报价为整数分，未知为 null。报价明细映射到原全景节点，历史批次不依赖实时目录。
+- `area=draft` 的 plan 接受下面的创作参数。使用服务器保存的模板、资料和目录重新计算，不接收调用方自报的审核结论。结果保存在 drafts，返回 draft_id。锁定冲突保留说明，独立提交 `{action:'allow',draft_id}` 仅给该草稿一次例外，生成新的草稿编号。不能同时附加另一份要求。
+- `area=submit` 的 `{draft_id,target}` 把已通过且未使用的草稿变成待确认批次。收到 batch_id 后按 G1 的 PlanApproved 等操作继续。素材、模板或模型变化会使旧草稿和未确认的报价过期，收藏除外。已确认任务按原配置模拟，生成、领取、完成前仍检查参考图未被退回。不得借 G1 的快速演练修改 G2 快照。
+
+```json
+{
+  "action": "plan",
+  "request": {
+    "sku_id": "VEST-GRAY",
+    "opening_id": "OPEN-1",
+    "display_id": "SHOW-1",
+    "mode": "silent",
+    "durations": [7000, 11000],
+    "models": [{"model_id": "ty-fast"}, {"model_id": "ty-pro"}],
+    "refs": [["EX-VEST-GRAY"], ["EX-VEST-GRAY"]],
+    "threshold": 75,
+    "max_rounds": 2,
+    "auto_revise": false
+  }
+}
+```
+
+### 交付与拒绝
+
+planning/index.mjs 读取换品副本和模型适配器。mode 可为 template、silent、ai、custom、display。单段 display 只传一组时长、参考图和模型。省略 refs 允许按审核状态匹配，手选空列表意味着缺图。每段按实际顺序给出段号、起止毫秒、声音、提示词、模型、证据和各自独立的图片槽位。
+
+- 草稿可能创建成功但 plan.ready 为 false。查看 issues 和 review.rounds 可知原因。典型情形包括 LOCK_CONFLICT、SCRIPT_REVIEW、ASSET_UNREVIEWED、SKU_MISMATCH、MODEL_DURATION、MODEL_UNAVAILABLE、UNPRICED。相关参考图或模型问题必须修正后再评审。
+- 工作台拒绝 STALE_VERSION、STALE_PLAN、LOCK_SCOPE、STORY_BLOCKED、STORY_USED、ASSET_WITHDRAWN 等。拒收不推进事件序号。修改内容应使用新操作号。数据库事务保证同号同内容只执行一次。
+- scope.story 保存本批草稿副本。按段发 PromptsReady 对应的索引和 SegmentReady 引用，EditReady 按段序输出模拟编号。退回时间必须在本次总时长以内。下载清单附模板版本、证据号、引用号及模型编号，不包含原文、提示词或缩略图。
+- 仅工作台资料变动产生的 StudioChanged 事件不关联订单，batch_id、plan_version 为 null。批次页面只消费当前批次事件。引擎、存储、独立版、协作图和费用显示在本版一起升级。停止服务、冷备整个数据目录后，用 G1 和原配备份在另一目录回退。

@@ -2,6 +2,14 @@
 
 [项目进度](STATUS.md) · [开发任务](tasks.tsv) · [验收场景](acceptance.tsv) · [接力手册](HANDOFF.md)
 
+## G2 已落地的范围
+
+[第二轮联调](../integration/G2-REPORT.md) · [C1 补充](../contracts/README.md)
+
+同一进程使用 core/studio.mjs 处理资料、创作、审批前校验。catalog/ 保存商品实物依据与不可覆盖的模板版本。adapters/catalog/ 提供本地模拟目录、能力校验和角色费用。planning/ 写剧本、复评、分镜及按段引用。由 core/engine.mjs 创建真实的本机待确认批次，fixtures/mock.mjs 消费已冻结的分段配置并回交 C1 片段、切点和模拟费用。G1 固定演练与新方案共用审批、事件游标和 SQLite 事务。
+
+静态单文件版在同一构建中打包上述纯函数与 UI。本机图像只保留预览或索引，模型目录和生成执行均未联网。旧库通过可选字段扩展，未改变现有表。授权、真实取片、媒体核验和预算队列仍按后续任务安排。
+
 ## G1 已落地的范围
 
 [运行中的 C1](../contracts/README.md) 和 [G1 验证报告](../integration/REPORT.md) 对应 1700281。以下长期方案仍供后续评审。现在采用 Node.js 原生 ES 模块、HTTP 与内置 SQLite，复用本机环境和 V1.2 资源，无运行期第三方依赖。服务通过本机同源会话接受命令。core/engine.mjs 负责检查范围与版本、追加事件，core/store.mjs 同事务落快照、事件、审计与回执。ui/ 轮询事件游标，fixtures/ 只产生模拟素材。独立 HTML 体验版另用 IndexedDB，仅供试用。

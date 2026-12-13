@@ -1,6 +1,25 @@
-# G1 离线演练与接班
+# G2 本机演练与复测
 
-先在 GitHub 核对 main、dev-d05、开放 PR 和 project/STATUS.md 的交接号。候选合入前，主线会落后于集成分支。任务表的交付提交对应各模块的独立分支，最终复核看验收表的候选提交。
+[完整体验步骤、截图及测试报告](G2-REPORT.md) · [项目状态](../project/STATUS.md)
+
+从工作台点“创作台”体验第二轮。素材库和 AI 团队也有创作台入口。第一次可直接选无人开场，使用示例外观图。出镜剧情先到“素材库 → 参考图”登记人物并审核。选择一个已存的开头和展示模板，按段指定模型、参考图与时长。评审、导演和报价均由本机模拟，生成前仍须确认。切换到方案记录可回看版本与证据。旧方案过期时，打开记录，修改副本后重新核价。
+
+### 维护者复现
+
+使用独立目录和临时库。保持工作区不含私人资料，使用 Node 24.13+。测试机提供 Playwright 和 Chrome，可分别用 NODE_PATH 和 ZG_CHROME 配置。程序运行无第三方依赖。
+
+1. 运行 node --test 进行 G1 与 G2 全量测试，或 node --test integration/g2.test.mjs 单独重放 G2。模拟中会临时创建 SQLite 并验证重启。
+2. 运行 node integration/browser.mjs 复核 G1。运行 node integration/g2-browser.mjs 复核 G2 页面与操作。
+3. 运行 node integration/portable-check.mjs 构建网页并重放原流程，再运行 node integration/g2-browser.mjs --portable 复核新流程。运行 node integration/portable.mjs 可单独构建仓库旁的 Zhiguang-Studio-G2.html。
+4. 需保存测试材料时，仅在测试进程设置 ZG_EVIDENCE=1。新用例和浏览器脚本把脱敏结果写入 test-results/g2/，G1 脚本仍写 integration/ 下的忽略路径。归档时先审查内容，按候选提交另存。禁止提交本机工作数据。
+
+### 数据与回退
+
+仅本机回环访问。启动前先关闭旧服务并冷备仓库旁 zhiguang-data 文件夹。旧版 SQLite 首次打开时只补充 studio 字段。升级不改变旧批次及原有审批。独立网页使用按文件路径隔离的 IndexedDB，刷新可恢复已保存操作，清理站点数据或更换路径可能看不到原记录。回退时用一份独立的旧代码与配套备份，不要覆盖现用数据库。
+
+## G1 保留路径与第一轮复现说明
+
+以下记录对应 G1 提交 1700281，生成 G1 单文件需切回该版本。先在 GitHub 核对 main、dev-d05、开放 PR 和 project/STATUS.md 的交接号。候选合入前，主线会落后于集成分支。任务表的交付提交对应各模块的独立分支，最终复核看验收表的候选提交。
 
 ## 使用者
 
