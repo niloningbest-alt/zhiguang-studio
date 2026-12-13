@@ -15,7 +15,7 @@ export function page() {
   const shell = part('<!DOCTYPE', '<script>"use strict"')
     .replace(/<title>.*?<\/title>/, '<title>织光 Studio · 本机离线模拟</title>')
     .replace('</head>', '<link rel="icon" href="data:,">'+
-      ['ui/app','ui/creative','catalog/view','adapters/catalog/view']
+      ['ui/app','ui/creative','catalog/view','adapters/catalog/view','ui/media']
         .map(path=>'<link rel="stylesheet" href="/'+path+'.css">').join('')+'</head>')
     .replace('<div id="overlay" hidden></div>', '<dialog id="popup" class="modal" aria-labelledby="popupTitle"></dialog>')
   const colors = [...part('const tViewCrew = [','const tViewDefaults').matchAll(/colors:(\[[^\]]+\])/g)]

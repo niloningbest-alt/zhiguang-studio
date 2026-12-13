@@ -11,3 +11,5 @@ playwright-report/
 /integration/*.jpg
 /integration/browser.json
 /integration/scenario.json
+/fixtures/kit/
+tools/

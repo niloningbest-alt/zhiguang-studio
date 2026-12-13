@@ -80,7 +80,7 @@ function bindAssets(library,plan,issues) {
     if(unique.size!==s.asset_ids.length) reject('ASSET_DUPLICATE','参考图重复','每张图只保留一次。')
     for(const id of unique) {
       const a=index.get(id)
-      if(!a) {
+      if(!a || a.test_only) {
         reject('ASSET_MISSING','此账号找不到参考图 '+id,'请从本账号的素材库重新选择。',id)
         continue
       }
@@ -145,7 +145,10 @@ function assess(plan,r,round,library) {
     }
     const selling=fields.find(x=>/全网第一|第一名|绝对|百分之百|100[%％]|保证|治疗|治愈|最强|全网最低|永久|顶级|必买|包治|零风险|全网最/.test(x))
     if(selling) add('UNPROVEN_CLAIM',selling,'存在绝对化或未经证实的承诺，改成可见外观。',[[0,55],[1,45],[2,75],[3,100],[6,55]])
-    const wrong=fields.find(x=>x.match(garmentTokens)?.some(token=>
+    // An explicitly paired pair of trousers has its own colour. Keep checking the product itself.
+    const productText=x=>/背心|保暖衣/.test(plan.product.name)?
+      x.replace(/(?:搭配|配)(?:一条)?(?:米白|灰|蓝|红|黑|米杏)色的?(?:长裤|短裤|牛仔裤)/g,''):x
+    const wrong=fields.find(x=>productText(x).match(garmentTokens)?.some(token=>
       !plan.product.name.includes(token) && !plan.product.variant.includes(token)))
     if(wrong) add('SKU_TEXT_MISMATCH',wrong,'颜色、品类或款式与所选商品不一致。',[[2,85],[3,65],[5,70]])
     for(const [aspect,re] of Object.entries(evidenceTerms)) {

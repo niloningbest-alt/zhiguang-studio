@@ -1,0 +1,201 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {mkdtemp,rm,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {setTimeout as wait} from 'node:timers/promises'
+import {createStudio} from '../core/server.mjs'
+import {command} from '../contracts/c1.mjs'
+import {editReady,registerRaw} from '../adapters/media/index.mjs'
+import {mediaName} from '../contracts/g3.mjs'
+import {cut} from '../editing/index.mjs'
+import {sample} from '../contracts/g3-sample.mjs'
+
+async function evidence(name,data){
+  if(process.env.ZG_EVIDENCE!=='1')return
+  const folder=new URL('../test-results/g3/',import.meta.url)
+  await mkdir(folder,{recursive:true})
+  await writeFile(new URL(name+'.json',folder),JSON.stringify(data,null,2)+'\n')
+}
+// Decodable test signals for transport and error injection only. The browser exercise uses the animated originals.
+async function setup(t,options={}){
+  const root=await mkdtemp(join(tmpdir(),'zg-local-')),dir=join(root,'media')
+  let app,cookie
+  const start=async()=>{
+    app=await createStudio({dbPath:join(root,'test.sqlite'),port:0,mediaOptions:{kitDir:root,...options}})
+    const res=await fetch(app.url)
+    cookie=res.headers.get('set-cookie').split(';')[0]
+    await res.arrayBuffer()
+  }
+  t.after(async()=>{await app?.close();await rm(root,{recursive:true,force:true,maxRetries:3})})
+  const get=(path,headers={})=>fetch(app.url+'/api/'+path,{headers:{cookie,...headers}})
+  const state=async()=>await (await get('state')).json()
+  async function send(c,path='command',body){
+    const headers={cookie,origin:app.url,'Content-Type':'application/json'}
+    if(path!=='command'){
+      headers['x-zg-command']=encodeURIComponent(JSON.stringify(c))
+      headers['Content-Type']=path==='raw'?'video/mp4':'image/png'
+    }else body=JSON.stringify(c)
+    return await (await fetch(app.url+'/api/'+path,{method:'POST',headers,body})).json()
+  }
+  const studio=async(area,input,path,body)=>send(command('Studio',null,null,{expected_version:(await state()).studio.version,area,input}),path,body)
+  const order=async(op,extra={},path,body)=>{
+    const b=(await state()).batches.at(-1),s=b.scopes[0],w=s.works[0]
+    return send(command(op,b,s,{work_id:w.work_id,revision:w.revision,confirm:true,amount_minor:s.story.plan.quote.amount_minor,...extra}),path,body)
+  }
+  const ff=(...args)=>execFileSync(process.env.FFMPEG_PATH||'ffmpeg',['-nostdin','-v','error','-f','lavfi',...args],{windowsHide:true})
+  ff('-i','testsrc2=size=180x320','-frames:v','1',join(root,'product.png'))
+  const make=(key,sec)=>ff('-i','testsrc2=size=180x320:rate=25','-t',String(sec),'-c:v','libx264','-preset','ultrafast',join(root,key+'.mp4'))
+  const approve=async draft=>{
+    assert.equal(draft.status,'accepted',draft.message)
+    const r=await studio('submit',{draft_id:draft.draft_id,target:1})
+    assert.equal(r.status,'accepted',r.message)
+    const b=(await state()).batches.at(-1)
+    assert.equal((await send(command('PlanApproved',b,null,{amount_minor:b.amount_minor}))).status,'accepted')
+  }
+  const kit=(preset='silent')=>studio('kit',{preset,confirm:true,sku_id:'VEST-GRAY'},'kit')
+  const until=async fn=>{
+    for(let i=0;i<500;i++){
+      const snap=await state(),s=snap.batches.at(-1).scopes[0]
+      if(fn(s))return snap
+      if(s.local?.runs.at(-1)?.error)throw Error(JSON.stringify(s.local.runs.at(-1).error))
+      await wait(60)
+    }
+    throw Error('等待本机任务超时')
+  }
+  await start()
+  return {state,get,send,order,studio,make,approve,kit,until,root,dir,restart:async()=>{await app.close();await start()}}
+}
+const request={sku_id:'VEST-GRAY',mode:'display',opening_id:'OPEN-1',display_id:'SHOW-1',durations:[11000]}
+test('D13 · 只有缩略图、模拟编号、撤回审核、下架及报价变化均不能新发',async t=>{
+  const h=await setup(t)
+  await h.approve(await h.studio('draft',{action:'plan',request}))
+  assert.equal((await h.order('LocalSample',{amount_minor:0})).code,'ASSET_NOT_LOCAL')
+  await h.approve(await h.kit())
+  assert.equal((await h.order('LocalSample',{amount_minor:0})).code,'PRICE_CHANGED')
+  assert.equal((await h.order('LocalSample',{scope_id:'NOT-MINE'})).code,'PLAN_REQUIRED')
+  await h.studio('models',{action:'refresh',scenario:'price'})
+  assert.equal((await h.order('LocalSample')).code,'PRICE_CHANGED')
+  await h.studio('models',{action:'refresh',scenario:'base'})
+  await h.approve(await h.kit('single'))
+  await h.studio('models',{action:'refresh',scenario:'removed'})
+  assert.equal((await h.order('LocalSample')).code,'MODEL_UNAVAILABLE')
+  const id=(await h.state()).batches.at(-1).scopes[0].story.plan.segments[0].asset_ids[0]
+  await h.studio('library',{action:'reviewAsset',asset_id:id,approved:false})
+  assert.equal((await h.order('LocalSample')).code,'ASSET_WITHDRAWN')
+  assert.equal((await h.state()).budget,undefined)
+})
+test('D13 · 自选原图需审核，原片校验与 SQLite 重启、Range、下载及零模型费',async t=>{
+  const h=await setup(t)
+  h.make('in',11)
+  const image=await readFile(join(h.root,'product.png')),mp4=await readFile(join(h.root,'in.mp4'))
+  const a=await h.studio('original',{kind:'product',sku_id:request.sku_id,label:'合规测试外观'},'original',image)
+  assert.equal(a.status,'accepted',a.message)
+  const input={action:'plan',request:{...request,refs:[[a.asset_id]]}}
+  await h.studio('draft',input)
+  assert.equal((await h.state()).studio.drafts.at(-1).plan.ready,false)
+  await h.studio('library',{action:'reviewAsset',asset_id:a.asset_id,approved:true})
+  await h.approve(await h.studio('draft',input))
+  assert.equal((await h.order('LocalSample',{amount_minor:0})).code,'SEGMENT_SET_INVALID')
+  assert.equal((await h.order('ImportRaw',{segment_no:1},'raw',mp4.subarray(0,100))).code,'ASSET_INVALID')
+  const r=await h.order('ImportRaw',{segment_no:1},'raw',mp4)
+  assert.equal(r.status,'accepted',r.message)
+  assert.equal((await h.order('LocalSample',{amount_minor:0})).status,'accepted')
+  const end=await h.until(s=>s.works[0]?.status==='wait')
+  const scope=end.batches.at(-1).scopes[0],w=scope.works[0]
+  assert.equal(w.local_cut.timeline.length,1)
+  assert.equal(scope.local.totals.simulated_minor,0)
+  const id=w.cut_asset_id
+  await h.restart()
+  const url='media/'+id
+  assert.equal((await h.get(url,{range:'bytes=999999999-'})).status,416)
+  const part=await h.get(url,{range:'bytes=4-7'})
+  assert.equal(part.status,206)
+  assert.equal(await part.text(),'ftyp')
+  const res=await h.get(url+'?download=1')
+  assert.match(res.headers.get('Content-Disposition'),/attachment/)
+  assert.equal((await res.arrayBuffer()).byteLength,scope.local.runs[0].cut.bytes)
+  assert.notEqual((await h.get('media/MOCK-1')).status,200)
+})
+test('D13 · 第 2 段先回，暂停中仍接收，重启不发，第一段失败后保留第二段且只计一次',async t=>{
+  const calls=[]
+  let unblock
+  const barrier=new Promise(resolve=>{unblock=resolve})
+  const h=await setup(t,{render:async({file,shot})=>{
+    calls.push(shot.segment_no)
+    if(calls.length===1)await barrier
+    if(calls.length===2)throw Object.assign(Error('注入第 1 段取片失败'),{code:'ASSET_INVALID'})
+    await copyFile(join(h.root,shot.segment_no===1?'silent.mp4':'product.mp4'),file)
+  }})
+  h.make('silent',7)
+  h.make('product',11)
+  await h.approve(await h.kit())
+  const initial=await h.state(),b=initial.batches.at(-1),s=b.scopes[0]
+  const c=command('LocalSample',b,s,{confirm:true,work_id:s.works[0].work_id,revision:1,amount_minor:b.amount_minor})
+  try{
+    const a=await h.send(c)
+    assert.equal(a.status,'accepted',a.message)
+    assert.deepEqual(await h.send(c),a)
+    assert.equal((await h.order('Pause')).status,'accepted')
+  }finally{unblock()}
+  const paused=await h.until(s=>s.paused&&s.local.runs[0].raw.length===1)
+  await h.restart()
+  const recovered=await h.state()
+  assert.deepEqual(calls,[2])
+  assert.equal(recovered.batches.at(-1).scopes[0].paused,true)
+  assert.equal((await h.order('Resume')).status,'accepted')
+  const failed=await h.until(s=>s.local.runs[0].status==='error')
+  assert.deepEqual(calls,[2,1])
+  const retry=await h.order('LocalSample',{amount_minor:0})
+  assert.equal(retry.status,'accepted',retry.message)
+  const done=await h.until(s=>s.works[0].status==='wait')
+  assert.deepEqual(calls,[2,1,1])
+  const end=done.batches.at(-1).scopes[0],timeline=end.works[0].local_cut.timeline
+  assert.deepEqual(timeline.map(x=>x.segment_no),[1,2])
+  assert.equal(end.local.runs[0].raw[0].asset_id,timeline[1].asset_id)
+  assert.equal(done.balance.simulated_minor,b.amount_minor)
+  assert.equal(done.balance.paid_minor+done.balance.reserved_minor,0)
+  assert.equal(done.balance.by_role.video.simulated_minor,55+165)
+  const summary=x=>({paused:x.batches.at(-1).scopes[0].paused,balance:x.balance,queue:x.budget.jobs.filter(j=>j.segment_no).map(
+    ({request_id,segment_no,status,receipt_id,attempt})=>({request_id,segment_no,status,receipt_id,attempt}))})
+  await evidence('recovery',{calls,timeline,paused:summary(paused),restart:summary(recovered),failed:summary(failed),finished:summary(done)})
+})
+test('D13 · A14 已审分镜经 D11 逆序登记，D12 对 A30 异常逐项拒收且无队列变化',async t=>{
+  const h=await setup(t)
+  const {ctx,plan}=sample()
+  const assets=[]
+  for(const shot of plan.segments.toReversed()){
+    const key='seg'+shot.segment_no
+    h.make(key,shot.duration_ms/1000)
+    assets.push(await registerRaw({ctx,shot,dir:h.dir,file:join(h.root,key+'.mp4'),source:'offline'}))
+  }
+  const edit=editReady({ctx,plan,assets,event_seq:1})
+  const failures=[]
+  const file=join(h.dir,mediaName(assets[0])),original=await readFile(file)
+  for(const [reason,code,change] of [
+    ['缺段','SEGMENT_SET_INVALID',(_,s)=>s.pop()],
+    ['错款','SCOPE_MISMATCH',a=>a[0].sku_id='TOP-BEIGE'],
+    ['段号重复','SEGMENT_SET_INVALID',(_,s)=>s[1].segment_no=1],
+    ['旧修订','STALE_VERSION',a=>a[0].revision++],
+    ['只有链接','ASSET_NOT_LOCAL',(_,s)=>{delete s[1].asset_id;s[1].url='https://example.invalid/file'}],
+    ['损坏文件','ASSET_INVALID',async()=>writeFile(file,original.subarray(0,120))]
+  ]){
+    const input=structuredClone({dir:h.dir,edit,ctx,plan,assets})
+    await change(input.assets,input.edit.payload.segments)
+    const before=await h.state()
+    await assert.rejects(()=>cut(input),e=>{
+      assert.equal(e.code,code,e.message)
+      assert.match(e.message,/2|第二/)
+      failures.push({reason,code,segments:input.edit.payload.segments,sku_id:input.assets[0].sku_id,revision:input.assets[0].revision,
+        message:e.message,retained:assets[1].asset_id,job_delta:0,paid_delta:0})
+      return true
+    })
+    assert.deepEqual((await h.state()).budget,before.budget)
+  }
+  await writeFile(file,original)
+  const {asset,payload}=await cut({dir:h.dir,edit,ctx,plan,assets})
+  assert.equal(asset.duration_ms,18000)
+  assert.deepEqual(payload.timeline.map(s=>s.asset_id),assets.toReversed().map(a=>a.asset_id))
+  await evidence('rejected',{ctx,edit,failures,repaired:payload.timeline,source:'本机技术测试信号，仅验证文件与顺序'})
+})

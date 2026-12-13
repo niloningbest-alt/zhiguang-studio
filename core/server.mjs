@@ -54,7 +54,7 @@ function reply(res, { http, body }) {
   send(res, http, 'application/json', JSON.stringify(body))
 }
 
-async function acceptCommand(req, res, store, studio=false) {
+async function acceptCommand(req, res, store, media, studio=false) {
   if (!/^application\/json(?:\s*;\s*charset=(?:utf-8|"utf-8"))?$/i.test(req.headers['content-type'] ?? '') ||
       req.headers['content-encoding'] !== undefined)
     return reply(res, rejected(415, 'CONTENT_TYPE', '操作需要 UTF-8 JSON', '请从本机工作台提交。'))
@@ -78,12 +78,15 @@ async function acceptCommand(req, res, store, studio=false) {
   }
   if(studio && command?.operation !== 'Studio')
     return reply(res,rejected(400,'INVALID','仅接受创作操作','请从创作工作台提交。'))
-  reply(res, store.execute(command))
+  const result=store.execute(command)
+  reply(res,result)
+  if(result.http===200)media?.wake(command)
 }
 
-export async function createStudio({ dbPath = defaultDb, port = 47831, engine, page } = {}) {
+export async function createStudio({ dbPath = defaultDb, port = 47831, engine, page, mediaOptions } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('本机端口无效')
-  engine ??= await import('./engine.mjs')
+  const media=engine?null:await (await import('./media-http.mjs')).nativeMedia(dbPath,await import('./engine.mjs'),mediaOptions)
+  engine ??= media.engine
   page ??= (await import('../ui/page.mjs')).page
   const html = Buffer.from(page())
   const store = openStore(dbPath, engine)
@@ -103,8 +106,9 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
     }
     if (api && !session.valid(headers.cookie))
       return reply(res, rejected(401, 'SESSION_REQUIRED', '本机会话已失效', '请刷新页面重新连接。'))
-    if (method === 'POST' && path === '/api/command') return acceptCommand(req, res, store)
-    if (method === 'POST' && path === '/api/studio') return acceptCommand(req, res, store, true)
+    if(media&&/^\/api\/(?:kit|original|raw|media)(?:\/|$)/.test(path))return media.route(req,res,path,query,store,security,reply)
+    if (method === 'POST' && path === '/api/command') return acceptCommand(req, res, store, media)
+    if (method === 'POST' && path === '/api/studio') return acceptCommand(req, res, store, media, true)
     if (method !== 'GET' || path === '/api/command')
       return reply(res, rejected(405, 'METHOD', '请求方式不支持', '请检查请求方式。'))
 
@@ -148,7 +152,10 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
     authority = host + ':' + actual
     url = 'http://' + authority
     session = sessions(actual)
+    media?.start(store)
   } catch (error) {
+    if(server.listening) server.close()
+    await media?.close()
     store.close()
     throw error
   }
@@ -157,7 +164,7 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
   return {
     url,
     close() {
-      closing ??= new Promise(resolve => server.close(resolve)).finally(() => store.close())
+      closing ??= new Promise(resolve => server.close(resolve)).then(()=>media?.close()).finally(() => store.close())
       return closing
     }
   }

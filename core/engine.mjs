@@ -13,7 +13,7 @@ const identity = (batch, scope, work) => ({
   scope_id:scope?.scope_id ?? null, sku_id:scope?.sku_id ?? null,
   ...(work && {work_id:work.work_id, revision:work.revision})
 })
-function emit(state, batch, scope, work, {event_type,from_role,to_role,payload}) {
+export function emit(state, batch, scope, work, {event_type,from_role,to_role,payload}) {
   const event_seq = ++state.event_seq
   const event = {
     ...identity(batch,scope,work), contract_version:version, event_seq, event_id:'E-'+event_seq,
@@ -115,13 +115,19 @@ function review(s,c,log,result) {
   }
   guard(w.status==='wait','NOT_PENDING','此版本已处理或尚未送审')
   const passed=c.decision==='approve'
-  if(!passed) guard(c.at_ms < (s.story?.plan.segments.at(-1).end_ms??21000),'FEEDBACK','退回位置超出样片时长')
+  if(!passed) guard(c.at_ms < (w.local_cut?.duration_ms??s.story?.plan.segments.at(-1).end_ms??21000),'FEEDBACK','退回位置超出样片时长')
   const decision={
     command_id:c.command_id,decision_id:'D-'+c.command_id,work_id:w.work_id,revision:w.revision,
     cut_asset_id:w.cut_asset_id,round:c.round,decision:c.decision,decided_at:now(),
     ...(!passed && {feedback:c.feedback,at_ms:c.at_ms})
   }
-  if(!passed && s.story) decision.analysis=diagnose(s.story,decision)
+  if(!passed && s.story) {
+    const segments=w.local_cut?.timeline
+    const mapped=segments?.find(t=>decision.at_ms>=t.start_ms&&decision.at_ms<t.end_ms)
+    if(segments) guard(mapped,'FEEDBACK','问题时间点不在已剪片段内')
+    decision.analysis=diagnose(s.story,decision,mapped?.segment_no)
+    if(mapped) decision.analysis.source_asset_id=mapped.asset_id
+  }
   s.decisions.push(decision)
   result.decision_id=decision.decision_id
   log('ReviewDecided','human','control',passed?'人工通过，计入本款目标':'人工退回，原版留档',w,decision)
@@ -130,14 +136,18 @@ function review(s,c,log,result) {
     result.released=release(s,log)
   } else {
     log('ReworkRequested','control','director','导演收到返工要求，保留原话与时间位置',w,{
-      ...decision, next_revision:w.revision+1, extra_estimate_minor:s.story?.plan.quote.amount_minor??unit_minor,
+      ...decision, next_revision:w.revision+1, extra_estimate_minor:w.local_cut?reworkCost(s.story.plan,decision.analysis.segment_no,s.local.mode):s.story?.plan.quote.amount_minor??unit_minor,
       hypothesis:decision.analysis?.hypothesis??'由导演复核对应分镜、参考图与生成结果', evidence:w.cut_asset_id
     })
+    delete w.local_cut
     w.revision++
     w.cut_asset_id=null
     w.status='run'
     result.released=0
   }
+}
+export function reworkCost(plan,no,mode) {
+  return mode==='import'?0:plan.quote.charges.filter(x=>x.segment_no===no||x.agent==='editing').reduce((sum,c)=>sum+c.amount_minor,0)
 }
 function manifest(state,batch,s) {
   const product=s.story?.plan.product??catalog.find(p=>p.sku_id===s.sku_id)
@@ -196,7 +206,9 @@ export function apply(state,c) {
       if(['Generate','Claim','Finish'].includes(op)) {
         guard(!s.paused,'PAUSED','本款已暂停，请先恢复')
         if(s.story) checkBindings(state.studio,s.story)
+        guard(!(s.local || s.story?.kit),'LOCAL_REQUIRED','本批使用本机文件，请按分段送剪。批量流程不在本轮开放')
       }
+      guard(!['LocalSample','ImportRaw','Limit'].includes(op),'LOCAL_REQUIRED','请从本机服务操作')
       switch(op) {
         case 'Generate': {
           const w=s.works.find(w=>w.status==='run' && (w.sample||w.revision>1))
@@ -234,6 +246,7 @@ export function apply(state,c) {
           if(!s.paused) result.released=release(s,log)
           break
         case 'Export':
+          guard(!s.local,'LOCAL_REQUIRED','请从审片室下载本机 MP4')
           guard(s.works.length===s.target && s.works.every(w=>w.status==='done'),'INCOMPLETE','本款尚未全部完成')
           result.manifest=manifest(state,batch,s)
           s.exported=true

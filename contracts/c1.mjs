@@ -19,11 +19,11 @@ export function checkCommand(c) {
   requireC1(id(c.command_id))
   const op = c.operation
   if(op==='Studio') {
-    requireC1(positive(c.expected_version) && ['library','models','draft','submit'].includes(c.area))
+    requireC1(positive(c.expected_version) && ['library','models','draft','submit','kit','original'].includes(c.area))
     requireC1(c.input && typeof c.input==='object' && !Array.isArray(c.input))
     return c
   }
-  requireC1(['PlanProposed','PlanApproved','Generate','ReviewDecided','Claim','Finish','Export','Pause','Resume','Withdraw'].includes(op))
+  requireC1(['PlanProposed','PlanApproved','Generate','ReviewDecided','Claim','Finish','Export','Pause','Resume','Withdraw','LocalSample','ImportRaw','Limit'].includes(op))
   if (op === 'PlanProposed') {
     requireC1(Array.isArray(c.items) && c.items.length > 0 && c.items.length <= catalog.length)
     requireC1(c.items.every(x => x && catalog.some(p=>p.sku_id===x.sku_id) && positive(x.target) && x.target<=100))
@@ -37,6 +37,12 @@ export function checkCommand(c) {
     return c
   }
   requireC1(id(c.scope_id) && id(c.sku_id))
+  if (['LocalSample','ImportRaw','Limit'].includes(op)) {
+    requireC1(id(c.story_id) && id(c.work_id) && positive(c.revision),'STORY_MISSING','请先从创作台确认分镜与费用')
+    if(op==='Limit') requireC1(positive(c.limit_minor)&&c.confirm===true,'INVALID_BUDGET','请明确确认新的模拟硬上限')
+    if(op==='ImportRaw') requireC1(positive(c.segment_no)&&c.confirm===true,'SEGMENT_SET_INVALID','请确认该段原片和使用权限')
+    if(op==='LocalSample') requireC1(Number.isSafeInteger(c.amount_minor)&&c.amount_minor>=0&&c.confirm===true,'UNPRICED','请确认本次费用')
+  }
   if (op==='ReviewDecided'||op==='Withdraw') {
     requireC1(id(c.work_id) && positive(c.revision) && id(c.cut_asset_id) && positive(c.round))
     if (op==='ReviewDecided') {

@@ -1,0 +1,81 @@
+const {esc,i}=window.artwork
+const amount=n=>'¥ '+((n??0)/100).toFixed(2)
+export const nativeMode=location.protocol!=='file:'
+export const imageSource=a=>a.original?'/api/media/'+a.original.asset_id:a.data_url
+export function testPanel(studio){
+  if(!nativeMode)return '<div class="g-callout">独立网页仅演练分镜和模拟清单，数据保存在此浏览器。导入原件、剪辑、播放和下载 MP4 请启动本机工作台。</div>'
+  return `<section class="panel kit"><div class="stills"><img src="/api/kit/actor" alt="动画模特"><img src="/api/kit/product" alt="合成背心"></div>
+    <div><div class="g-title"><h2>灰色无袖背心 · 试剪一条</h2><span class="g-pill ok">本机 MP4</span></div>
+    <p>使用图中合成素材和中文合成对白。选择即确认测试图并评审分镜，核价后才开始剪辑。仅模拟模型费用。</p>
+    <div class="g-row">${[['pair','对白 10 秒 + 展示 11 秒'],['single','单段展示 11 秒'],['silent','无人 7 + 11 秒']].map(([k,t],ix)=>`<button type="button" data-kit="${k}" class="${ix?'outline':'primary'}">${t}</button>`).join('')}</div></div>
+    <details class="original"><summary>使用自己的款式、原图与原片</summary><p>以下操作仅在本机完成。请登记有权使用的完整 PNG，在素材库的参考图中审核，回创作台手选各段原图。确认方案后在制作中心按段选择 MP4。</p>
+      <form id="original-form"><label>所属款式<select name="sku_id">${studio.library.products.map(p=>`<option value="${esc(p.sku_id)}">${esc(p.name)}</option>`).join('')}</select></label>
+      <label>参考类型<select name="kind"><option value="product">商品外观</option><option value="person">人物 · 跨段</option><option value="scene">场景 · 跨段</option></select></label>
+      <label>素材名称<input name="label" required maxlength="60" placeholder="如，灰款正面"></label>
+      <label>本机原件<input type="file" name="image" accept="image/png" required></label>
+      <button class="outline" type="submit">登记原图，前往审核</button></form>
+    </details></section>`
+}
+export function localInfo(j){
+  const w=j.works[0],r=j.local?.runs.find(r=>r.revision===w?.revision)
+  const redo=w?.revision>1?j.decisions.findLast(d=>d.decision==='return')?.analysis?.segment_no:0
+  const price=j.story?.kit?(redo?j.story.plan.quote.charges.filter(c=>c.segment_no===redo||c.agent==='editing').reduce((n,c)=>n+c.amount_minor,0):j.story.plan.quote.amount_minor):0
+  return {r,w,redo,price:r?0:price}
+}
+export function link(w){
+  return `<a data-mp4 class="outline zg-download" href="/api/media/${esc(w.cut_asset_id)}?download=1" download>${i('Download',16)}下载 MP4</a>`
+}
+export function localPanel(j,state){
+  if(!nativeMode||!j.story||j.frozen||!j.works[0])return ''
+  const {r,w,redo,price}=localInfo(j)
+  if(!j.local&&!j.story.kit&&(w.status!=='run'||w.revision>1))return '<p>历史模拟任务没有本机原片。请从创作台登记完整原图，重新核对分镜和原片。</p>'
+  const shots=j.story.plan.segments,kit=!!j.story.kit,active=['queued','rendering','cutting'].includes(r?.status)
+  const photos=new Set(state.studio.library.assets.filter(a=>a.original&&a.approved).map(a=>a.asset_id))
+  const missing=[...new Set(shots.flatMap(s=>s.asset_ids).filter(id=>!photos.has(id)))]
+  const raw=r?.raw??j.local?.imports.filter(a=>a.revision===w.revision)??[]
+  const balance=state.balance
+  const label={queued:'已预留 · 等待领取',rendering:'正在回收、核验原片',cutting:'正在解码与剪辑',error:'任务已停止',unknown:'待核对',review:'样片已送审',approved:'样片已通过'}
+  return `<div class="local-box"><div class="between"><h3>${kit?'合成动画':'自选原片'} · 本机剪辑</h3><b class="mint">${j.paused?'已暂停':label[r?.status]??'待确认'}</b></div>
+    ${missing.length?`<p class="amber">请补齐 ${esc(missing.join('、'))} 的已审原件。仅有缩略图或模拟编号时，请从创作台登记完整原图并重新评审分镜。</p>`:''}
+    ${shots.map(s=>{
+      const a=raw.find(x=>x.segment_no===s.segment_no),use=redo&&redo!==s.segment_no
+      return `<div class="raw-row"><b>0${s.segment_no}　${s.audio==='mute'?'静音':'对白'} · ${s.duration_ms/1000} 秒</b><span>${use?'复用已核验片段':a?'原片已入库':active?'等待回收':kit?'合成测试源':'待导入'}</span>
+      ${!kit&&!active&&!use&&!missing.length&&!j.paused&&w.status==='run'?`<label>确认有权使用并${a?'替换':'导入'}本段 <input data-raw="${s.segment_no}" type="file" accept="video/mp4"></label>`:''}</div>`
+    }).join('')}
+    ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
+    ${r?.cut?`<p>竖屏 MP4 · ${r.cut.duration_ms/1000} 秒 · 第 ${w.revision} 版</p>${link(w)}`:''}
+    ${w.status==='run'&&!j.paused&&!active&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'继续未完成步骤':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
+    <button class="flat" data-action="limit">模拟总上限 ${amount(balance?.limit_minor??10000)}</button></div>
+    <p>${kit?'演练按本次模拟报价预留，实扣 ¥ 0。':'使用自有原片，不发模型请求，剪辑免费。'}${redo?'保留合格片段，完成后需再次人工审核。':''}</p>`:''}
+    ${j.local?balanceLine(j.local.totals):''}
+    </div>`
+}
+export function balanceLine(t){
+  if(!t)return ''
+  return `<div class="local-total"><span>已付 <b>${amount(t.paid_minor)}</b></span><span>预留 <b>${amount(t.reserved_minor)}</b></span><span>模拟 <b>${amount(t.simulated_minor)}</b></span></div>`
+}
+export function playerFrame(j,w){
+  const cut=w.local_cut
+  return `<div class="movie-frame"><video id="movie" controls playsinline preload="metadata" src="/api/media/${w.cut_asset_id}" aria-label="第 ${w.revision} 版样片"></video></div>
+    <div class="movie-controls"><span id="clock">00:00</span><input type="range" id="seek" min="0" max="${cut.duration_ms/1000}" step="0.01" value="0" aria-label="样片定位"><b>${cut.duration_ms/1000}s</b></div>
+    <div class="filmSeq">${cut.timeline.map((s,k)=>`<button data-sec="${s.start_ms/1000}" class="${k?'':'segOn'}"><span>0${k+1}</span>${s.audio==='mute'?'静音':'对白'}<b>${(s.end_ms-s.start_ms)/1000}s</b></button>`).join('')}</div>
+    <div class="between clip-meta"><span>${cut.source==='kit'?'本机合成动画':'本机导入'} · MP4</span>${link(w)}</div>`
+}
+export function track(movie,job,beat){
+  const slider=document.getElementById('seek'), time=document.getElementById('clock')
+  const timeline=job.waiting.local_cut.timeline
+  let last=-1
+  function sync(){
+    const sec=movie.currentTime
+    slider.value=sec
+    time.textContent='00:'+String(Math.floor(sec)).padStart(2,'0')
+    const part=Math.max(0,timeline.findLastIndex(t=>t.start_ms<=sec*1000))
+    if(part!==last){
+      last=part
+      document.getElementById('story-beat').innerHTML=beat(job,part)
+      document.querySelectorAll('[data-sec]').forEach((b,n)=>b.classList.toggle('segOn',n===part))
+    }
+  }
+  for(const event of ['timeupdate','seeked','loadedmetadata'])movie.addEventListener(event,sync)
+  movie.addEventListener('error',()=>{time.textContent='无法解码，请核对本机文件'})
+}

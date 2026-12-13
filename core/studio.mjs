@@ -38,7 +38,7 @@ function creationInput(data) {
     auto_revise:data.auto_revise===true,person_in_display:data.person_in_display===true,override:false})
 }
 
-function assertReady(plan) {
+export function assertReady(plan) {
   check(plan?.ready && !plan.issues.length && plan.review?.passed && !plan.conflicts.length,
     'STORY_BLOCKED','方案仍有未解决的问题，请查看评审与素材检查')
   const {quote,segments}=plan
@@ -79,6 +79,7 @@ export function editStudio(state,c) {
     result=(area==='library'?changeLibrary(studio.library,input):changeModels(studio.models,input))??{}
     if(!(area==='library' && input.action==='favorite')) studio.resources++
   } else {
+    check(['draft','submit'].includes(area),'LOCAL_REQUIRED','仅支持本机服务')
     const previous=studio.drafts.find(d=>d.id===input.draft_id)
     if(area==='draft') {
       check(['plan','allow'].includes(input.action),'BAD_STORY','请选择创作操作')
@@ -104,6 +105,7 @@ export function editStudio(state,c) {
       checkResources(studio,previous)
       check(!previous.batch_id,'STORY_USED','该方案已经创建批次，请查看原批次')
       check(Number.isInteger(input.target)&&input.target>0&&input.target<=100,'TARGET','请输入 1 至 100 条')
+      check(!previous.kit||input.target===1,'TARGET','本机合成演练每次只做一条样片')
       assertReady(previous.plan)
       story=previous
       result={draft_id:previous.id,message:'已生成待确认方案，尚未派工'}
@@ -114,8 +116,8 @@ export function editStudio(state,c) {
 }
 
 // Relate feedback to the actual cut and its evidence without modifying the approved plan.
-export function diagnose(story,decision) {
-  const shot=story.plan.segments.find(s=>decision.at_ms<s.end_ms)
+export function diagnose(story,decision,no) {
+  const shot=story.plan.segments.find(s=>no?s.segment_no===no:decision.at_ms<s.end_ms)
   const visual=/色|款|领|袖|商品|材质|贴片|内里|结构/.test(decision.feedback)
   const sound=/音|声|字|台词|对白/.test(decision.feedback)
   return {segment_no:shot.segment_no,reference_ids:shot.asset_ids,

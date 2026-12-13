@@ -15,6 +15,7 @@ function input(ctx,name,value='',length=60,extra='') {
   return `<input name="${name}" value="${ctx.esc(value)}" maxlength="${length}" ${extra}>`
 }
 function photo(ctx,asset,kind='product') {
+  if(asset?.original) return `<img alt="${ctx.esc(asset.label)}" src="/api/media/${asset.original.asset_id}">`
   if(asset?.data_url) return `<img alt="${ctx.esc(asset.label)}" src="${ctx.esc(asset.data_url)}">`
   if(asset?.image!=null) return ctx.photo(asset.image+3)
   return `<span class="lib-placeholder">${ctx.i({product:'Package',detail:'ScanEye',person:'UserRound',scene:'GalleryHorizontalEnd'}[kind],28)}</span>`
@@ -202,7 +203,7 @@ function assets(ctx,lib,p) {
         <div class="lib-image">${photo(ctx,a,a.kind)}${pill(a.approved?'已通过':a.status==='returned'?'已退回':'待审核',a.approved?'ok':'warn')}</div>
         <div class="lib-asset-info"><small>${assetLabels[a.kind]} ${a.kind==='detail'?'· '+factLabels[a.aspect]:''}　${a.asset_id}</small>
         <h3>${esc(a.label)}</h3><p>${esc(owner?owner.name+' · '+owner.sku_id:'本账号通用')}</p>
-        <p>${esc(a.source)}${a.generated?' · 生成图':''}${!a.data_url&&a.image==null?' · 仅索引':''}</p>
+        <p>${esc(a.source)}${a.generated?' · 生成图':''}${a.original?' · 本机原图':!a.data_url&&a.image==null?' · 仅索引':''}</p>
         <div class="actions">${!a.approved?button('approve','审核通过','primary',a.asset_id):''}
         ${a.status!=='returned'?button('return','退回','outline',a.asset_id):''}
         ${owner&&a.approved&&!a.generated?button('product','查看款式','flat',owner.sku_id):''}</div></div>

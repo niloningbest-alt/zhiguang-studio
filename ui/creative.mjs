@@ -1,3 +1,4 @@
+import { testPanel,imageSource } from './media.mjs'
 import { libraryView } from '../catalog/view.mjs'
 import { modelsView } from '../adapters/catalog/view.mjs'
 
@@ -18,12 +19,12 @@ const detail=(title,body,open=false)=>`<details ${open?'open':''}><summary>${tit
 const selectedName=(items,id)=>items.find(x=>x.model_id===id)?.name??id
 export function artOf(product,studio,actor=false,assetIds) {
   if(actor && assetIds) {
-    const person=studio.library.assets.find(a=>a.kind==='person'&&a.data_url&&assetIds.includes(a.asset_id))
-    if(person) return `<img class="g-img" src="${esc(person.data_url)}" alt="本段人物参考图">`
+    const person=studio.library.assets.find(a=>a.kind==='person'&&imageSource(a)&&assetIds.includes(a.asset_id))
+    if(person) return `<img class="g-img" src="${esc(imageSource(person))}" alt="本段人物参考图">`
   }
-  const refs=studio.library.assets.filter(a=>a.sku_id===product.sku_id && a.kind==='product' && a.data_url)
-  const ref=assetIds?refs.find(a=>assetIds.includes(a.asset_id)):refs.find(a=>a.approved)
-  if(ref) return `<img class="g-img" src="${esc(ref.data_url)}" alt="">`
+  const refs=studio.library.assets.filter(a=>a.sku_id===product.sku_id && a.kind==='product' && imageSource(a))
+  const ref=assetIds?refs.find(a=>assetIds.includes(a.asset_id)):refs.find(a=>a.approved&&!a.test_only)
+  if(ref) return `<img class="g-img" src="${esc(imageSource(ref))}" alt="">`
   if(Number.isInteger(product.image)) return photo(product.image+(actor?0:3))
   return `<div class="g-placeholder">${i('Package',30)}</div>`
 }
@@ -87,7 +88,7 @@ function editor(studio,s) {
       <div class="g-grid">${field('画幅',select(k+'_ratio',[['9:16','9:16 竖屏'],['16:9','16:9 横屏']],part.ratio??video.params.ratio))}
       ${field('清晰度',select(k+'_resolution',[['720p','720p'],['1080p','1080p']],part.resolution??video.params.resolution))}</div>
       <p class="g-note">${cap?esc(item.name)+' · '+cap.min_ms/1000+'–'+cap.max_ms/1000+' 秒 · 最多 '+cap.max_refs+' 张参考图':'当前型号已下架，请另选模型'}</p>
-      <div class="g-refs" ${manual?'':'hidden'}>${lib.assets.map(asset=>`<label class="g-check"><input type="checkbox" name="${k}_ref" value="${asset.asset_id}" ${part.ids?.includes(asset.asset_id)?'checked':''}>
+      <div class="g-refs" ${manual?'':'hidden'}>${lib.assets.filter(a=>!a.test_only).map(asset=>`<label class="g-check"><input type="checkbox" name="${k}_ref" value="${asset.asset_id}" ${part.ids?.includes(asset.asset_id)?'checked':''}>
         ${esc(asset.label)} ${pill(!asset.approved?'待核对':asset.sku_id&&asset.sku_id!==product.sku_id?'异款':asset.asset_id,!asset.approved||asset.sku_id&&asset.sku_id!==product.sku_id?'warn':'')}</label>`).join('')}</div>
       </div>`
   }
@@ -164,11 +165,12 @@ function shotCard(s,k,plan,studio) {
 function draftView(studio,d,target) {
   const p=d.plan, q=p.quote
   const stale=d.resources!==studio.resources
+  if(d.kit)target=1
   const total=q.amount_minor==null?null:q.amount_minor*target
   return `<section class="panel box g-result">
     <div class="g-title"><div><span class="g-note">${d.id}　${d.parent_id?'源自 '+d.parent_id+'　':''}模拟目录 V${q.revision}</span>
       <h2>${esc(p.product.name)} · ${modes.find(m=>m[0]===d.request.mode)?.[1]}</h2></div>
-      <div class="g-row">${button('revise','修改副本')}${button('fresh','新创作','flat')}</div></div>
+      <div class="g-row">${d.kit?pill('本机合成 · 仅测试','ok'):button('revise','修改副本')}${button('fresh','新创作','flat')}</div></div>
     ${d.batch_id?`<div class="g-row">${pill('已建批次 '+d.batch_id,'ok')}${button('visit','查看批次','primary')}</div>`:
     stale?`<div class="g-callout">资料或模型目录已更新，原记录保留。${button('recheck','重新评审与核价')}</div>`:
     d.override_id?button('follow','查看本次例外版本 '+d.override_id):
@@ -176,7 +178,7 @@ function draftView(studio,d,target) {
       <p>只对这份草稿生效，原稿和长期锁定不变。通过后仍需核对方案和报价。</p>
       <div class="g-row">${button('allow','仅允许本次修改','primary')}${button('revise','保留锁定，重新编辑')}</div></div>`:
     p.ready?`<form id="send-story" class="g-send">
-      <label class="g-row">目标 <input name="target" type="number" min="1" max="100" required value="${target}"> 条</label>
+      <label class="g-row">目标 <input name="target" type="number" min="1" max="${d.kit?1:100}" ${d.kit?'readonly':''} required value="${d.kit?1:target}"> 条</label>
       <div>模拟报价 <strong id="g-total">${money(total)}</strong><p>单条 ${money(q.amount_minor)} · 实扣 ¥ 0</p></div>
       <button type="submit" class="primary">送往制作中心核价 ${i('ArrowRight',16)}</button></form>`:
       `<div class="g-callout"><b>暂不能送往制作中心</b>
@@ -245,6 +247,11 @@ export function workspace(api) {
     on('click',async e=>{
       const b=e.target.closest('button')
       if(!b||api.busy())return
+      if(b.dataset.kit){
+        const r=await api.dispatch('kit',{preset:b.dataset.kit,sku_id:'VEST-GRAY',confirm:true},studio.version)
+        if(r){target=1;display(r.draft_id)}
+        return
+      }
       if(b.dataset.page) return open(b.dataset.page)
       if(b.dataset.draft) return display(b.dataset.draft)
       switch(b.dataset.creative){
@@ -285,6 +292,12 @@ export function workspace(api) {
     on('submit',async e=>{
       e.preventDefault()
       if(api.busy())return
+      if(e.target.id==='original-form'){
+        const {kind,sku_id,label,image}=Object.fromEntries(new FormData(e.target))
+        const r=await api.dispatch('original',{kind,sku_id:kind==='product'?sku_id:null,label},studio.version,image)
+        if(r)open('library')
+        return
+      }
       if(e.target.id==='story-form') return plan(requestFrom(e.target,setup,studio))
       if(e.target.id==='send-story'){
         const r=await api.dispatch('submit',{draft_id:d.id,target:+e.target.elements.target.value},studio.version)
@@ -296,7 +309,7 @@ export function workspace(api) {
       current==='drafts'?history(studio):current==='result'&&d?draftView(studio,d,target):editor(studio,setup)
     return `<div id="g2-root" class="g2">
       <div class="g-heading"><h1>${title}</h1><div class="g-tabs">${tabs.map(([id,label])=>option(id,label,current==='result'?'drafts':current)).join('')}</div></div>
-      ${content}</div>`
+      ${current==='create'?testPanel(studio):''}${content}</div>`
   }
   function bind(){
     const root=document.getElementById('g2-root')

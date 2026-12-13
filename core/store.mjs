@@ -115,7 +115,7 @@ export function openStore(dbPath, engine) {
       }
     })
 
-    function execute(c) {
+    function execute(c, trusted) {
       // A wrong account or protocol must not probe or reserve a valid receipt ID.
       if (c?.contract_version !== version || c.account_id !== ACCOUNT || !validId(c.command_id)) {
         try { checkCommand(c) } catch (error) { return businessError(error, c) }
@@ -148,7 +148,7 @@ export function openStore(dbPath, engine) {
           const current = c.scope_id ? batch?.scopes.find(s => s.scope_id === c.scope_id)?.version : batch?.version
           try {
             checkCommand(c)
-            result = { http: 200, body: engine.apply(state, c) }
+            result = { http: 200, body: engine.apply(state, c, trusted) }
           } catch (error) {
             // No changes to the private snapshot are saved on rejection.
             result = businessError(error, c, current)
@@ -174,6 +174,16 @@ export function openStore(dbPath, engine) {
     return {
       snapshot: after => poll.get(after ?? -1)?.data,
       execute,
+      // Internal worker transitions use the same write lock and event cursor as UI commands.
+      mutate(fn) {
+        return transact(()=>{
+          const row=read.get(), state=JSON.parse(row.data), start=state.events.length
+          const value=fn(state)
+          if(value?.then) throw Error('事务内禁止异步任务')
+          if(state.event_seq!==row.event_seq) save(state,start,row.event_seq,null)
+          return value
+        })
+      },
       close: () => db.close()
     }
   } catch (error) {

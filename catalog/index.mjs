@@ -197,7 +197,7 @@ function rewrite(lib,product,template,request,index,report,facts) {
   const provided=request.refs?.[index]
   if(provided!=null) ensure(Array.isArray(provided)&&provided.length<=30 &&
     provided.every(id=>typeof id==='string'&&/^[\w-]{1,90}$/.test(id)),'请按段填写素材编号')
-  const approved=lib.assets.filter(a=>a.account_id===ACCOUNT && a.approved)
+  const approved=lib.assets.filter(a=>a.account_id===ACCOUNT && a.approved && !a.test_only)
   const exterior=approved.findLast(a=>a.kind==='product' && !a.generated && a.sku_id===product.sku_id &&
     (!provided || provided.includes(a.asset_id)))
   const actor=approved.find(a=>a.kind==='person')
