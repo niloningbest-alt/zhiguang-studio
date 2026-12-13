@@ -67,6 +67,75 @@ async function setup(t,options={}){
   await start()
   return {state,get,send,order,studio,make,approve,kit,until,root,dir,restart:async()=>{await app.close();await start()}}
 }
+test('D13 · 单段只重做指定镜头，重审新文件，不补开场',async t=>{
+  const h=await setup(t)
+  h.make('product',11)
+  await h.approve(await h.kit('single'))
+  assert.equal((await h.order('LocalSample')).status,'accepted')
+  const b=(await h.until(s=>s.works[0].status==='wait')).batches.at(-1)
+  const w=b.scopes[0].works[0]
+  assert.equal((await h.order('ReviewDecided',{decision:'return',at_ms:2100,feedback:'收紧镜头',round:1,cut_asset_id:w.cut_asset_id})).status,'accepted')
+  const amount_minor=b.scopes[0].story.plan.quote.charges.filter(x=>x.segment_no===1||x.agent==='editing').reduce((n,x)=>n+x.amount_minor,0)
+  assert.equal((await h.order('LocalSample',{amount_minor})).status,'accepted')
+  const done=await h.until(s=>s.works[0].status==='wait')
+  const s=done.batches.at(-1).scopes[0]
+  assert.equal(s.works[0].revision,2)
+  assert.equal(s.works[0].local_cut.timeline.length,1)
+  assert.equal(s.works[0].local_cut.duration_ms,11000)
+  assert.notEqual(s.local.runs[0].raw[0].sha256,s.local.runs[1].raw[0].sha256)
+  assert.equal(done.balance.simulated_minor,b.amount_minor+amount_minor)
+})
+test('A19 · 已发请求超时先查原任务，能取回则继续，查不到保留预留，重启不重发',async t=>{
+  const trace=[]
+  let file
+  const h=await setup(t,{render:async({shot})=>{
+    trace.push('send-'+shot.segment_no)
+    throw Object.assign(Error('回执未到'),{code:'RECEIPT_UNKNOWN'})
+  },lookup:async({request_id,task_id,segment_no})=>{
+    trace.push('lookup-'+segment_no)
+    if(segment_no===2)return {request_id,task_id,file}
+  }})
+  file=join(h.root,'product.mp4')
+  h.make('product',11)
+  await h.approve(await h.kit())
+  assert.equal((await h.order('LocalSample')).status,'accepted')
+  const state=await h.until(s=>s.local.runs[0].status==='unknown')
+  assert.equal(state.balance.reserved_minor,55+4)
+  assert.equal(state.balance.simulated_minor,209)
+  await h.restart()
+  assert.equal((await h.order('LocalSample')).code,'UNKNOWN')
+  assert.deepEqual(trace,['send-2','lookup-2','send-1','lookup-1'])
+  assert.deepEqual((await h.state()).balance,state.balance)
+  await evidence('lookup',{trace,balance:state.balance,checks:state.budget.jobs.filter(j=>j.segment_no).map(j=>({
+    request_id:j.request_id,segment_no:j.segment_no,status:j.status,checks:j.checks}))})
+})
+
+test('A30 · 实际工作台剪辑拒收不新增视频请求，修好后只重新领取剪辑',async t=>{
+  let inject=true
+  const h=await setup(t,{editor:async args=>{
+    if(inject){args.edit.payload.segments.pop();inject=false}
+    return cut(args)
+  }})
+  h.make('silent',7)
+  h.make('product',11)
+  await h.approve(await h.kit())
+  await h.order('LocalSample')
+  const before=await h.until(s=>s.local.runs[0].status==='error')
+  const r=before.batches.at(-1).scopes[0].local.runs[0]
+  assert.equal(r.raw.length,2)
+  assert.equal(r.error.code,'SEGMENT_SET_INVALID')
+  assert.equal(r.retry_minor,4)
+  assert.equal((await h.order('LocalSample',{amount_minor:r.retry_minor})).status,'accepted')
+  const after=await h.until(s=>s.works[0].status==='wait')
+  const lines=state=>state.budget.jobs.filter(j=>j.segment_no)
+  assert.deepEqual(lines(before),lines(after))
+  assert.equal(after.balance.simulated_minor-before.balance.simulated_minor,4)
+  assert.equal(after.balance.paid_minor,0)
+  await evidence('edit-retry',{reason:r.error,before:lines(before).map(j=>j.request_id),after:lines(after).map(j=>j.request_id),
+    reused:r.raw.map(a=>a.asset_id),new_edit_jobs:after.budget.jobs.length-before.budget.jobs.length,
+    real_delta_minor:after.balance.paid_minor-before.balance.paid_minor,simulation_delta_minor:after.balance.simulated_minor-before.balance.simulated_minor})
+})
+
 const request={sku_id:'VEST-GRAY',mode:'display',opening_id:'OPEN-1',display_id:'SHOW-1',durations:[11000]}
 test('D13 · 只有缩略图、模拟编号、撤回审核、下架及报价变化均不能新发',async t=>{
   const h=await setup(t)
@@ -147,7 +216,8 @@ test('D13 · 第 2 段先回，暂停中仍接收，重启不发，第一段失�
   assert.equal((await h.order('Resume')).status,'accepted')
   const failed=await h.until(s=>s.local.runs[0].status==='error')
   assert.deepEqual(calls,[2,1])
-  const retry=await h.order('LocalSample',{amount_minor:0})
+  assert.equal((await h.order('LocalSample',{amount_minor:0})).code,'JOB_STATE')
+  const retry=await h.order('LocalSample',{amount_minor:55})
   assert.equal(retry.status,'accepted',retry.message)
   const done=await h.until(s=>s.works[0].status==='wait')
   assert.deepEqual(calls,[2,1,1])

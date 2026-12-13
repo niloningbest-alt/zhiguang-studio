@@ -13,7 +13,7 @@ export function page() {
     return source.slice(a, b)
   }
   const shell = part('<!DOCTYPE', '<script>"use strict"')
-    .replace(/<title>.*?<\/title>/, '<title>织光 Studio · 本机离线模拟</title>')
+    .replace(/<title>.*?<\/title>/, '<title>织光 Studio · G3 本机工作台</title>')
     .replace('</head>', '<link rel="icon" href="data:,">'+
       ['ui/app','ui/creative','catalog/view','adapters/catalog/view','ui/media']
         .map(path=>'<link rel="stylesheet" href="/'+path+'.css">').join('')+'</head>')

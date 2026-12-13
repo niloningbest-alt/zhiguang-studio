@@ -3,6 +3,9 @@
 .kit .stills img{position:absolute;top:6px;left:0;height:110px;width:66px;border-radius:12px;object-fit:cover;box-shadow:0 4px 14px #0003;transform:rotate(-5deg)}
 .kit .stills img+img{left:44px;top:12px;transform:rotate(6deg)}
 .kit p,.local-box p,.clip-meta{color:var(--sub);line-height:1.7;font-size:13px;margin:8px 0 12px}
+.kit .kit-choice{margin:0 0 12px;color:var(--sub);font-size:13px}
+.kit .kit-choice summary{cursor:pointer}
+.kit-choice label{display:grid;gap:3px;min-width:0}
 .kit .original{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
 .kit .original summary{font-size:13px;font-weight:600;cursor:pointer}
 .kit form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;align-items:end}

@@ -4,9 +4,11 @@ export const nativeMode=location.protocol!=='file:'
 export const imageSource=a=>a.original?'/api/media/'+a.original.asset_id:a.data_url
 export function testPanel(studio){
   if(!nativeMode)return '<div class="g-callout">独立网页仅演练分镜和模拟清单，数据保存在此浏览器。导入原件、剪辑、播放和下载 MP4 请启动本机工作台。</div>'
+  const choice=(id,title)=>`<label>${title}<select id="kit-${id}"><option value="">沿用示例配置</option>${studio.models.items.filter(x=>x.kind==='video').map(m=>`<option value="${esc(m.model_id)}">${esc(m.name)} · ${m.amount_minor==null?'待核价':amount(m.amount_minor)}</option>`).join('')}</select></label>`
   return `<section class="panel kit"><div class="stills"><img src="/api/kit/actor" alt="动画模特"><img src="/api/kit/product" alt="合成背心"></div>
     <div><div class="g-title"><h2>灰色无袖背心 · 试剪一条</h2><span class="g-pill ok">本机 MP4</span></div>
     <p>使用图中合成素材和中文合成对白。选择即确认测试图并评审分镜，核价后才开始剪辑。仅模拟模型费用。</p>
+    <details class="kit-choice"><summary>选择分段模拟模型 · 竖屏 720p</summary><div class="g-grid">${choice('opening','开场')}${choice('display','展示')}</div><p>单段仅使用展示配置。选择会影响适配检查和模拟费用，演练画面来自本机。</p></details>
     <div class="g-row">${[['pair','对白 10 秒 + 展示 11 秒'],['single','单段展示 11 秒'],['silent','无人 7 + 11 秒']].map(([k,t],ix)=>`<button type="button" data-kit="${k}" class="${ix?'outline':'primary'}">${t}</button>`).join('')}</div></div>
     <details class="original"><summary>使用自己的款式、原图与原片</summary><p>以下操作仅在本机完成。请登记有权使用的完整 PNG，在素材库的参考图中审核，回创作台手选各段原图。确认方案后在制作中心按段选择 MP4。</p>
       <form id="original-form"><label>所属款式<select name="sku_id">${studio.library.products.map(p=>`<option value="${esc(p.sku_id)}">${esc(p.name)}</option>`).join('')}</select></label>
@@ -20,7 +22,7 @@ export function localInfo(j){
   const w=j.works[0],r=j.local?.runs.find(r=>r.revision===w?.revision)
   const redo=w?.revision>1?j.decisions.findLast(d=>d.decision==='return')?.analysis?.segment_no:0
   const price=j.story?.kit?(redo?j.story.plan.quote.charges.filter(c=>c.segment_no===redo||c.agent==='editing').reduce((n,c)=>n+c.amount_minor,0):j.story.plan.quote.amount_minor):0
-  return {r,w,redo,price:r?0:price}
+  return {r,w,redo,price:r?r.retry_minor??0:price}
 }
 export function link(w){
   return `<a data-mp4 class="outline zg-download" href="/api/media/${esc(w.cut_asset_id)}?download=1" download>${i('Download',16)}下载 MP4</a>`
@@ -44,9 +46,9 @@ export function localPanel(j,state){
     }).join('')}
     ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
     ${r?.cut?`<p>竖屏 MP4 · ${r.cut.duration_ms/1000} 秒 · 第 ${w.revision} 版</p>${link(w)}`:''}
-    ${w.status==='run'&&!j.paused&&!active&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'继续未完成步骤':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
+    ${w.status==='run'&&!j.paused&&!active&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'确认恢复 · 重新预留':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
     <button class="flat" data-action="limit">模拟总上限 ${amount(balance?.limit_minor??10000)}</button></div>
-    <p>${kit?'演练按本次模拟报价预留，实扣 ¥ 0。':'使用自有原片，不发模型请求，剪辑免费。'}${redo?'保留合格片段，完成后需再次人工审核。':''}</p>`:''}
+    <p>${kit?'演练按本次模拟报价预留，实扣 ¥ 0。返工使用本机备选镜头或重新构图，不会自动理解文字改款。':'使用自有原片，不发模型请求，剪辑免费。'}${redo?'保留合格片段，完成后需再次人工审核。':''}</p>`:''}
     ${j.local?balanceLine(j.local.totals):''}
     </div>`
 }

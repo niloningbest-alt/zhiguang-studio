@@ -139,6 +139,7 @@ export async function produce({dir,ctx,shot,kind,source},write) {
   } catch(error) {
     if(error instanceof MediaError) throw error
     check(error.code!=='ENOSPC','MEDIA_DISK_FULL','本机空间不足，请腾出空间后重试',n)
+    check(!['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT'].includes(error.code),'RECEIPT_UNKNOWN','回执未知，请先核对原任务或账单',n)
     check(false,'MEDIA_WRITE_FAILED','未能保存结果，请检查本机生成或文件取回步骤',n)
   } finally {
     if(file) await unlink(file).catch(()=>{})

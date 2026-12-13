@@ -245,6 +245,9 @@ function search(text) {
   if(message) message.hidden=!!count
 }
 
+export function pendingOriginals(){
+  Object.assign(view,{tab:'assets',filter:'waiting',editor:'',fact:''})
+}
 export function libraryView(ctx) {
   const lib=ctx.studio.library
   const p=currentProduct(lib), t=currentTemplate(lib)

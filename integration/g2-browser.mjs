@@ -201,7 +201,7 @@ async function references() {
 }
 try {
   await width(fileMode?390:1440)
-  await p.goto(app?.url??new URL('../../Zhiguang-Studio-G2.html',import.meta.url).href)
+  await p.goto(app?.url??new URL('../../Zhiguang-Studio-G3.html',import.meta.url).href)
   await act('studio')
   if(!fileMode) await layouts()
   await trial()

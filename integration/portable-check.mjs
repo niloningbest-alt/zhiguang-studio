@@ -10,7 +10,7 @@ try {
   p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
   p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('network')})
   p.setDefaultTimeout(9000)
-  await p.goto(new URL('../../Zhiguang-Studio-G2.html',import.meta.url).href)
+  await p.goto(new URL('../../Zhiguang-Studio-G3.html',import.meta.url).href)
   await p.waitForSelector('.labels b')
   assert.match(await p.innerText('#sync'),/独立预览/)
   const click=async key=>{

@@ -61,7 +61,7 @@ export async function nativeMedia(dbPath,engine,options={}){
   const bound={...engine,apply:(state,c,t)=>applyLocal(dir,state,c,t)}
   let bg
   return {engine:bound,
-    start(store){bg=worker(store,{dir,kitDir,render:options.render,editor:options.editor})},
+    start(store){bg=worker(store,{dir,kitDir,render:options.render,editor:options.editor,lookup:options.lookup})},
     async close(){await bg?.close();if(temp)await rm(dir,{recursive:true,force:true})},
     wake(c){if(['LocalSample','Resume'].includes(c.operation))bg.wake(c.scope_id)},
     async route(req,res,path,query,store,headers,reply){

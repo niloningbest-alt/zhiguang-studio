@@ -48,7 +48,7 @@ export function checkCommand(c) {
     if (op==='ReviewDecided') {
       requireC1(['approve','return'].includes(c.decision))
       if(c.decision==='return') {
-        requireC1(Number.isSafeInteger(c.at_ms) && c.at_ms>=0 && c.at_ms<(c.story_id?40000:21000) &&
+        requireC1(Number.isSafeInteger(c.at_ms) && c.at_ms>=0 && c.at_ms<(c.story_id?40500:21000) &&
           typeof c.feedback==='string' && c.feedback.trim() && c.feedback.length<=500,'FEEDBACK','请填写原话和片内时间点')
       }
     }

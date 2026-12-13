@@ -17,7 +17,7 @@ const time = at => new Date(at).toLocaleTimeString('zh-CN',{hour12:false})
 const clock = ms => [ms / 3600000,ms / 60000 % 60,ms / 1000 % 60].map(n => String(Math.floor(n)).padStart(2,'0')).join(':')
 const sum = (rows, f) => rows.reduce((n,r) => n + f(r),0)
 const expense = list => sum(list,e => e.payload.amount_minor)
-const duration = list => clock(sum(list,e => e.payload.duration_ms))
+const duration = list => clock(sum(list,e => e.event_type==='CutReady'&&e.payload.local?0:e.payload.duration_ms))
 const amount = () => expense(events)
 const total = k => k === 'num' ? sum(batch.scopes,s => s.target) : counts(batch.scopes)[k]
 const act = (key,text,icon='',cls='outline') => `<button type="button" data-action="${key}" class="${cls}">${icon?i(icon,16):''}${text}</button>`
@@ -112,9 +112,9 @@ function navigation() {
   $('nav').innerHTML=`<div class="bar"><button class="wordmark" data-go="home">${logo(35)}<strong>织光</strong><b>Studio</b></button><nav>${links}</nav>
     <div class="tools"><button class="ic" data-action="theme" aria-label="切换到${light?'深':'浅'}色">${i(light?'Moon':'Sun',20)}</button>
     <button class="ic" data-action="inbox" aria-label="待办通知">${i('Bell',19)}${total('wait')?'<em></em>':''}</button>
-    <span class="toolline"></span><button class="account" data-action="account" aria-label="模拟账号"><b class="avatar">${i('Flower',17)}</b><span>离线模拟</span>${i('ChevronDown',15)}</button></div></div>`
+    <span class="toolline"></span><button class="account" data-action="account" aria-label="模拟账号"><b class="avatar">${i('Flower',17)}</b><span>${nativeMode?'本机离线':'独立预览'}</span>${i('ChevronDown',15)}</button></div></div>`
   $('dock').innerHTML=links
-  $('barline').innerHTML=`<span id="sync" role="status">本机模拟 · 实扣 ¥ 0</span><select id="batch" aria-label="切换批次">${state.batches.map(b=>
+  $('barline').innerHTML=`<span id="sync" role="status">${nativeMode?'本机工作台 · 实扣 ¥ 0':'本机模拟 · 实扣 ¥ 0'}</span><select id="batch" aria-label="切换批次">${state.batches.map(b=>
     `<option value="${b.batch_id}" ${b===batch?'selected':''}>${b.batch_id} · ${b.scopes.length} 款${b.approved?'':' · 待确认'}</option>`).join('')}</select>${act('new','新方案','Plus','flat')}${act('studio','创作台','Clapperboard','flat g-open')}`
 }
 function overview() {
@@ -347,9 +347,10 @@ function handoff(seq) {
     ${e.payload.feedback?`<p>${e.payload.at_ms!=null?e.payload.at_ms/1000+' 秒 · ':''}${esc(e.payload.feedback)}</p>`:''}
     ${e.payload.reference_asset_ids?`<p>分段素材　${esc(e.payload.reference_asset_ids.join(' / '))}</p>`:''}
     ${e.payload.charges?.map(c=>`<p>${esc(productAgent(e,c))} · ${esc(c.model_id)} · ${money(c.amount_minor)}</p>`).join('')??''}
+    ${e.event_type==='CutReady'&&e.payload.local?`<p>实测播放时长 ${e.payload.duration_ms/1000} 秒</p>`:''}
     ${e.payload.task_id?`<p>本机任务 ${esc(e.payload.task_id)}</p>`:''}
     ${e.payload.code?`<p>${esc(e.payload.code)} · 保留 ${e.payload.kept?.length??0} 段</p>`:''}
-    <p>${e.payload.local?'本机':'模拟'}处理 ${e.payload.duration_ms/1000} 秒 · ${money(e.payload.amount_minor)}</p></div>
+    ${e.event_type==='CutReady'&&e.payload.local?'':`<p>${e.payload.local?'本机':'模拟'}处理 ${e.payload.duration_ms/1000} 秒 · ${money(e.payload.amount_minor)}</p>`}</div>
     ${e.sku_id?`<button class="maxi primary" data-sku="${e.sku_id}">${product(e.sku_id).name} · 查看单款流程</button>`:''}`)
 }
 function productAgent(event,charge) {
@@ -502,7 +503,7 @@ async function sync(force=false) {
   try {
     const res=await fetch('/api/state'+(state&&!force?'?after='+state.event_seq:''),{cache:'no-store'})
     if(res.status===204) {
-      if($('sync')) $('sync').textContent='本机模拟 · 实扣 ¥ 0'
+      if($('sync')) $('sync').textContent=nativeMode?'本机工作台 · 实扣 ¥ 0':'本机模拟 · 实扣 ¥ 0'
       return
     }
     if(!res.ok) throw Error(res.status===401?'会话已过期，请刷新页面':'本地工作台暂未响应')

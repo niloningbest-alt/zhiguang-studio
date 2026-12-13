@@ -1,5 +1,5 @@
 import { testPanel,imageSource } from './media.mjs'
-import { libraryView } from '../catalog/view.mjs'
+import { libraryView,pendingOriginals } from '../catalog/view.mjs'
 import { modelsView } from '../adapters/catalog/view.mjs'
 
 const {esc,i,photo,roleMark}=window.artwork
@@ -248,7 +248,8 @@ export function workspace(api) {
       const b=e.target.closest('button')
       if(!b||api.busy())return
       if(b.dataset.kit){
-        const r=await api.dispatch('kit',{preset:b.dataset.kit,sku_id:'VEST-GRAY',confirm:true},studio.version)
+        const models=['opening','display'].map(k=>document.getElementById('kit-'+k).value)
+        const r=await api.dispatch('kit',{preset:b.dataset.kit,sku_id:'VEST-GRAY',confirm:true,models},studio.version)
         if(r){target=1;display(r.draft_id)}
         return
       }
@@ -295,7 +296,7 @@ export function workspace(api) {
       if(e.target.id==='original-form'){
         const {kind,sku_id,label,image}=Object.fromEntries(new FormData(e.target))
         const r=await api.dispatch('original',{kind,sku_id:kind==='product'?sku_id:null,label},studio.version,image)
-        if(r)open('library')
+        if(r){pendingOriginals();open('library')}
         return
       }
       if(e.target.id==='story-form') return plan(requestFrom(e.target,setup,studio))

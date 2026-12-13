@@ -88,6 +88,7 @@ async function trial(width) {
     console.log('G3',name)
     if(revision===1) {
       await click('[data-action=studio]')
+      if(kit==='pair')await capture('create-'+width)
       await click('[data-kit='+kit+']')
       await click('#send-story button')
       const proposal=await snapshot()
@@ -97,6 +98,7 @@ async function trial(width) {
       await click('[data-op=PlanApproved]')
     }
     await click('[data-op=LocalSample]')
+    if(revision===1&&kit==='pair')await capture('queue-'+width)
     await p.locator('[data-review]').filter({hasText:'去审片'}).first().click({timeout})
     await p.waitForSelector('video#movie')
     const {batch,work,run,events}=await snapshot()
@@ -124,7 +126,9 @@ async function trial(width) {
     assert.equal(bytes.length,run.cut.bytes)
     assert.equal(sha256,run.cut.sha256)
     if(save) await writeFile(new URL(name+'.mp4',dir),bytes)
-    const record={width,kit,revision,batch_id:batch.batch_id,work_id:work.work_id,cut_asset_id:work.cut_asset_id,
+    const record={timeline:work.local_cut.timeline,checks:work.local_cut.checks,
+      references:run.raw.map(a=>({segment_no:a.segment_no,asset_id:a.asset_id,source:a.source,reused_from_revision:a.reused_from_revision})),
+      width,kit,revision,batch_id:batch.batch_id,work_id:work.work_id,cut_asset_id:work.cut_asset_id,
       approval:batch.approval,simulated_minor,charged_minor:0,raw_sha256:raw.map(a=>a.sha256),
       player,download:{name:name+'.mp4',header,bytes:bytes.length,sha256}}
     report.samples.push(record)
@@ -146,6 +150,8 @@ async function trial(width) {
     const second=await sample('pair',2)
     assert.equal(second.work_id,first.work_id)
     assert.equal(second.raw_sha256[0],first.raw_sha256[0])
+    assert.equal(first.timeline[0].asset_id,second.timeline[0].asset_id)
+    assert.notEqual(second.raw_sha256[1],first.raw_sha256[1])
     assert.notEqual(second.cut_asset_id,first.cut_asset_id)
     await click('[data-action=approve]')
     assert.match(await p.innerText('#decision'),/第\s*2\s*版/)

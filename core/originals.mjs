@@ -50,8 +50,11 @@ export function installImages(state,c,assets){
   const mock=structuredClone(lib)
   mock.assets=mock.assets.filter(a=>ids.includes(a.asset_id)).map(a=>({...a,test_only:false,generated:false}))
   mock.facts=[]
+  const choices=c.input.models??['','']
+  guard(Array.isArray(choices)&&choices.length===2&&choices.every(m=>typeof m==='string'&&m.length<=90),
+    'BAD_MODEL','请核对开场和展示型号')
   const request={sku_id,mode:spec.mode,opening_id:'OPEN-1',display_id:'SHOW-1',durations:spec.durations,
-    models:spec.models.map(model_id=>({model_id,params:{ratio:'9:16',resolution:'720p'}})),
+    models:spec.models.map((base,n)=>({model_id:choices[spec.mode==='display'?1:n]||base,params:{ratio:'9:16',resolution:'720p'}})),
     refs:spec.files.map(()=>ids),person_in_display:pair,script:pair?lines:''}
   studio.library=mock
   const r=apply(state,{...c,area:'draft',input:{action:'plan',request}})

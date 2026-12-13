@@ -122,7 +122,10 @@ export function openStore(dbPath, engine) {
         throw new Error('命令格式不符')
       }
       let hash
-      try { hash = digest(c) } catch (error) {
+      try {
+        const checksum=trusted?.raw?.sha256??trusted?.images?.map(a=>a.sha256)
+        hash=digest(checksum?{command:c,checksum}:c)
+      } catch (error) {
         if (!(error instanceof RangeError)) throw error
         return rejected(400, 'INVALID', '提交内容超出允许范围', '请简化参数后重试。')
       }

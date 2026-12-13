@@ -1,4 +1,6 @@
 import {copyFile} from 'node:fs/promises'
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {requireC1 as guard} from '../contracts/c1.mjs'
@@ -65,7 +67,7 @@ function localOrder(state,c,dir,trusted){
       if(r) r.raw=r.raw.filter(x=>x.segment_no!==a.segment_no).concat(a)
       log('第 '+a.segment_no+' 段本机原片已校验并绑定',{asset_id:a.asset_id,segment_no:a.segment_no})
     }else if(r){
-      guard(r.status==='error'&&c.amount_minor===0,'JOB_STATE','请核对原任务与增量报价')
+      guard(r.status==='error'&&c.amount_minor===(r.retry_minor??0),'JOB_STATE','请核对原任务与增量报价')
       for(const j of l.jobs.filter(j=>j.work_id===ctx.work_id&&j.revision===ctx.revision&&j.status==='failed'&&!j.retried_by)){
         const id=j.request_id+'-r'+l.jobs.length
         const retry=q.retry(l,j.request_id,id,c.command_id)
@@ -73,6 +75,7 @@ function localOrder(state,c,dir,trusted){
         j.retried_by=id
       }
       r.status='queued'
+      delete r.retry_minor
       delete r.error
       log('人工继续本次任务，复用已完成片段',{kept:r.raw.map(a=>a.asset_id)})
     }else{
@@ -189,7 +192,22 @@ function accept(state,b,s,t,result){
   }
   update(state,s)
 }
-export function worker(store,{dir,kitDir,render,editor=cut}){
+async function fromKit(t,kitDir,file){
+  const n=t.shot.segment_no,key=presets[t.kit].files[n-1]
+  if(t.ctx.revision===1||key==='show'){
+    const alternate=key==='show' && t.ctx.revision%2===0
+    return copyFile(join(kitDir,(alternate?'show2':key)+'.mp4'),file)
+  }
+  // A second framing for the offline example only. Match the original at each end of the shot.
+  const frames=t.shot.duration_ms/40
+  const scale=t.ctx.revision%2===0?'0.075':'0.035'
+  const crop='scale=w=trunc(360*(1+'+scale+'*sin(PI*n/'+frames+')))*2:h=-2:eval=frame,crop=720:1280,setsar=1'
+  await promisify(execFile)(process.env.FFMPEG_PATH||'ffmpeg',['-nostdin','-v','error','-protocol_whitelist','file',
+    '-f','mov','-enable_drefs','0','-use_absolute_path','0','-i',join(kitDir,key+'.mp4'),'-map','0:v:0','-map','0:a?',
+    '-vf',crop,'-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','copy','-f','mp4',file],
+    {windowsHide:true,timeout:120000})
+}
+export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
   const workers=new Map()
   let closing=false
   const transaction=(id,fn)=>store.mutate(state=>{
@@ -201,10 +219,21 @@ export function worker(store,{dir,kitDir,render,editor=cut}){
       const r=current(s),l=state.budget
       if(!running(r))return
       const j=t&&jobs(l,r).find(x=>x.request_id===t.job.request_id)
-      // No external provider is registered here. Only this known local failure can release a hold.
+      if(j&&['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT','MEDIA_PENDING','DOWNLOAD_FAILED'].includes(error.code)){
+        q.reconcile(l,j.request_id,{source:'unavailable'})
+        r.status='unknown'
+        r.error={code:'RECONCILE',segment_no:j.segment_no,message:'任务回执不明，已保留预留，等待核对原任务或账单。不会自动重发。'}
+        report(state,b,s,'CallUnknown','video','control',r.error.message,{...r.error,request_id:j.request_id})
+        update(state,s)
+        s.version++
+        return
+      }
+      // Only a known local failure can release a hold.
       if(j?.status==='submitted')q.fail(l,j.request_id,{source:'platform',confirmed_no_charge:true,evidence_id:'LOCAL-'+j.task_id})
       const safe=/^[A-Z][A-Z_]+$/.test(error.code)&&!/^E(NOENT|ACCES|PERM|XIST|IO|PIPE)/.test(error.code)&&!error.code.startsWith('ERR_')
       r.status='error'
+      r.retry_minor=l.jobs.filter(x=>x.work_id===r.work_id&&x.revision===r.revision&&x.status==='failed'&&!x.retried_by)
+        .reduce((n,x)=>n+x.amount_minor,0)
       r.error={code:safe?error.code:'LOCAL_IO',segment_no:error.segment_no??j?.segment_no??null,
         message:safe?error.message:'本机读写或剪辑失败，请核对原片和 FFmpeg 后再继续'}
       report(state,b,s,'LocalRejected',t?.edit?'editing':'media','control',r.error.message,{...r.error,kept:r.raw.map(a=>a.asset_id)})
@@ -218,14 +247,24 @@ export function worker(store,{dir,kitDir,render,editor=cut}){
       try{
         t=transaction(id,(state,b,s)=>next(state,b,s,dir))
         if(!t)return
-        const result=t.shot?await generateOffline({...t,dir,render:render??(async({file})=>{
-          const n=t.shot.segment_no
-          let key=presets[t.kit].files[n-1]
-          if(key==='show'&&t.ctx.revision>1)key='show2'
-          await copyFile(join(kitDir,key+'.mp4'),file)
-        })}):await editor({...t,dir})
+        const result=t.shot?await generateOffline({...t,dir,render:render??(({file})=>fromKit(t,kitDir,file))}):await editor({...t,dir})
         transaction(id,(state,b,s)=>accept(state,b,s,t,result))
-      }catch(e){reject(id,e,t);return}
+      }catch(e){
+        if(t?.shot && lookup && ['RECEIPT_UNKNOWN','ETIMEDOUT','TIMEOUT'].includes(e.code)){
+          const proof=await Promise.resolve().then(()=>lookup(t.job)).catch(()=>null)
+          if(proof?.task_id===t.job.task_id&&proof?.request_id===t.job.request_id&&proof?.file){
+            try{
+              const raw=await generateOffline({...t,dir,render:({file})=>copyFile(proof.file,file)})
+              transaction(id,(state,b,s)=>{
+                q.reconcile(state.budget,t.job.request_id,{source:'platform',task_id:proof.task_id})
+                accept(state,b,s,t,raw)
+              })
+              continue
+            }catch{}
+          }
+        }
+        reject(id,e,t);return
+      }
     }
   }
   function wake(id){
