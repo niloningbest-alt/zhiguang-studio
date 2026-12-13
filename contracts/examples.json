@@ -1,0 +1,70 @@
+{
+  "edit": {
+    "contract_version": "C1",
+    "event_id": "E-018",
+    "event_seq": 18,
+    "event_type": "EditReady",
+    "occurred_at": "2026-12-13T10:32:00+08:00",
+    "from_role": "media",
+    "to_role": "editing",
+    "account_id": "AC-01",
+    "batch_id": "B-128",
+    "scope_id": "S-A",
+    "sku_id": "VEST-GRAY",
+    "plan_version": 1,
+    "work_id": "W-A01",
+    "revision": 1,
+    "payload": {
+      "shot_plan_version": 1,
+      "segment_count": 2,
+      "segments": [
+        {
+          "segment_no": 1,
+          "asset_id": "RAW-A1",
+          "duration_ms": 10000,
+          "audio": "dialogue"
+        },
+        {
+          "segment_no": 2,
+          "asset_id": "RAW-B1",
+          "duration_ms": 11000,
+          "audio": "mute",
+          "captions": false,
+          "music": false
+        }
+      ]
+    }
+  },
+  "approval": {
+    "contract_version": "C1",
+    "operation": "ReviewDecided",
+    "command_id": "CMD-042",
+    "account_id": "AC-01",
+    "batch_id": "B-128",
+    "scope_id": "S-A",
+    "sku_id": "VEST-GRAY",
+    "plan_version": 1,
+    "work_id": "W-A01",
+    "revision": 1,
+    "cut_asset_id": "CUT-A01-R1",
+    "expected_version": 7,
+    "round": 1,
+    "decision": "approve"
+  },
+  "rejected": {
+    "contract_version": "C0",
+    "operation": "ReviewDecided",
+    "command_id": "CMD-042",
+    "account_id": "AC-01",
+    "batch_id": "B-128",
+    "scope_id": "S-A",
+    "sku_id": "VEST-GRAY",
+    "plan_version": 1,
+    "work_id": "W-A01",
+    "revision": 1,
+    "cut_asset_id": "CUT-A01-R1",
+    "expected_version": 7,
+    "round": 1,
+    "decision": "approve"
+  }
+}
