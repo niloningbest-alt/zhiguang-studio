@@ -466,9 +466,10 @@ async function submit(operation,extra={},scope=selected,file) {
       const d=scope.decisions.findLast(row=>row.decision==='approve')
       extra={work_id:d.work_id,revision:d.revision,round:d.round,cut_asset_id:d.cut_asset_id}
     }
-    if(['LocalSample','Limit','ImportRaw','Reconcile','Requote','CancelPending','ApproveRemainder'].includes(operation)){
-      const {price,w,r}=localInfo(scope)
-      if(operation==='ApproveRemainder')extra={amount_minor:r.proposal.amount_minor,proposal_id:r.proposal.id}
+    if(['LocalSample','Limit','ImportRaw','Reconcile','ResumeLocal','Requote','CancelPending','ApproveRemainder'].includes(operation)){
+      const {price,w,r,proposal}=localInfo(scope)
+      if(operation==='ApproveRemainder')extra={amount_minor:proposal.amount_minor,proposal_id:proposal.id}
+      if(operation==='ResumeLocal')extra={request_id:r.error.request_id,task_id:r.error.task_id}
       extra={...extra,work_id:w.work_id,revision:w.revision,confirm:true,...(operation==='LocalSample'&&{amount_minor:price})}
     }
     const c=checkCommand(command(operation,operation==='PlanProposed'?null:batch,scope,extra))
@@ -489,7 +490,7 @@ async function submit(operation,extra={},scope=selected,file) {
     }
     await sync(true)
     go(operation==='Generate'?'review':'flow',selected.sku_id)
-    const messages={Reconcile:'已请求核对原任务',Requote:'请核对剩余项目及金额',CancelPending:'已释放未派发项的预留',ApproveRemainder:'已批准剩余报价',LocalSample:'本机任务已登记，可在协作全景查看',ImportRaw:'已校验并登记原片',Limit:'模拟总额度已调整',PlanProposed:'方案已保存，尚未派工',PlanApproved:'报价已确认，各款先制作一条样片',Generate:'模拟样片已送审',Claim:'已领取 '+extra.count+' 条',
+    const messages={ResumeLocal:'已确认按原编号恢复本机处理',Reconcile:'已请求核对原任务',Requote:'请核对剩余项目及金额',CancelPending:'已释放未派发项的预留',ApproveRemainder:'已批准剩余报价',LocalSample:'本机任务已登记，可在协作全景查看',ImportRaw:'已校验并登记原片',Limit:'模拟总额度已调整',PlanProposed:'方案已保存，尚未派工',PlanApproved:'报价已确认，各款先制作一条样片',Generate:'模拟样片已送审',Claim:'已领取 '+extra.count+' 条',
       Finish:'模拟批量制作完成',Export:'已请求下载模拟清单',Withdraw:'已保留原决定，登记变更单',Pause:'已暂停本款制作',Resume:'已恢复本款制作',
       ReviewDecided:extra.decision==='approve'?'已通过，仅计入本款目标':'退回意见已交导演，新版仍需人工确认'}
     flash(messages[operation])

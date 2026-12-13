@@ -289,6 +289,9 @@ test('修复 1 · 查不到、错号、错版、错款、文件损坏都需保�
     assert.equal(latest(x).local.runs[0].raw.length,0)
     assert.equal((await copy.order('LocalSample')).code,'UNKNOWN')
     assert.equal((await copy.order('CancelPending')).code,'UNKNOWN')
+    const pending=latest(x).local.runs[0].error
+    assert.equal(pending.can_resume_local,false)
+    assert.equal((await copy.order('ResumeLocal',{request_id:pending.request_id,task_id:pending.task_id})).code,'JOB_STATE')
   }
   await copy.restart()
   assert.equal(count,invalid.length)

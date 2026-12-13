@@ -66,7 +66,8 @@ export async function nativeMedia(dbPath,engine,options={}){
   return {engine:bound,
     start(store){bg=worker(store,{dir,kitDir,render:options.render,editor:options.editor,lookup:options.lookup})},
     async close(){await bg?.close();if(temp)await rm(dir,{recursive:true,force:true})},
-    wake(c){if(['LocalSample','Resume','Reconcile','ApproveRemainder'].includes(c.operation))bg.wake(c.scope_id)},
+    wake(c){if(['LocalSample','Resume','Reconcile','ResumeLocal','ApproveRemainder'].includes(c.operation))
+      bg.wake(c.scope_id,c.operation==='ResumeLocal'?c.command_id:null)},
     async route(req,res,path,query,store,headers,reply){
       try{
         if(['GET','HEAD'].includes(req.method)){

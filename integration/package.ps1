@@ -21,7 +21,7 @@ foreach($name in @('Start.cmd','launch.mjs','design/v1.2/index.html','contracts/
   'fixtures/kit/show.mp4','fixtures/kit/show2.mp4','fixtures/kit/dialogue.mp4',
   'catalog/index.mjs','catalog/view.mjs','catalog/view.css','planning/index.mjs','editing/index.mjs',
   'core/server.mjs','core/store.mjs','core/studio.mjs','core/engine.mjs','core/media-http.mjs','core/originals.mjs',
-  'core/production.mjs','core/queue/index.mjs','adapters/catalog/index.mjs','adapters/catalog/view.mjs',
+  'core/production.mjs','core/local-video.mjs','core/queue/index.mjs','adapters/catalog/index.mjs','adapters/catalog/view.mjs',
   'adapters/catalog/view.css','adapters/media/index.mjs','adapters/media/validation.mjs','adapters/media/files.mjs',
   'ui/app.mjs','ui/app.css','ui/creative.mjs','ui/creative.css','ui/media.mjs','ui/media.css','ui/page.mjs')){
   Copy-StudioRuntimeFile (Join-Path $root $name) $name

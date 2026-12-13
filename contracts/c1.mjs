@@ -23,7 +23,7 @@ export function checkCommand(c) {
     requireC1(c.input && typeof c.input==='object' && !Array.isArray(c.input))
     return c
   }
-  requireC1(['PlanProposed','PlanApproved','Generate','ReviewDecided','Claim','Finish','Export','Pause','Resume','Withdraw','LocalSample','ImportRaw','Limit','Reconcile','Requote','ApproveRemainder','CancelPending'].includes(op))
+  requireC1(['PlanProposed','PlanApproved','Generate','ReviewDecided','Claim','Finish','Export','Pause','Resume','Withdraw','LocalSample','ImportRaw','Limit','Reconcile','ResumeLocal','Requote','ApproveRemainder','CancelPending'].includes(op))
   if (op === 'PlanProposed') {
     requireC1(Array.isArray(c.items) && c.items.length > 0 && c.items.length <= catalog.length)
     requireC1(c.items.every(x => x && catalog.some(p=>p.sku_id===x.sku_id) && positive(x.target) && x.target<=100))
@@ -37,8 +37,9 @@ export function checkCommand(c) {
     return c
   }
   requireC1(id(c.scope_id) && id(c.sku_id))
-  if (['LocalSample','ImportRaw','Limit','Reconcile','Requote','ApproveRemainder','CancelPending'].includes(op)) {
-    if(['Reconcile','Requote','CancelPending','ApproveRemainder'].includes(op))requireC1(c.confirm===true,'APPROVAL_REQUIRED','请先确认本次操作')
+  if (['LocalSample','ImportRaw','Limit','Reconcile','ResumeLocal','Requote','ApproveRemainder','CancelPending'].includes(op)) {
+    if(['Reconcile','ResumeLocal','Requote','CancelPending','ApproveRemainder'].includes(op))requireC1(c.confirm===true,'APPROVAL_REQUIRED','请先确认本次操作')
+    if(op==='ResumeLocal')requireC1(id(c.request_id)&&id(c.task_id),'JOB_STATE','请按原请求和任务编号确认恢复')
     if(op==='ApproveRemainder')requireC1(id(c.proposal_id)&&Number.isSafeInteger(c.amount_minor)&&c.amount_minor>=0,'UNPRICED','请核对剩余报价')
     requireC1(id(c.story_id) && id(c.work_id) && positive(c.revision),'STORY_MISSING','请先从创作台确认分镜与费用')
     if(op==='Limit') requireC1(positive(c.limit_minor)&&c.confirm===true,'INVALID_BUDGET','请明确确认新的模拟硬上限')

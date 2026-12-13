@@ -173,6 +173,19 @@ export function reconcile(ledger, id, evidence = {}) {
   job.checks.push({at:timestamp(), source, outcome:job.status})
   return job
 }
+// A local result is not a platform receipt. Called inside the same transaction as registration and settlement.
+export function confirmLocalResult(ledger,id,{task_id,sha256,confirmation_id}){
+  const job=find(ledger,id)
+  allowed(job,'unknown')
+  const p=job.local_processing
+  const valid=p?.kind==='reframe'
+    ?p.processor==='studio-kit'&&p.version===1&&p.request_id===id&&p.task_id===task_id&&validId(confirmation_id)&&sha256!==p.source_sha256
+    :job.local_sha256===sha256
+  check(job.simulated&&job.agent==='video'&&job.task_id===task_id&&task_id==='OFFLINE-'+id&&
+    /^[a-f0-9]{64}$/.test(sha256)&&valid,'EVIDENCE_MISMATCH','本机处理结果不符合原请求',job)
+  job.status='submitted'
+  job.checks.push({at:timestamp(),source:'local',outcome:'submitted',sha256,confirmation_id})
+}
 export function fail(ledger, id, evidence = {}) {
   const job = find(ledger, id)
   if (job.status === 'failed') return job

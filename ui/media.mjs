@@ -1,3 +1,4 @@
+import {quoteModels} from '../adapters/catalog/index.mjs'
 const {esc,i}=window.artwork
 const amount=n=>'¥ '+((n??0)/100).toFixed(2)
 export const nativeMode=location.protocol!=='file:'
@@ -20,24 +21,32 @@ export function testPanel(studio){
 }
 export function localInfo(j){
   const w=j.works[0],r=j.local?.runs.find(r=>r.revision===w?.revision)
-  const redo=w?.revision>1?j.decisions.findLast(d=>d.decision==='return')?.analysis?.segment_no:0
+  const redo=w?.revision>1?j.decisions.findLast(d=>d.decision==='return'&&d.work_id===w.work_id&&d.revision===w.revision-1)?.analysis?.segment_no:0
   const quote=j.local?.runs.at(-1)?.approved_quote??j.story?.plan.quote
   const price=j.story?.kit?(redo?quote.charges.filter(c=>c.segment_no===redo||c.agent==='editing').reduce((n,c)=>n+c.amount_minor,0):j.story.plan.quote.amount_minor):0
-  return {r,w,redo,price:r?r.retry_minor??0:price}
+  const proposal=r?r.proposal:j.local?.rework_proposal
+  return {r,w,redo,quote,proposal,price:proposal?.amount_minor??(r?r.retry_minor??0:price)}
+}
+// This check only guides the display. The server recomputes the bound quote at approval time.
+function changed(models,plan,expected){
+  const current=quoteModels(models,plan.segments,plan.quote.segments.map(({model_id,params})=>({model_id,params})))
+  return JSON.stringify({...current,revision:0})!==JSON.stringify({...expected,revision:0})
 }
 export function link(w){
   return `<a data-mp4 class="outline zg-download" href="/api/media/${esc(w.cut_asset_id)}?download=1" download>${i('Download',16)}下载 MP4</a>`
 }
 export function localPanel(j,state){
   if(!nativeMode||!j.story||j.frozen||!j.works[0])return ''
-  const {r,w,redo,price}=localInfo(j)
+  const {r,w,redo,quote,proposal,price}=localInfo(j)
   if(!j.local&&!j.story.kit&&(w.status!=='run'||w.revision>1))return '<p>历史模拟任务没有本机原片。请从创作台登记完整原图，重新核对分镜和原片。</p>'
   const shots=j.story.plan.segments,kit=!!j.story.kit,active=['queued','rendering','cutting','checking'].includes(r?.status)
   const pending=state.budget?.jobs.filter(x=>x.work_id===w.work_id&&x.revision===w.revision&&x.status==='queued')??[]
   const unknown=state.budget?.jobs.find(x=>x.work_id===w.work_id&&x.revision===w.revision&&x.status==='unknown')??r?.error
   const canCancel=pending.length&&(r?.status==='error'||r?.status==='queued'&&j.paused)
   const stopped=['error','cancelled'].includes(r?.status)
-  const needsQuote=r?.status==='cancelled'||r?.proposal||['PRICE_CHANGED','MODEL_UNAVAILABLE'].includes(r?.error?.code)
+  const beforeRun=kit&&redo&&!r&&w.status==='run'&&j.local?.runs.at(-1)?.status==='returned'
+  const stale=(beforeRun||proposal)&&changed(state.studio.models,j.story.plan,proposal?.quote??quote)
+  const needsQuote=stale||r?.status==='cancelled'||proposal||['PRICE_CHANGED','MODEL_UNAVAILABLE'].includes(r?.error?.code)
   const photos=new Set(state.studio.library.assets.filter(a=>a.original&&a.approved).map(a=>a.asset_id))
   const missing=[...new Set(shots.flatMap(s=>s.asset_ids).filter(id=>!photos.has(id)))]
   const raw=r?.raw??j.local?.imports.filter(a=>a.revision===w.revision)??[]
@@ -52,13 +61,15 @@ export function localPanel(j,state){
     }).join('')}
     ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
     ${r?.status==='unknown'?`<p class="pending-order">待核对 · ${unknown?.segment_no?'第 '+unknown.segment_no+' 段':'本机剪辑'} · 本项 ${amount(unknown?.amount_minor??j.local.totals.reserved_minor)}<br>任务 ${esc(unknown?.task_id||'尚无编号')}<br>请求 ${esc(unknown?.request_id||'待核对')}</p>
-      ${j.paused?'点「恢复」核对原任务。':`<button class="primary" data-op="Reconcile">按原编号核对并继续</button>`}`:''}
+      ${j.paused?'点「核对原任务并恢复」查询结果。':`<div class="actions">
+        ${r.error?.can_resume_local?`<button class="primary" data-op="ResumeLocal">确认恢复本机重新构图</button>`:''}
+        <button class="${r.error?.can_resume_local?'outline':'primary'}" data-op="Reconcile">按原编号核对并继续</button></div>`}`:''}
     ${canCancel?`<button class="outline" data-op="CancelPending">撤销未派发项 · 释放 ${amount(pending.reduce((n,x)=>n+x.amount_minor,0))}</button>`:''}
-    ${stopped&&!j.paused?`<div class="actions"><button class="outline" data-op="Requote">重新核价剩余项</button>
+    ${(stopped||beforeRun)&&!j.paused?`${stale?'<p role="alert">目录或报价已变化，请先重新核价。确认前不会新增预留或派发任务。</p>':''}<div class="actions"><button class="outline" data-op="Requote">重新核价剩余项</button>
       ${needsQuote?'<button class="flat" data-action="limit">调整模拟总上限</button>':''}</div>
-      ${r.proposal?`<p>保留已完成片段和原账单。以下金额仅含剩余任务。</p>
-        ${r.proposal.entries.map(x=>`<p>${x.segment_no?'第 '+x.segment_no+' 段':'本机剪辑'} · ${esc(x.model_id)} · ${amount(x.amount_minor)}</p>`).join('')}
-        <button class="primary" data-op="ApproveRemainder">批准剩余 ${amount(r.proposal.amount_minor)} 并继续</button>`:''}`:''}
+      ${proposal&&!stale?`<p>保留已完成片段和原账单。本次模拟费用 ${amount(proposal.amount_minor)}，确认后才会预留。</p>
+        ${proposal.entries.map(x=>`<p>${x.segment_no?'第 '+x.segment_no+' 段视频':x.agent==='editing'?'本机剪辑':esc(x.agent)} · ${esc(x.model_id)} · ${amount(x.amount_minor)}</p>`).join('')}
+        <button class="primary" data-op="ApproveRemainder">批准剩余 ${amount(proposal.amount_minor)} 并继续</button>`:''}`:''}
     ${r?.cut?`<p>竖屏 MP4 · ${r.cut.duration_ms/1000} 秒 · 第 ${w.revision} 版</p>${link(w)}`:''}
     ${w.status==='run'&&!j.paused&&!active&&!needsQuote&&!missing.length&&r?.status!=='unknown'?`<div class="actions"><button class="primary" data-op="LocalSample">${r?'确认恢复 · 重新预留':redo?'确认仅重做第 '+redo+' 段':'确认制作本机样片'} · ${amount(price)}</button>
     <button class="flat" data-action="limit">模拟总上限 ${amount(balance?.limit_minor??10000)}</button></div>

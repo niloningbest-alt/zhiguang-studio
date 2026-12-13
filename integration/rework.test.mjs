@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto'
 import {command} from '../contracts/c1.mjs'
 import {mediaName} from '../contracts/g3.mjs'
 import {setup,evidence} from './local-testkit.mjs'
+import {verifyKit} from '../core/local-video.mjs'
 
 const scope=x=>x.batches.at(-1).scopes[0]
 const work=x=>scope(x).works[0]
@@ -50,7 +51,7 @@ async function verifyReview(h,start,n,cost){
   assert.equal(done.balance.simulated_minor,start.balance.simulated_minor+cost)
   assert.equal(done.balance.paid_minor,0)
   assert.equal(done.balance.reserved_minor,0)
-  assert.deepEqual(jobs(done).map(j=>[j.segment_no,j.status]),[[n,'settled'],[0,'settled']])
+  assert.deepEqual(jobs(done).toSorted((a,b)=>b.segment_no-a.segment_no).map(j=>[j.segment_no,j.status]),[[n,'settled'],[0,'settled']])
   assert.equal(new Set(jobs(done).map(j=>j.receipt_id)).size,2)
   assert.equal(done.events.filter(e=>e.event_type==='CallUpdated'&&e.work_id===work(done).work_id&&e.revision===2).length,2)
   for(const a of run(start).raw){
@@ -98,6 +99,16 @@ for(const [kit,at,n] of [['pair',2100,1],['pair',12100,2],['single',2100,1]]){
     assert.deepEqual(await h.send(c),a)
     assert.equal(run(done).approvals[0].approved_by,c.command_id)
     assert.equal(run(done).approved_quote.segments[n-1].amount_minor,120)
+    const j=video(done)
+    assert.equal(j.local_processing.kind,n===2?'copy':'reframe')
+    if(n===2){
+      // Before this repair a copy only had the result digest. It must stay usable.
+      const old=structuredClone(j)
+      delete old.local_processing
+      const legacy=verifyKit({job:old,kit,shot:scope(done).story.plan.segments[n-1]},h.root)
+      assert.equal(legacy.kind,'copy')
+      assert.equal(legacy.source_sha256,run(done).raw.find(a=>a.segment_no===n).sha256)
+    }
     await evidence('v2-quote-'+kit+'-'+n,{at_ms:at,segment_no:n,entries:p.entries,before:start.balance.simulated_minor,
       proposal_hold:pending.balance.reserved_minor,refused_jobs:jobs(refused).length,after:done.balance.simulated_minor,paid:done.balance.paid_minor})
   })
@@ -124,7 +135,8 @@ const ids=j=>({request_id:j.request_id,task_id:j.task_id})
 async function pending(h,op='Reconcile'){
   const out=await h.order(op)
   assert.equal(out.status,'accepted',out.message)
-  const state=await h.until(s=>s.local.runs.at(-1).status==='unknown')
+  const state=await h.until(s=>['unknown','review'].includes(s.local.runs.at(-1).status))
+  assert.equal(run(state).status,'unknown')
   assert.equal(state.balance.reserved_minor,94)
   assert.equal(state.balance.paid_minor,0)
   assert.equal(jobs(state).length,2)

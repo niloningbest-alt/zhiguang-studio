@@ -75,5 +75,5 @@ export async function setup(t,options={},snapshot,prepare){
     throw Error('等待本机任务超时')
   }
   await start()
-  return {state,get,send,order,studio,make,approve,kit,until,root,dir,fork:(opts,prepare)=>setup(t,opts,root,prepare),url:()=>app.url,restart:async()=>{await app.close();await start()}}
+  return {state,get,send,order,studio,make,approve,kit,until,root,dir,fork:(opts,prepare)=>setup(t,opts,root,prepare),restart:async()=>{await app.close();await start()}}
 }
