@@ -1,6 +1,6 @@
 import { ACCOUNT, version, catalog, checkCommand, checkEdit, command, requireC1 as guard, unit_minor } from '../contracts/c1.mjs'
 import { simulate } from '../fixtures/mock.mjs'
-import { ensureStudio, editStudio, checkResources, diagnose } from './studio.mjs'
+import { ensureStudio, editStudio, checkResources, checkBindings, diagnose } from './studio.mjs'
 
 export function upgradeState(state) {
   ensureStudio(state)
@@ -168,7 +168,7 @@ export function apply(state,c) {
     const {result:info,story}=editStudio(state,c)
     if(story) {
       const {batch_id}=propose(state,{command_id:c.command_id,brief:'分镜方案 '+story.id,
-        items:[{sku_id:story.product?.sku_id??story.plan.product.sku_id,target:c.input.target}]},story)
+        items:[{sku_id:story.plan.product.sku_id,target:c.input.target}]},story)
       result.batch_id=batch_id
     } else {
       emit(state,null,null,null,{event_type:'StudioChanged',from_role:'human',to_role:'control',
@@ -193,7 +193,10 @@ export function apply(state,c) {
       guard(!s.frozen,'FROZEN','该款已冻结，变更单待核对')
       const log=(event_type,from_role,to_role,message,work=null,extra={})=>
         emit(state,batch,s,work,{event_type,from_role,to_role,payload:{...extra,command_id:c.command_id,message}})
-      if(['Generate','Claim','Finish'].includes(op)) guard(!s.paused,'PAUSED','本款已暂停，请先恢复')
+      if(['Generate','Claim','Finish'].includes(op)) {
+        guard(!s.paused,'PAUSED','本款已暂停，请先恢复')
+        if(s.story) checkBindings(state.studio,s.story)
+      }
       switch(op) {
         case 'Generate': {
           const w=s.works.find(w=>w.status==='run' && (w.sample||w.revision>1))

@@ -56,6 +56,17 @@ export function checkResources(studio,draft) {
   check(draft.resources===studio.resources,'STALE_PLAN','商品、模板、素材或模型已更新，请重新评审并核价')
 }
 
+// A frozen price or model does not override a subsequent withdrawal of asset approval.
+export function checkBindings(studio,story) {
+  for(const shot of story.plan.segments) {
+    for(const id of shot.asset_ids) {
+      const asset=studio.library.assets.find(a=>a.asset_id===id && a.account_id===ACCOUNT)
+      check(asset?.approved && (asset.sku_id===null || asset.sku_id===story.plan.product.sku_id),
+        'ASSET_WITHDRAWN','第 '+shot.segment_no+' 段参考图已退回，请复核素材或另立方案')
+    }
+  }
+}
+
 // The client sends intentions only. It cannot submit a prompt, review score,
 // quote, approved asset or one-time exception as an authoritative result.
 export function editStudio(state,c) {
@@ -66,7 +77,7 @@ export function editStudio(state,c) {
   let result={}, story
   if(area==='library'||area==='models') {
     result=(area==='library'?changeLibrary(studio.library,input):changeModels(studio.models,input))??{}
-    studio.resources++
+    if(!(area==='library' && input.action==='favorite')) studio.resources++
   } else {
     const previous=studio.drafts.find(d=>d.id===input.draft_id)
     if(area==='draft') {

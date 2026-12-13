@@ -73,7 +73,7 @@ export function simulate(input, feedback='', story) {
     // Each simulated model charge is assigned to exactly one handoff.
     if(story) {
       const agentByStep={ScriptRequested:['control'],ScriptReady:['writer','script_review'],
-        ShotPlanReady:['director','prompt'],CallUpdated:['video'],CutReady:['editing'],
+        ShotPlanReady:['director'],PromptsReady:['prompt'],CallUpdated:['video'],CutReady:['editing'],
         QualityChecked:['vision','quality'],SummaryReady:['data']}
       const charges=story.plan.quote.charges.filter(c=>agentByStep[event_type]?.includes(c.agent) &&
         c.role===from_role && (!c.segment_no || c.segment_no===extra.segment_no))
@@ -88,6 +88,8 @@ export function simulate(input, feedback='', story) {
     6,1800,feedback ? {feedback} : {})
   send('ShotPlanReady','director','media',`第 ${shot_plan_version} 版分镜已就绪，共 ${shots.length} 段`,
     8,2400,{shot_plan_version,shots:shots.map(s => ({...s}))})
+  if(story) send('PromptsReady','director','video','已按所选模型适配 '+shots.length+' 段提示词',0,300,
+    {shot_plan_version,prompt_refs:shots.map(s=>story.id+'-'+s.segment_no)})
   const receipts = []
   for (const shot of shots) {
     const n = shot.segment_no

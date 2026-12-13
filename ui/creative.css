@@ -110,3 +110,8 @@
  .g-settings{grid-template-columns:minmax(0,1fr) 76px}
  .g2 .g-send input[name=target]{width:65px}
 }
+
+#story-beat{padding:14px 5px 5px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+#story-beat p{font-size:12px;color:var(--sub);margin-top:5px}
+.report .g-summary{margin-bottom:9px}
+.g2 .g-shot-body .cover{max-height:176px;height:auto}

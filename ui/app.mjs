@@ -231,7 +231,7 @@ function flow() {
   const j=selected
   const current=j.wait?7:j.generation?.revision>1?1:j.run?4:j.complete?8:4
   const k=node??Math.min(7,current)
-  const series=['ScriptReady','ShotPlanReady',null,'SegmentReady','CallUpdated','CutReady','QualityChecked','ReviewDecided']
+  const series=['ScriptReady','ShotPlanReady',j.story?'PromptsReady':null,'SegmentReady','CallUpdated','CutReady','QualityChecked','ReviewDecided']
   const latest=j.log.find(e=>e.event_type===series[k] || (k===1 && e.event_type==='ReworkRequested') || (k===7 && e.event_type==='ReviewRequested'))
   return `<div class="flowPg">${header('制作中心','本批 '+jobs.length+' 款商品 · 按款独立推进',nav('network','协作全景'))}
     <div class="taskTabs">${jobs.map(t=>`<button class="panel ${j===t?'current':''}" data-sku="${t.sku_id}">${thumb(t)}<div class="desc"><h4>${t.name}</h4><p>${t.stage} <span class="tabAmt">${t.done} / ${t.target} 条</span></p></div></button>`).join('')}</div>
@@ -262,7 +262,8 @@ function review() {
     <button id="playMain" data-action="play" aria-label="播放示意">${i('Play',24)}</button>
     <div class="filmBtns"><button id="playCtrl" aria-label="播放或暂停" data-action="play">${i('Play',16)}</button><span id="clock">00:00</span>
     <input id="seek" aria-label="预览进度" type="range" min="0" max="${length}" value="0" step="0.1"><span>${mark(length*1000)}</span></div></div>
-    <div class="filmSeq">${shots.map((s,k)=>`<button data-sec="${s.start_ms/1000}" class="${k?"":"segOn"}"><span>0${k+1}</span>${s.audio==="mute"?"静音":"对白"}<b>${s.duration_ms/1000}s</b></button>`).join("")}</div></section>
+    <div class="filmSeq">${shots.map((s,k)=>`<button data-sec="${s.start_ms/1000}" class="${k?"":"segOn"}"><span>0${k+1}</span>${s.audio==="mute"?"静音":"对白"}<b>${s.duration_ms/1000}s</b></button>`).join("")}</div>
+    ${j.story?`<div id="story-beat">${beat(j,0)}</div>`:''}</section>
     <aside class="panel report"><div class="row tags"><span>${w.sample?'样片':'抽检'}</span><b>第 ${w.revision} 版 · ${length} 秒</b></div><h2>${j.name}</h2><p class="muted">${w.work_id}</p>
     <div class="tip"><b>${i('ScanEye',16)}模拟质检</b><p>${esc(check?.payload.message??'暂无记录')}</p></div>
     <div class="reviewMarks">${shots.map(s=>`<div>${i(s.audio==="mute"?"VolumeX":"MessagesSquare",15)}${mark(s.start_ms)} – ${mark(s.end_ms)}　${s.audio==="mute"?"静音":"对白"}</div>`).join("")}</div>${j.story?storySummary(j.story):""}
@@ -270,6 +271,11 @@ function review() {
     ${w.revision>1?`<div class="tip">上次退回 · ${j.decisions.at(-1).at_ms/1000} 秒<p>${esc(j.decisions.at(-1).feedback)}</p></div>`:''}
     <div class="verdict"><p>${w.sample?'本条计入目标 '+j.target+' 条，余下 '+j.queue+' 条等待领取。':'通过后计入完成数量，不增加目标。'}${j.paused?'本款已暂停。':''}</p>
     <div class="decide">${act('return','退回导演','Undo2')}${act('approve',w.sample?'样片通过':'抽检通过','Check','primary')}</div></div></aside></div>${history(j)}`
+}
+function beat(j,index) {
+  const shot=sequence(j)[index]
+  const config=j.story.plan.quote.segments[index]
+  return `<b>${esc(shot.text)}</b><p>${esc(shot.camera)} · ${esc(config.name)} · ${esc(shot.asset_ids.join(' / '))}</p>`
 }
 function seek(s) {
   $('seek').value=s
@@ -280,6 +286,7 @@ function seek(s) {
   if($('filmPic').dataset.frame!==String(part)) {
     $('filmPic').dataset.frame=String(part)
     $('filmPic').innerHTML=frame(selected,part)
+    if(selected.story) $('story-beat').innerHTML=beat(selected,part)
   }
   document.querySelectorAll('[data-sec]').forEach((b,n)=>b.classList.toggle('segOn',n===part))
   if(s>=seconds(selected)) stopPlayer()
@@ -314,8 +321,13 @@ function handoff(seq) {
   modal('交接消息',`<div class="dispatchPeople">${people[0]}<div>${i('MoveRight',34)}<small>${time(e.occurred_at)}</small></div>${people[1]}</div>
     <div class="detailEvent"><b>${esc(e.payload.message)}</b><p>${e.work_id?e.work_id+' · 第 '+e.revision+' 版':batchID} · ${e.event_id}</p>
     ${e.payload.feedback?`<p>${e.payload.at_ms!=null?e.payload.at_ms/1000+' 秒 · ':''}${esc(e.payload.feedback)}</p>`:''}
+    ${e.payload.reference_asset_ids?`<p>分段素材　${esc(e.payload.reference_asset_ids.join(' / '))}</p>`:''}
+    ${e.payload.charges?.map(c=>`<p>${esc(productAgent(e,c))} · ${esc(c.model_id)} · ${money(c.amount_minor)}</p>`).join('')??''}
     <p>模拟处理 ${e.payload.duration_ms/1000} 秒 · ${money(e.payload.amount_minor)}</p></div>
     ${e.sku_id?`<button class="maxi primary" data-sku="${e.sku_id}">${product(e.sku_id).name} · 查看单款流程</button>`:''}`)
+}
+function productAgent(event,charge) {
+  return jobs.find(j=>j.scope_id===event.scope_id)?.story?.plan.quote.agents[charge.agent]?.label??charge.agent
 }
 function ledger(byRole=false) {
   const rows=byRole?roles.map((r,k)=>[names[k],events.filter(e=>e.from_role===r)]):jobs.map(j=>[j.name,j.log])

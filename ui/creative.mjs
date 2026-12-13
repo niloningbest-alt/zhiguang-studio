@@ -17,6 +17,10 @@ const rows=lines=>lines.map(t=>`<p>${esc(t)}</p>`).join('')
 const detail=(title,body,open=false)=>`<details ${open?'open':''}><summary>${title}${i('ChevronDown',15)}</summary>${body}</details>`
 const selectedName=(items,id)=>items.find(x=>x.model_id===id)?.name??id
 export function artOf(product,studio,actor=false,assetIds) {
+  if(actor && assetIds) {
+    const person=studio.library.assets.find(a=>a.kind==='person'&&a.data_url&&assetIds.includes(a.asset_id))
+    if(person) return `<img class="g-img" src="${esc(person.data_url)}" alt="本段人物参考图">`
+  }
   const refs=studio.library.assets.filter(a=>a.sku_id===product.sku_id && a.kind==='product' && a.data_url)
   const ref=assetIds?refs.find(a=>assetIds.includes(a.asset_id)):refs.find(a=>a.approved)
   if(ref) return `<img class="g-img" src="${esc(ref.data_url)}" alt="">`
@@ -148,7 +152,7 @@ function shotCard(s,k,plan,studio) {
     <div class="g-shot-body">
     <div class="cover">${artOf(plan.product,studio,s.person,s.asset_ids)}<b>${String(k+1).padStart(2,'0')}</b></div>
     <div><b>${esc(s.text)}</b>
-      <p>${esc(s.camera)} · ${esc(s.scene)}</p><p>${esc(s.action)}${s.outfit?' · '+esc(s.outfit):''}</p>
+      <p>${esc(s.camera)} · ${esc(s.scene)}</p><p>${esc([s.action===s.text?'':s.action,s.outfit].filter(Boolean).join(' · '))}</p>
       <p>${esc(model.name??model.model_id)} · ${esc(model.params?.ratio??'待定')} · ${esc(model.params?.resolution??'待定')} · ${money(model.amount_minor)}</p>
     </div></div>
     <div class="g-row">${s.references.map(ref=>`<span class="g-pill ${ref.approved?'':'warn'}" title="${esc(ref.source??'')}">${esc(ref.slot)} · ${esc(ref.label??ref.asset_id)}</span>`).join('')||pill('待补参考图','warn')}</div>
