@@ -1,0 +1,112 @@
+/* Keep V1.2's theme, diagram and seven navigation slots. */
+#barline .g-open{background:color-mix(in srgb,var(--mint) 10%,transparent);padding:7px 12px;border:1px solid color-mix(in srgb,var(--mint) 25%,transparent);border-radius:9px}
+.g2{min-width:0;overflow-wrap:anywhere}
+.g2 [hidden]{display:none!important}
+.g2 input:not([type=checkbox],[type=radio],[type=file]),.g2 select,.g2 textarea{
+  background:var(--soft);border:1px solid var(--line);color:var(--text);
+  font:inherit;font-size:14px;width:100%;min-width:0;padding:10px 12px;border-radius:10px;min-height:43px;text-align:left
+}
+.g2 input[type=checkbox],.g2 input[type=radio]{width:17px;height:17px;flex-shrink:0;accent-color:var(--button)}
+.g2 input[type=file]{max-width:100%}
+.g2 textarea{resize:vertical;line-height:1.6}
+.g2 select{cursor:pointer;text-overflow:ellipsis}
+.g2 :is(button,input,textarea,select,summary):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.g2 :is(select,input,textarea):focus{border-color:var(--mint)}
+.g2 :is(button,.flat):disabled{opacity:.52;cursor:default}
+.g2 .panel.box{align-content:start;gap:17px}
+.g-heading,.g-title,.g-row,.g-send,.g-product,.g-check,.g-tabs,.g-history,.g2 .actions,.g2 .between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-heading,.g-title,.g-send{justify-content:space-between}
+.g-title h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-heading{margin:3px 0 20px}
+.g-heading h1{font-size:27px;font-weight:670}
+.g-tabs{padding:4px;border-radius:13px;border:1px solid var(--line);background:var(--panel);gap:3px}
+.g-tabs button{height:36px;padding:0 18px;font-size:14px;color:var(--sub);border-radius:9px}
+.g-tabs button[aria-pressed=true],.g-choice :checked+span{background:color-mix(in srgb,var(--mint) 12%,transparent);color:var(--mint);font-weight:620}
+.g-tabs button:hover,.g2 .flat:hover{color:var(--mint)}
+.g-field,.g2 .g-choice{min-width:0;display:grid;gap:7px;text-align:left;color:var(--sub);font-size:13px}
+.g-field input,.g-field textarea,.g-field select{color:var(--text)}
+.g-columns,.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.g-grid{gap:13px}
+.g-settings{grid-template-columns:minmax(0,2fr) minmax(96px,1fr)}
+.g-index{font-size:12px;background:color-mix(in srgb,var(--mint) 10%,transparent);color:var(--mint);font-weight:680;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px}
+.g-product{flex-wrap:nowrap}
+.g-product .thumb{width:70px;height:70px}
+.g-product .g-field,.g-history>span:nth-child(2){flex:1;min-width:0}
+.g-img,.g-placeholder{width:100%;height:100%;object-fit:cover}
+.g-placeholder{display:grid;place-items:center;color:var(--mint);background:linear-gradient(145deg,var(--soft),var(--line))}
+.g2 .g-choice{border:0;padding:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.g-choice legend{margin-bottom:8px}
+.g-choice label{position:relative;display:block;cursor:pointer}
+.g-choice input{position:absolute;opacity:0}
+.g-choice label:has(:focus-visible){outline:2px solid var(--mint);border-radius:10px}
+.g-choice span{height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.g-choice :checked+span{border-color:color-mix(in srgb,var(--mint) 48%,transparent)}
+.g-note,.g2 .g-note,.g2 .g-check,.g2 .g-history small{font-size:13px;color:var(--sub);line-height:1.65}
+.g-check{cursor:pointer;min-height:28px;gap:8px;flex-wrap:nowrap}
+.g-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.6;font-weight:540;border-radius:7px;color:var(--sub);background:var(--soft);padding:3px 8px;max-width:100%;overflow-wrap:anywhere}
+.g-pill.ok{background:color-mix(in srgb,var(--mint) 11%,transparent);color:var(--mint)}
+.g-pill.warn,.g-callout{background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--amber)}
+.g-callout{display:grid;gap:7px;border-radius:13px;padding:16px;line-height:1.7}
+.g-callout .g-row{margin-top:6px}
+.g-segment,.g-shot,.g-shot-info{display:grid;gap:13px;border-top:1px solid var(--line);padding-top:16px;background:transparent}
+.g-refs{display:grid;gap:6px}
+.g2 .g-shot-body{display:grid;grid-template-columns:minmax(76px,23%) minmax(0,1fr);gap:17px;align-items:center;line-height:1.6}
+.g-shot-body p{margin-top:5px}
+.g-shot-body .cover{position:relative;width:100%;max-height:176px;aspect-ratio:4/5}
+.g-shot-body .cover b{position:absolute;top:8px;left:8px;padding:3px 7px;font-size:12px;border-radius:6px;background:#10151cca;color:#fff}
+.g-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:10px 0}
+.g-scores span{padding:8px 10px;border-radius:9px;background:var(--soft);display:flex;justify-content:space-between}
+.g-scores b{color:var(--mint)}
+.g-preserve{white-space:pre-wrap}
+.g2 :is(.g-columns,.g-summary) details,.g-summary>details{border:1px solid var(--line);border-radius:11px;padding:10px 13px;min-width:0}
+.g2 :is(.g-columns,.g-summary) summary,.g-summary summary{list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--text);gap:10px}
+.g2 summary svg{flex-shrink:0}
+.g2 details[open]>summary svg{transform:rotate(180deg)}
+.g2 details[open]>:not(summary){margin:9px 0}
+.g-summary{max-width:100%}
+.g-summary p,.g2 .g-shot-info p{font-size:13px;line-height:1.65;color:var(--sub)}
+.g2 .g-send{display:flex;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+.g2 .g-send input[name=target]{width:90px}
+.g-send strong{font-size:23px;margin-left:5px;color:var(--mint)}
+.g-history{flex-wrap:nowrap;text-align:left;padding:13px;border-radius:13px;background:var(--soft)}
+.g-history small{display:block;margin-top:4px}
+.g-history:hover{box-shadow:0 0 0 1px var(--mint)}
+.g2 #build-story{min-height:48px}
+.g2+.subHead{margin-top:24px}
+.lotLine b,.taskTabs .desc h4,.toReview .desc h4,.viewer p,.dialogRow,.sample h4,.agentBody,.eventMeta,.lotButton,.roleV12 .refRow,.report h2,.dispatchPeople{overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .g2 .g-choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .g2 .panel.box{padding:16px}
+}
+@media(max-width:800px){
+ .g-columns{display:block}
+ .g-heading{margin:2px 0 14px}
+ .g-heading h1{font-size:22px}
+ .g-tabs{width:100%;display:grid;grid-template-columns:1fr 1.45fr 1.18fr 1.18fr;gap:0}
+ .g-tabs button{padding:0 2px;font-size:13px;height:38px}
+ .g2 .panel.box{padding:15px;gap:14px}
+ .g-send .primary{width:100%}
+ .g2 .g-grid{gap:10px}
+ .g2 .g-segment{gap:11px}
+ .g-history{padding:9px}
+ .g-history .thumb{width:38px;height:44px}
+ .g-history svg{display:none}
+ .g2 .g-shot-body{gap:12px}
+ #barline .g-open{padding:5px 7px}
+}
+@media(max-width:520px){
+ #barline{height:auto;min-height:36px}
+ #barline #sync{font-size:10px;line-height:1.3;max-width:78px}
+ #barline select{max-width:29vw}
+ #barline .flat>svg{display:none}
+ .g2 .g-check{font-size:12px}
+ .g2 .actions{gap:8px}
+ .g2 .outline,.g2 .primary{font-size:13px;padding-inline:12px}
+}
+@media(max-width:368px){
+ #barline #sync{max-width:56px}
+ #barline .g-open{padding-inline:5px}
+ .g-tabs button{font-size:12px}
+ .g-settings{grid-template-columns:minmax(0,1fr) 76px}
+ .g2 .g-send input[name=target]{width:65px}
+}

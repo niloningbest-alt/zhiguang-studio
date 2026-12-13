@@ -54,7 +54,7 @@ function reply(res, { http, body }) {
   send(res, http, 'application/json', JSON.stringify(body))
 }
 
-async function acceptCommand(req, res, store) {
+async function acceptCommand(req, res, store, studio=false) {
   if (!/^application\/json(?:\s*;\s*charset=(?:utf-8|"utf-8"))?$/i.test(req.headers['content-type'] ?? '') ||
       req.headers['content-encoding'] !== undefined)
     return reply(res, rejected(415, 'CONTENT_TYPE', '操作需要 UTF-8 JSON', '请从本机工作台提交。'))
@@ -63,7 +63,7 @@ async function acceptCommand(req, res, store) {
   let length = 0
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     length += chunk.length
-    if (length > limit) {
+    if (length > (studio ? 256 * 1024 : limit)) {
       res.setHeader('Connection', 'close')
       req.resume()
       return reply(res, rejected(413, 'TOO_LARGE', '提交内容过长', '请缩短文本后重试。'))
@@ -76,6 +76,8 @@ async function acceptCommand(req, res, store) {
   } catch {
     return reply(res, rejected(400, 'BAD_JSON', '无法读取提交内容', '请检查 JSON 格式。'))
   }
+  if(studio && command?.operation !== 'Studio')
+    return reply(res,rejected(400,'INVALID','仅接受创作操作','请从创作工作台提交。'))
   reply(res, store.execute(command))
 }
 
@@ -102,6 +104,7 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
     if (api && !session.valid(headers.cookie))
       return reply(res, rejected(401, 'SESSION_REQUIRED', '本机会话已失效', '请刷新页面重新连接。'))
     if (method === 'POST' && path === '/api/command') return acceptCommand(req, res, store)
+    if (method === 'POST' && path === '/api/studio') return acceptCommand(req, res, store, true)
     if (method !== 'GET' || path === '/api/command')
       return reply(res, rejected(405, 'METHOD', '请求方式不支持', '请检查请求方式。'))
 
@@ -119,7 +122,8 @@ export async function createStudio({ dbPath = defaultDb, port = 47831, engine, p
     }
 
     // Literal browser module names only. No filesystem root, server code or test files.
-    if (path === '/contracts/c1.mjs' || /^\/ui\/(?!page\.mjs$)[\w-]+\.(mjs|css)$/.test(path)) {
+    if (path === '/contracts/c1.mjs' || /^\/ui\/(?!page\.mjs$)[\w-]+\.(mjs|css)$/.test(path) ||
+        /^\/(?:adapters\/)?catalog\/(?:view\.(?:mjs|css)|index\.mjs)$/.test(path)) {
       try {
         const file = await readFile(new URL('..' + path, import.meta.url))
         return send(res, 200, path.endsWith('.css') ? 'text/css' : 'text/javascript', file)

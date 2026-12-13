@@ -1,11 +1,15 @@
-import { catalog, roles, counts, command, checkCommand, unit_minor, version, ACCOUNT } from '/contracts/c1.mjs'
+import { catalog, roles, counts, command, checkCommand, unit_minor, version, ACCOUNT } from '../contracts/c1.mjs'
+import { workspace, storySummary, artOf } from './creative.mjs'
 
 const {navs,esc,i,logo,photo,meter,art,orb,roleMark,crewCanvas,diagram,flowRoles} = window.artwork
 const $ = id => document.getElementById(id)
 const popup = $('popup')
 const names = ['总控 AI','编剧','导演','资产管理','视频生成','剪辑','视觉审核','数据分析','人工审片']
 const nameOf = role => names[roles.indexOf(role)]
-const product = sku => catalog.find(p => p.sku_id === sku)
+const product = sku => {
+  const p=batch.scopes.find(s=>s.sku_id===sku)?.story?.plan.product??catalog.find(p=>p.sku_id===sku)
+  return p && {...p,name:esc(p.name)}
+}
 const money = n => '¥ ' + (n/100).toFixed(2)
 const time = at => new Date(at).toLocaleTimeString('zh-CN',{hour12:false})
 const clock = ms => [ms / 3600000,ms / 60000 % 60,ms / 1000 % 60].map(n => String(Math.floor(n)).padStart(2,'0')).join(':')
@@ -16,7 +20,15 @@ const amount = () => expense(events)
 const total = k => k === 'num' ? sum(batch.scopes,s => s.target) : counts(batch.scopes)[k]
 const act = (key,text,icon='',cls='outline') => `<button type="button" data-action="${key}" class="${cls}">${icon?i(icon,16):''}${text}</button>`
 const op = (key,text,cls='primary') => `<button class="${cls}" data-op="${key}">${text}</button>`
-const thumb = (p,cover=false) => `<span class="thumb">${photo(p.image+(cover?0:3))}</span>`
+const thumbnail = (p,actor=false)=>p.story?artOf(p,state.studio,actor && p.story.plan.segments[0].person,p.story.plan.segments[0].asset_ids):photo(p.image+(actor?0:3))
+const thumb = (p,cover=false) => `<span class="thumb">${thumbnail(p,cover)}</span>`
+const sequence = j=>j.story?.plan.segments??[
+  {start_ms:0,end_ms:10000,duration_ms:10000,audio:'dialogue',person:true},
+  {start_ms:10000,end_ms:21000,duration_ms:11000,audio:'mute',person:false}]
+const seconds = j=>sequence(j).at(-1).end_ms/1000
+const mark = ms=>clock(ms).slice(3)
+const frame = (j,k=0)=>j.story?artOf(j,state.studio,sequence(j)[k].person,sequence(j)[k].asset_ids):photo(j.image+k*3)
+const unit = j=>j.story?.plan.quote.amount_minor??unit_minor
 const header = (title,note,controls='') => `<div class="between subHead"><div><h1>${title}</h1><p>${note}</p></div>${controls}</div>`
 const ledgerButton = () => `<button class="ledgerGo" data-ledger data-action="ledger">${i('Wallet',16)}<span>模拟费用</span><b>${money(amount())}</b>${i('ChevronRight',14)}</button>`
 const nav = (to,title) => `<button class="flat" data-go="${to}">${title} ${i('ChevronRight',15)}</button>`
@@ -25,6 +37,30 @@ let state, batch, events, jobs, selected, reviewPin, dialogPin, toastTimer, play
 let route='home', tab='log', role=4, filter='', limit=30, hidden=false, busy=false, syncing=false, node
 let batchID = sessionStorage.getItem('batch')
 document.body.classList.toggle('light',localStorage.getItem('theme')==='light')
+const creative=workspace({show:go,flash,refresh:()=>render(true),studio:()=>state.studio,busy:()=>busy,
+  visit:id=>{batchID=id;selected=null;filter='';selectBatch();go('flow')},
+  dispatch:async(area,input,expected_version)=>{
+    if(busy) return null
+    busy=true
+    document.body.setAttribute('aria-busy','true')
+    try {
+      const c=checkCommand(command('Studio',null,null,{area,input,expected_version}))
+      const res=await fetch('/api/studio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)})
+      const r=await res.json()
+      if(!res.ok||r.status!=='accepted') {
+        if(r.code==='STALE_VERSION'){await sync(true);render(true)}
+        flash(r.message??'请重新核对资料')
+        return null
+      }
+      await sync(true)
+      flash(r.message??'已保存')
+      return r
+    } catch(e) {
+      flash(e instanceof TypeError?'本机连接中断，请先刷新核对':e.message)
+      return null
+    } finally {busy=false; document.body.removeAttribute('aria-busy')}
+  }
+})
 
 function prepare(s) {
   const stats = counts([s])
@@ -36,7 +72,7 @@ function prepare(s) {
   const stage = !batch.approved?'待确认报价':s.frozen?'变更待核对':s.paused?'已暂停':
     waiting?(waiting.sample?'样片待审':'待抽检'):generation?(generation.revision>1?'导演返工':'样片制作'):
     finish?'批量制作':ready?'等待领取':s.exported?'已导出':'已完成'
-  return {...s,...product(s.sku_id),...stats,waiting,generation,ready,finish,complete,stage,
+  return {...product(s.sku_id),...s,...stats,waiting,generation,ready,finish,complete,stage,
     log:events.filter(e=>e.scope_id===s.scope_id)}
 }
 
@@ -71,7 +107,7 @@ function navigation() {
     <span class="toolline"></span><button class="account" data-action="account" aria-label="模拟账号"><b class="avatar">${i('Flower',17)}</b><span>离线模拟</span>${i('ChevronDown',15)}</button></div></div>`
   $('dock').innerHTML=links
   $('barline').innerHTML=`<span id="sync" role="status">本机模拟 · 实扣 ¥ 0</span><select id="batch" aria-label="切换批次">${state.batches.map(b=>
-    `<option value="${b.batch_id}" ${b===batch?'selected':''}>${b.batch_id} · ${b.scopes.length} 款${b.approved?'':' · 待确认'}</option>`).join('')}</select>${act('new','新方案','Plus','flat')}`
+    `<option value="${b.batch_id}" ${b===batch?'selected':''}>${b.batch_id} · ${b.scopes.length} 款${b.approved?'':' · 待确认'}</option>`).join('')}</select>${act('new','新方案','Plus','flat')}${act('studio','创作台','Clapperboard','flat g-open')}`
 }
 function overview() {
   const n=total('num'),done=total('done')
@@ -92,8 +128,8 @@ function cards() {
     <span class="smallbar"><span style="width:${j.done*100/j.target}%"></span></span></button>`).join('')}</div>`
 }
 function home() {
-  const samples=jobs.filter(j=>j.wait).map(j=>`<button class="sample" data-review="${j.sku_id}" aria-label="审核${j.name}"><div class="cover">${photo(j.image)}
-    <span class="film-type">${j.waiting.sample?'样片':'抽检'}</span><span class="playline">${i('Play',12,'fill:white')}<b>00:21</b></span>
+  const samples=jobs.filter(j=>j.wait).map(j=>`<button class="sample" data-review="${j.sku_id}" aria-label="审核${j.name}"><div class="cover">${thumbnail(j,true)}
+    <span class="film-type">${j.waiting.sample?'样片':'抽检'}</span><span class="playline">${i('Play',12,'fill:white')}<b>${mark(seconds(j)*1000)}</b></span>
     <span class="goPlay">${i('ArrowUpRight')}</span></div><h4>${j.name}</h4><span class="subcopy">模拟分镜 · 第 ${j.waiting.revision} 版</span></button>`).join('')
   return `<div class="home dashboard12">${overview()}
     <form class="composer" id="composer"><button class="chief" type="button" data-action="new">${orb(39)}<b>总控 AI</b></button>
@@ -155,7 +191,8 @@ function network() {
 function plan(brief='',sku='') {
   const n=Number(brief.match(/(\d+)\s*条/)?.[1]||10)
   modal('总控 AI · 新方案',`<form id="proposal"><textarea maxlength="400" name="brief" rows="3" aria-label="任务需求" placeholder="输入本批要求，保存在本机">${esc(brief)}</textarea>
-    <p>核对选款和目标条数，填 0 可跳过该款。每条模拟估价 ${money(unit_minor)}。</p>
+    <div class="between"><b>快速演练</b>${act('studio','选模板、模型与分镜','Clapperboard','flat')}</div>
+    <p>下方使用第一轮固定示例，每条模拟估价 ${money(unit_minor)}。填 0 可跳过该款。</p>
     ${catalog.map((p,k)=>`<label class="dialogRow">${thumb(p)}${p.name}<input type="number" name="${p.sku_id}" min="0" max="100" required value="${p.sku_id===sku||(!sku&&[ /背心/,/保暖衣/,/袜/ ][k].test(brief))?n:0}">条</label>`).join('')}
     <div class="infoBox between"><b>方案试算</b><output class="mint"></output></div>${op('PlanProposed','保存方案，核对报价','primary maxi')}</form>`)
   estimate()
@@ -167,9 +204,9 @@ function estimate() {
 }
 function quote() {
   return `<section class="panel box"><h2>确认方案与模拟报价</h2><p>${esc(batch.brief)}</p>
-    ${jobs.map(j=>`<div class="dialogRow">${thumb(j)}${j.name} · ${j.target} 条<b>${money(j.target*unit_minor)}</b></div>`).join('')}
+    ${jobs.map(j=>`<div class="dialogRow">${thumb(j)}${j.name} · ${j.target} 条<b>${money(j.target*unit(j))}</b></div>${j.story?storySummary(j.story):''}`).join('')}
     <div class="infoBox">共 ${total('num')} 条 · 模拟报价 ${money(batch.amount_minor)} · 实际扣费 ¥ 0<p>尚未派工。确认后每款先制作一条样片，人工通过才放行余量。</p></div>
-    ${op('PlanApproved','确认报价并开始模拟制作')}</section>`
+    ${jobs.some(j=>j.story&&j.story.resources!==state.studio.resources)?`<p>资料或目录已更新，请打开方案记录重新核价。</p>${act('drafts','查看方案记录','','primary')}`:op('PlanApproved','确认报价并开始模拟制作')}</section>`
 }
 function actions(j) {
   if(j.frozen) return `<p>已冻结本款，保留原审批。变更单 ${esc(j.changes.at(-1).change_id)} 待核对。</p>`
@@ -187,7 +224,8 @@ function actions(j) {
 function history(j) {
   return j.decisions.length?`<section class="panel box"><h2>审核记录</h2>${j.decisions.toReversed().map(d=>`<details>
     <summary>${time(d.decided_at)} · ${d.work_id} · 第 ${d.revision} 版 · ${d.decision==='approve'?'通过':'退回'}</summary>
-    <p>${d.cut_asset_id}<br>${d.decision_id}</p></details>${d.feedback?`<p>${d.at_ms/1000} 秒 · ${esc(d.feedback)}</p>`:''}`).join('')}</section>`:''
+    <p>${d.cut_asset_id}<br>${d.decision_id}</p></details>${d.feedback?`<p>${d.at_ms/1000} 秒 · ${esc(d.feedback)}</p>`:''}
+    ${d.analysis?`<div class="infoBox">导演复核 · 第 ${d.analysis.segment_no} 段<p>${esc(d.analysis.hypothesis)}。${esc(d.analysis.suggestion)}</p><p>核对参考图 ${esc(d.analysis.reference_ids.join('、'))}</p></div>`:''}`).join('')}</section>`:''
 }
 function flow() {
   const j=selected
@@ -200,7 +238,7 @@ function flow() {
     <section class="panel box"><div class="between"><h2>${j.name} · ${j.stage}</h2>${ledgerButton()}</div>
     <p class="scopeMetrics"><span>完成 ${j.done} / ${j.target} 条</span><span>制作中 ${j.run}</span><span>待审 ${j.wait}</span><span>排队 ${j.queue}</span><span>可领取 ${!j.frozen&&!j.paused?j.ready:0}</span></p>
     ${j.generation?.revision>1?`<p>导演待处理第 ${j.generation.revision} 版 · ${esc(j.decisions.at(-1).feedback)}</p>`:''}
-    ${actions(j)}</section>
+    ${actions(j)}${j.story?storySummary(j.story):''}</section>
     <section class="panel board"><div class="between flowbar"><h2>${i('Workflow',19)} 协作流程</h2><small>${duration(j.log)} · ${money(expense(j.log))}</small></div>
     ${diagram(current,j.paused||j.frozen||j.complete,k,n=>n===current?j.stage:series[n]===null?'未模拟':j.log.some(e=>e.event_type===series[n])?'有记录':'待处理')}
     <div class="flowlegend">${i('MousePointer2',15)} 点击环节查看最近一次交接</div></section>
@@ -210,7 +248,7 @@ function flow() {
     ${j.works.map(w=>`<p>${w.work_id}　V${w.revision}　${meter().find(o=>o.k===w.status).t} ${w.status==='queue'?(w.released?'已放行':'待放行'):''}</p>`).join('')}</details></section></div>`
 }
 function review() {
-  const j=selected,w=j.waiting
+  const j=selected,w=j.waiting,shots=sequence(j),length=seconds(j)
   const choices=jobs.map(t=>`<button class="toReview ${t===j?'selected':''}" data-review="${t.sku_id}">${thumb(t,true)}<div class="desc"><h4>${t.name}</h4>
     <span class="step" style="--flag:var(--${t.wait?'amber':'mint'})"><u></u>${t.stage}</span></div></button>`).join('')
   const head=header('审片室','待审核 '+total('wait')+' 条 · 样片计入制作目标',nav('flow','制作进度'))
@@ -219,15 +257,15 @@ function review() {
   const check=j.log.find(e=>e.work_id===w.work_id && e.revision===w.revision && e.event_type==='QualityChecked')
   return head+`<div class="revLayout">
     <aside class="sideReels panel"><div class="secbar"><h2>本批送审</h2><small>${jobs.length} 款</small></div>${choices}</aside>
-    <section class="viewer panel"><div class="frame"><div class="softFilm">${photo(j.image)}</div><div class="filmPic" id="filmPic">${photo(j.image)}</div>
-    <span class="reviewTag">${i('GalleryHorizontalEnd',13)}静态分镜模拟</span><span id="frameMark">01 / 02</span>
+    <section class="viewer panel"><div class="frame"><div class="softFilm">${frame(j)}</div><div class="filmPic" id="filmPic">${frame(j)}</div>
+    <span class="reviewTag">${i('GalleryHorizontalEnd',13)}静态分镜模拟</span><span id="frameMark">01 / 0${shots.length}</span>
     <button id="playMain" data-action="play" aria-label="播放示意">${i('Play',24)}</button>
     <div class="filmBtns"><button id="playCtrl" aria-label="播放或暂停" data-action="play">${i('Play',16)}</button><span id="clock">00:00</span>
-    <input id="seek" aria-label="预览进度" type="range" min="0" max="21" value="0" step="0.1"><span>00:21</span></div></div>
-    <div class="filmSeq"><button data-sec="0" class="segOn"><span>01</span>对白<b>10s</b></button><button data-sec="10"><span>02</span>静音展示<b>11s</b></button></div></section>
-    <aside class="panel report"><div class="row tags"><span>${w.sample?'样片':'抽检'}</span><b>第 ${w.revision} 版 · 21 秒</b></div><h2>${j.name}</h2><p class="muted">${w.work_id}</p>
+    <input id="seek" aria-label="预览进度" type="range" min="0" max="${length}" value="0" step="0.1"><span>${mark(length*1000)}</span></div></div>
+    <div class="filmSeq">${shots.map((s,k)=>`<button data-sec="${s.start_ms/1000}" class="${k?"":"segOn"}"><span>0${k+1}</span>${s.audio==="mute"?"静音":"对白"}<b>${s.duration_ms/1000}s</b></button>`).join("")}</div></section>
+    <aside class="panel report"><div class="row tags"><span>${w.sample?'样片':'抽检'}</span><b>第 ${w.revision} 版 · ${length} 秒</b></div><h2>${j.name}</h2><p class="muted">${w.work_id}</p>
     <div class="tip"><b>${i('ScanEye',16)}模拟质检</b><p>${esc(check?.payload.message??'暂无记录')}</p></div>
-    <div class="reviewMarks"><div>${i('MessagesSquare',15)}00:00 – 00:10　对白</div><div>${i('VolumeX',15)}00:10 – 00:21　静音展示</div></div>
+    <div class="reviewMarks">${shots.map(s=>`<div>${i(s.audio==="mute"?"VolumeX":"MessagesSquare",15)}${mark(s.start_ms)} – ${mark(s.end_ms)}　${s.audio==="mute"?"静音":"对白"}</div>`).join("")}</div>${j.story?storySummary(j.story):""}
     <details><summary>核对样片编号</summary><p>${w.cut_asset_id}</p></details>
     ${w.revision>1?`<div class="tip">上次退回 · ${j.decisions.at(-1).at_ms/1000} 秒<p>${esc(j.decisions.at(-1).feedback)}</p></div>`:''}
     <div class="verdict"><p>${w.sample?'本条计入目标 '+j.target+' 条，余下 '+j.queue+' 条等待领取。':'通过后计入完成数量，不增加目标。'}${j.paused?'本款已暂停。':''}</p>
@@ -236,11 +274,15 @@ function review() {
 function seek(s) {
   $('seek').value=s
   $('clock').textContent=clock(s*1000).slice(3)
-  const part=Number(s>=10)
-  $('frameMark').textContent=`0${part+1} / 02`
-  if(!$('filmPic').querySelector('.photo'+(selected.image+part*3))) $('filmPic').innerHTML=photo(selected.image+part*3)
+  const shots=sequence(selected)
+  const part=Math.max(0,shots.findLastIndex(x=>s*1000>=x.start_ms))
+  $('frameMark').textContent='0'+(part+1)+' / 0'+shots.length
+  if($('filmPic').dataset.frame!==String(part)) {
+    $('filmPic').dataset.frame=String(part)
+    $('filmPic').innerHTML=frame(selected,part)
+  }
   document.querySelectorAll('[data-sec]').forEach((b,n)=>b.classList.toggle('segOn',n===part))
-  if(s>=21) stopPlayer()
+  if(s>=seconds(selected)) stopPlayer()
 }
 function stopPlayer() {
   clearInterval(player)
@@ -252,7 +294,7 @@ function stopPlayer() {
 }
 function play() {
   if(player) return stopPlayer()
-  if(+$('seek').value>=21) seek(0)
+  if(+$('seek').value>=seconds(selected)) seek(0)
   $('playMain').hidden=true
   $('playCtrl').innerHTML=i('Pause',16)
   player=setInterval(()=>seek(+$('seek').value+0.1),100)
@@ -261,9 +303,9 @@ function decision(action) {
   const j=reviewPin,w=j.waiting, yes=action==='approve'
   modal(yes?'确认通过':'退回导演',`<form id="decision" data-choice="${action}"><p>${j.name} · 第 ${w.revision} 版 · ${w.work_id}</p>
     ${yes?`<div class="infoBox">仅确认当前款式和版本。${j.queue?'其余 '+j.queue+' 条仍需领取。':''}</div>`:
-    `<label class="dialogRow">问题位置（秒）<input name="seconds" type="number" min="0" max="20.999" step="0.001" required value="${Math.min(20.9,+$('seek').value)}"></label>
+    `<label class="dialogRow">问题位置（秒）<input name="seconds" type="number" min="0" max="${seconds(j)-.001}" step="0.001" required value="${Math.min(seconds(j)-.1,+$('seek').value)}"></label>
     <textarea rows="4" required maxlength="500" name="feedback" aria-label="退回意见" placeholder="请描述问题，例如领口颜色不符"></textarea>
-    <p>原话和时间点会交给导演。重做后仍需人工确认，模拟估费另计 ${money(unit_minor)}。</p>`}
+    <p>原话和时间点会交给导演。重做后仍需人工确认，模拟估费另计 ${money(unit(j))}。</p>`}
     ${op('ReviewDecided',yes?'确认通过':'提交退回','primary maxi')}</form>`,j)
 }
 function handoff(seq) {
@@ -293,8 +335,8 @@ function ledger(byRole=false) {
 }
 
 function extra() {
-  if(route==='team') return header('AI 团队','离线模拟 · 查看角色的本批交接记录')+`<div class="lotCards">${roles.map((r,k)=>`<button class="panel lotButton" data-role="${k}"><span class="whoSymbol">${roleMark(k,'team')}</span><b>${names[k]}</b><small>${crew(k)[1]} · ${roleEvents(k).length} 次交接</small></button>`).join('')}</div>`
-  if(route==='assets') return header('素材库','原型商品参考图 · 可选择一款起草方案')+`<div class="lotCards">${catalog.map(p=>`<button class="panel box" data-product="${p.sku_id}"><div class="cover">${photo(p.image+3)}</div><b>${p.name} · ${p.variant}</b><p>用于新方案</p></button>`).join('')}</div>`
+  if(route==='team') return creative.render(state.studio,route)+header('本批角色交接','点击角色查看协作全景')+`<div class="lotCards">${roles.map((r,k)=>`<button class="panel lotButton" data-role="${k}"><span class="whoSymbol">${roleMark(k,'team')}</span><b>${names[k]}</b><small>${crew(k)[1]} · ${roleEvents(k).length} 次交接</small></button>`).join('')}</div>`
+  if(['assets','studio'].includes(route)) return creative.render(state.studio,route)
   return header('数据复盘','昨日经营示例 · 未连接真实账号')+`<section class="panel box">${[['成交额','¥ 28,640.80'],['播放量','186,420'],['商品点击','8,246'],['成交订单','386']].map(([k,v])=>`<div class="dialogRow">${k}<b>${hidden?'•••':v}</b></div>`).join('')}${act('hide',hidden?'显示经营数据':'隐藏经营数据')}</section>`
 }
 
@@ -308,6 +350,7 @@ function render(preserve=false) {
     ({home,flow,network,review}[route]??extra)()
   $('main').innerHTML=(!batch.approved && !['flow','review'].includes(route)?`<div class="between infoBox">方案待确认 · ${money(batch.amount_minor)}${nav('flow','查看报价')}</div>`:'')+body+footer
   $('main').dataset.seq=state.event_seq
+  creative.bind()
   if(draft && $('ask')) $('ask').value=draft
   if(preserve) {
     if(position && $('watchBody')) $('watchBody').scrollTop=position
@@ -340,6 +383,7 @@ function withdraw() {
 }
 function runAction(a) {
   const handlers={
+    studio:()=>openCreative($('proposal')?.elements.brief.value??$('ask')?.value??''),drafts:()=>creative.open('drafts'),
     new:()=>plan($('ask')?.value),close:()=>popup.close(),
     theme:()=>{localStorage.setItem('theme',document.body.classList.toggle('light')?'light':'dark');navigation()},
     hide:()=>{hidden=!hidden;render(true)},
@@ -459,6 +503,7 @@ document.addEventListener('submit',e=>{
     if(/昨日|昨天|复盘/.test(text)) return go('insight')
     if(/进度|制作中心/.test(text)) return go('flow')
     if(/审片室|待审/.test(text)) return go('review')
+    if(/换品|模板|剧情|分镜|开[头场]|无人|展示|创作|台词/.test(text)) return openCreative(text)
     return plan(text)
   }
   if(f.id==='proposal') submit('PlanProposed',{items:items(),brief:data.brief})
@@ -480,6 +525,13 @@ document.addEventListener('change',e=>{
   }
   if(e.target.id==='lens') {filter=e.target.value;limit=30;render()}
 })
+function openCreative(text) {
+  if(!text) return creative.open('create')
+  const p=state.studio.library.products.find(p=>text.includes(p.name))??
+    catalog.find((p,k)=>[/背心/,/保暖衣/,/袜/][k].test(text))
+  const mode=/仅展示|只展示|单段/.test(text)?'display':/无人|不出镜/.test(text)?'silent':/创作|编剧/.test(text)?'ai':'template'
+  creative.open('create',{mode,sku_id:p?.sku_id,idea:text.slice(0,600),target:Math.min(100,Number(text.match(/(\d+)\s*条/)?.[1])||10)})
+}
 $('main').insertAdjacentHTML('beforebegin','<div id="barline" class="bar"></div>')
 $('main').textContent='正在读取本机工作台…'
 await sync()

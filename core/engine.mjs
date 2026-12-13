@@ -1,10 +1,15 @@
 import { ACCOUNT, version, catalog, checkCommand, checkEdit, command, requireC1 as guard, unit_minor } from '../contracts/c1.mjs'
 import { simulate } from '../fixtures/mock.mjs'
+import { ensureStudio, editStudio, checkResources, diagnose } from './studio.mjs'
+
+export function upgradeState(state) {
+  ensureStudio(state)
+}
 
 const pad = (n, size=2) => String(n).padStart(size,'0')
 const now = () => new Date().toISOString()
 const identity = (batch, scope, work) => ({
-  account_id:ACCOUNT, batch_id:batch.batch_id, plan_version:batch.plan_version,
+  account_id:ACCOUNT, batch_id:batch?.batch_id??null, plan_version:batch?.plan_version??null,
   scope_id:scope?.scope_id ?? null, sku_id:scope?.sku_id ?? null,
   ...(work && {work_id:work.work_id, revision:work.revision})
 })
@@ -20,18 +25,27 @@ function emit(state, batch, scope, work, {event_type,from_role,to_role,payload})
   return event
 }
 
-function propose(state,c) {
+function propose(state,c,story=null) {
   const number=1001+state.batches.length
   const batch={
     batch_id:'B-'+number, plan_version:1, version:1, created_at:now(), brief:c.brief ?? '',
-    amount_minor:c.items.reduce((sum,i)=>sum+i.target*unit_minor,0),
+    amount_minor:c.items.reduce((sum,i)=>sum+i.target*(story?.plan.quote.amount_minor??unit_minor),0),
     approved:false, currency:'CNY', simulated:true,
     scopes:c.items.map(({sku_id,target},i)=>({
       scope_id:'S-'+number+'-'+pad(i+1), sku_id, target, version:1,
+      ...(story && {story:structuredClone(story)}),
       paused:false, frozen:false, works:[], decisions:[], changes:[], exported:false
     }))
   }
   state.batches.push(batch)
+  if(story) {
+    story.batch_id=batch.batch_id
+    const s=batch.scopes[0]
+    const log=(event_type,from_role,to_role,message,details)=>emit(state,batch,s,null,{event_type,from_role,to_role,
+      payload:{command_id:c.command_id,story_id:story.id,message,...details}})
+    log('ScriptReviewed','writer','director','剧本已通过评审，交导演规划分镜',{rounds:story.plan.review.rounds.length})
+    log('ReferencesChecked','director','media','分镜与参考图已核对，等待方案确认',{evidence_ids:story.plan.evidence_ids})
+  }
   emit(state,batch,null,null,{event_type:'PlanProposed',from_role:'control',to_role:'human',
     payload:{command_id:c.command_id,message:'已汇总选款和模拟报价，等待确认',quote_minor:batch.amount_minor}})
   return batch
@@ -39,6 +53,7 @@ function propose(state,c) {
 
 function approvePlan(state,batch,c) {
   guard(!batch.approved,'PLAN_APPROVED','该方案已确认')
+  for(const s of batch.scopes) if(s.story) checkResources(state.studio,s.story)
   guard(c.amount_minor===batch.amount_minor,'PRICE_CHANGED','报价不匹配，请重新核对')
   batch.approved=true
   batch.version++
@@ -56,8 +71,8 @@ function approvePlan(state,batch,c) {
 
 function render(state,batch,s,w,humanReview) {
   const prior=s.decisions.find(d=>d.work_id===w.work_id && d.revision===w.revision-1)
-  const job=simulate(identity(batch,s,w),prior?.feedback)
-  guard(job.steps.reduce((n,e)=>n+e.payload.amount_minor,0)===unit_minor,'UNPRICED','模拟金额与报价不一致')
+  const job=simulate(identity(batch,s,w),prior?.feedback,s.story)
+  guard(job.steps.reduce((n,e)=>n+e.payload.amount_minor,0)===(s.story?.plan.quote.amount_minor??unit_minor),'UNPRICED','模拟金额与报价不一致')
   for (const step of job.steps) {
     emit(state,batch,s,w,step)
   }
@@ -100,11 +115,13 @@ function review(s,c,log,result) {
   }
   guard(w.status==='wait','NOT_PENDING','此版本已处理或尚未送审')
   const passed=c.decision==='approve'
+  if(!passed) guard(c.at_ms < (s.story?.plan.segments.at(-1).end_ms??21000),'FEEDBACK','退回位置超出样片时长')
   const decision={
     command_id:c.command_id,decision_id:'D-'+c.command_id,work_id:w.work_id,revision:w.revision,
     cut_asset_id:w.cut_asset_id,round:c.round,decision:c.decision,decided_at:now(),
     ...(!passed && {feedback:c.feedback,at_ms:c.at_ms})
   }
+  if(!passed && s.story) decision.analysis=diagnose(s.story,decision)
   s.decisions.push(decision)
   result.decision_id=decision.decision_id
   log('ReviewDecided','human','control',passed?'人工通过，计入本款目标':'人工退回，原版留档',w,decision)
@@ -113,8 +130,8 @@ function review(s,c,log,result) {
     result.released=release(s,log)
   } else {
     log('ReworkRequested','control','director','导演收到返工要求，保留原话与时间位置',w,{
-      ...decision, next_revision:w.revision+1, extra_estimate_minor:unit_minor,
-      hypothesis:'由导演复核对应分镜、参考图与生成结果', evidence:w.cut_asset_id
+      ...decision, next_revision:w.revision+1, extra_estimate_minor:s.story?.plan.quote.amount_minor??unit_minor,
+      hypothesis:decision.analysis?.hypothesis??'由导演复核对应分镜、参考图与生成结果', evidence:w.cut_asset_id
     })
     w.revision++
     w.cut_asset_id=null
@@ -123,13 +140,16 @@ function review(s,c,log,result) {
   }
 }
 function manifest(state,batch,s) {
-  const product=catalog.find(p=>p.sku_id===s.sku_id)
+  const product=s.story?.plan.product??catalog.find(p=>p.sku_id===s.sku_id)
   const events=state.events.filter(e=>e.scope_id===s.scope_id)
   const cuts=new Map(events.filter(e=>e.event_type==='EditReady').map(e=>[e.work_id+'-'+e.revision,e.payload.segments]))
   return {
     ...identity(batch,s), contract_version:version, product:product.name, variant:product.variant,
     simulated:true, published:false, currency:'CNY', charged_minor:0,
     estimate_minor:events.reduce((sum,e)=>sum+e.payload.amount_minor,0),
+    ...(s.story && {story_id:s.story.id,models_revision:s.story.plan.quote.revision,
+      template_versions:s.story.plan.template_versions,evidence_ids:s.story.plan.evidence_ids,
+      references:s.story.plan.segments.map(({segment_no,model_id,asset_ids})=>({segment_no,model_id,asset_ids}))}),
     note:'离线模拟交付清单。编号均指向模拟记录，无视频文件，未发布，未扣费。',
     items:s.works.map(w=>({
       work_id:w.work_id,slot_no:w.slot_no,revision:w.revision,cut_asset_id:w.cut_asset_id,
@@ -144,6 +164,18 @@ export function apply(state,c) {
   checkCommand(c)
   const op=c.operation
   const result={status:'accepted',command_id:c.command_id,simulated:true,charged_minor:0}
+  if(op==='Studio') {
+    const {result:info,story}=editStudio(state,c)
+    if(story) {
+      const {batch_id}=propose(state,{command_id:c.command_id,brief:'分镜方案 '+story.id,
+        items:[{sku_id:story.product?.sku_id??story.plan.product.sku_id,target:c.input.target}]},story)
+      result.batch_id=batch_id
+    } else {
+      emit(state,null,null,null,{event_type:'StudioChanged',from_role:'human',to_role:'control',
+        payload:{command_id:c.command_id,message:info.message??'本机资料已更新',area:c.area,draft_id:info.draft_id}})
+    }
+    return {...info,...result,event_seq:state.event_seq,studio_version:state.studio.version}
+  }
   const batch=op==='PlanProposed'?propose(state,c):state.batches.find(b=>b.batch_id===c.batch_id)
   guard(batch && (op==='PlanProposed'||batch.plan_version===c.plan_version),'STALE_PLAN','方案不存在或版本已变更')
   result.batch_id=batch.batch_id
@@ -214,6 +246,7 @@ export function apply(state,c) {
 // Build the demo through the same commands as a new batch, with two extra spot checks.
 export function initialState() {
   const state={contract_version:version,account_id:ACCOUNT,event_seq:0,batches:[],events:[]}
+  upgradeState(state)
   apply(state,command('PlanProposed',null,null,{
     items:catalog.map(({sku_id},i)=>({sku_id,target:i?15:10})),brief:'今日演练 · 三款共 40 条'
   }))

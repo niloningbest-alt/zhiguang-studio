@@ -1,7 +1,7 @@
 // Standalone file only. IndexedDB serializes writes from tabs opening the same file.
 // No network or original machine service is used. Persist safe mock commands only.
 const database=await new Promise((resolve,reject)=>{
-  const request=indexedDB.open('zhiguang-g1-preview-'+location.pathname,1)
+  const request=indexedDB.open('zhiguang-g2-preview-'+location.pathname,1)
   request.onupgradeneeded=()=>request.result.createObjectStore('local')
   request.onsuccess=()=>resolve(request.result)
   request.onerror=()=>reject(request.error)
@@ -11,7 +11,7 @@ const database=await new Promise((resolve,reject)=>{
 })
 async function previewRequest(path,config={}) {
   const url=new URL(path,'http://127.0.0.1')
-  const writing=config.method==='POST' && url.pathname==='/api/command'
+  const writing=config.method==='POST' && ['/api/command','/api/studio'].includes(url.pathname)
   if(!writing && url.pathname!=='/api/state') throw Error('独立预览只支持离线演练')
   return new Promise((resolve,reject)=>{
     const tx=database.transaction('local','readwrite')

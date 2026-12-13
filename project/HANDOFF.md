@@ -165,3 +165,7 @@ core/server.mjs、store.mjs、server.test.mjs（Node 26.13.1），同源校验�
 ## ZG-DEV-009 · D08
 
 商品与模型核心模块已合入 dev-d09，初测换品、改镜、临时例外、目录下架与时长冲突。D06、D07 界面和扩展测试继续在各自分支。D08 从两模块的合并点在 dev-d08 编写 planning/。当前尚未通过 G2 整体验收。 起点 889c0d4daf341a8748e4f7f88d3d02c0d95ccff2。交接号、范围及检查点见任务表。主线交付前可以回到 G1 的 591dddf 和配对备份。
+
+## ZG-DEV-010 · D09
+
+D06、D07、D08 已合并至 dev-d09。由集成负责人独占共享文件及 integration/、core/、ui/、fixtures/、contracts/、管理记录与证据。执行 A10–14、G1 全量回归，核验独立网页和数据库。合入 main 前仍在测试。 起点 4eefb0db17c13956a26470bd4c69402876dfbb5d。交接号、范围及检查点见任务表。主线交付前可以回到 G1 的 591dddf 和配对备份。

@@ -18,6 +18,11 @@ export function checkCommand(c) {
   requireC1(c.account_id === ACCOUNT,'SCOPE_MISMATCH','账号不符')
   requireC1(id(c.command_id))
   const op = c.operation
+  if(op==='Studio') {
+    requireC1(positive(c.expected_version) && ['library','models','draft','submit'].includes(c.area))
+    requireC1(c.input && typeof c.input==='object' && !Array.isArray(c.input))
+    return c
+  }
   requireC1(['PlanProposed','PlanApproved','Generate','ReviewDecided','Claim','Finish','Export','Pause','Resume','Withdraw'].includes(op))
   if (op === 'PlanProposed') {
     requireC1(Array.isArray(c.items) && c.items.length > 0 && c.items.length <= catalog.length)
@@ -37,7 +42,7 @@ export function checkCommand(c) {
     if (op==='ReviewDecided') {
       requireC1(['approve','return'].includes(c.decision))
       if(c.decision==='return') {
-        requireC1(Number.isSafeInteger(c.at_ms) && c.at_ms>=0 && c.at_ms<21000 &&
+        requireC1(Number.isSafeInteger(c.at_ms) && c.at_ms>=0 && c.at_ms<(c.story_id?40000:21000) &&
           typeof c.feedback==='string' && c.feedback.trim() && c.feedback.length<=500,'FEEDBACK','请填写原话和片内时间点')
       }
     }
@@ -63,6 +68,7 @@ export function command(operation, batch, scope, extra={}) {
   return {contract_version:version,account_id:ACCOUNT,operation,command_id:crypto.randomUUID(),
     ...(batch && {batch_id:batch.batch_id,plan_version:batch.plan_version,expected_version:(scope??batch).version}),
     ...(scope && {scope_id:scope.scope_id,sku_id:scope.sku_id}),
+    ...(scope?.story && {story_id:scope.story.id}),
     ...(['ReviewDecided','Withdraw'].includes(operation) && work && {work_id:work.work_id,
       revision:work.revision,cut_asset_id:work.cut_asset_id,round:work.revision}),...extra}
 }

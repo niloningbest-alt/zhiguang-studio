@@ -109,6 +109,10 @@ export function openStore(dbPath, engine) {
       if (state.contract_version !== version || state.account_id !== ACCOUNT ||
           state.event_seq !== row.event_seq)
         throw new Error('本机数据版本或账号不匹配，请核对后再启动。')
+      if(!state.studio && engine.upgradeState) {
+        engine.upgradeState(state)
+        save(state,state.events.length,row.event_seq,null)
+      }
     })
 
     function execute(c) {
