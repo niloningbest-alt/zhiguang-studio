@@ -2,6 +2,12 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+2026-12-13（北京时间） · ZG-DEV-008 · 前序 ZG-DEV-007
+
+已获第二轮 D06–09 离线开发授权。起点 591dddf306bf63c467d0380fb45e1b5262799a02。D06 商品与素材、D07 平台适配已分派，独立目录与分支见任务表。D08 等待两个模块，D09 由集成负责人在 dev-d09 汇合。G1 全量复测通过，A10–14 尚未执行。禁止付费、操作账号、发布、上传原稿或密钥。
+
+## 上轮记录
+
 2026-12-13（北京时间） · ZG-DEV-007 · 前序 ZG-DEV-006
 
 **D00–D05 已合入 main，G0 通过，G1 离线联调通过。** [已验证的程序 1700281](https://github.com/niloningbest-alt/zhiguang-studio/commit/1700281565e578a40b93014846ef610a3e53476f) · [运行步骤](../integration/README.md) · [实测报告](../integration/REPORT.md) · [C1](../contracts/README.md)
