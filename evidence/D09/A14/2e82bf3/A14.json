@@ -1,0 +1,2300 @@
+{
+  "simulated": true,
+  "charged_minor": 0,
+  "historical": {
+    "revision": 2,
+    "scenario": "base",
+    "simulated": true,
+    "currency": "CNY",
+    "amount_minor": 197,
+    "issues": [],
+    "charges": [
+      {
+        "role": "control",
+        "agent": "control",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "writer",
+        "agent": "writer",
+        "model_id": "text-plus",
+        "amount_minor": 8
+      },
+      {
+        "role": "writer",
+        "agent": "script_review",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "director",
+        "agent": "director",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "director",
+        "agent": "prompt",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "quality",
+        "agent": "vision",
+        "model_id": "vision-base",
+        "amount_minor": 10
+      },
+      {
+        "role": "editing",
+        "agent": "editing",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "quality",
+        "agent": "quality",
+        "model_id": "vision-base",
+        "amount_minor": 10
+      },
+      {
+        "role": "data",
+        "agent": "data",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "video",
+        "agent": "video",
+        "model_id": "ty-fast",
+        "amount_minor": 55,
+        "segment_no": 1
+      },
+      {
+        "role": "video",
+        "agent": "video",
+        "model_id": "ty-standard",
+        "amount_minor": 90,
+        "segment_no": 2
+      }
+    ],
+    "agents": {
+      "control": {
+        "id": "control",
+        "label": "总控",
+        "role": "control",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "selection": {
+        "id": "selection",
+        "label": "选品",
+        "role": "control",
+        "kind": "vision",
+        "input": "image",
+        "active": false,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "research": {
+        "id": "research",
+        "label": "市场调研",
+        "role": "data",
+        "kind": "vision",
+        "input": "video",
+        "active": false,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "writer": {
+        "id": "writer",
+        "label": "编剧",
+        "role": "writer",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-plus",
+        "name": "简言 Pro",
+        "provider": "文字中转模拟",
+        "amount_minor": 8,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1.5
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 1
+        },
+        "available": true,
+        "base_minor": 8
+      },
+      "script_review": {
+        "id": "script_review",
+        "label": "剧本评审",
+        "role": "writer",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "director": {
+        "id": "director",
+        "label": "导演",
+        "role": "director",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "prompt": {
+        "id": "prompt",
+        "label": "提示词",
+        "role": "director",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "media": {
+        "id": "media",
+        "label": "资产与生图",
+        "role": "media",
+        "kind": "image",
+        "input": null,
+        "active": false,
+        "model_id": "ty-image",
+        "name": "天悦 · 图绘",
+        "provider": "天悦模拟目录",
+        "amount_minor": 18,
+        "capabilities": {
+          "ratios": [
+            "9:16",
+            "16:9"
+          ],
+          "resolutions": [
+            "720p",
+            "1080p"
+          ],
+          "hd_minor": 6
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 18
+      },
+      "vision": {
+        "id": "vision",
+        "label": "视觉审核",
+        "role": "quality",
+        "kind": "vision",
+        "input": "image",
+        "active": true,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "video": {
+        "id": "video",
+        "label": "视频生成",
+        "role": "video",
+        "kind": "video",
+        "input": null,
+        "active": true,
+        "model_id": "ty-standard",
+        "name": "天悦 · 标准",
+        "provider": "天悦模拟目录",
+        "amount_minor": 90,
+        "capabilities": {
+          "ratios": [
+            "9:16",
+            "16:9"
+          ],
+          "resolutions": [
+            "720p",
+            "1080p"
+          ],
+          "hd_minor": 30,
+          "min_ms": 5000,
+          "max_ms": 15000,
+          "max_refs": 6,
+          "audio": [
+            "mute",
+            "dialogue"
+          ]
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "段",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 90
+      },
+      "editing": {
+        "id": "editing",
+        "label": "剪辑",
+        "role": "editing",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "quality": {
+        "id": "quality",
+        "label": "成片审核",
+        "role": "quality",
+        "kind": "vision",
+        "input": "video",
+        "active": true,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "publisher": {
+        "id": "publisher",
+        "label": "发布运营",
+        "role": "data",
+        "kind": "text",
+        "input": null,
+        "active": false,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "data": {
+        "id": "data",
+        "label": "数据分析",
+        "role": "data",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      }
+    },
+    "segments": [
+      {
+        "segment_no": 1,
+        "model_id": "ty-fast",
+        "name": "天悦 · 轻量",
+        "kind": "video",
+        "provider": "天悦模拟目录",
+        "amount_minor": 55,
+        "capabilities": {
+          "ratios": [
+            "9:16"
+          ],
+          "resolutions": [
+            "720p"
+          ],
+          "hd_minor": null,
+          "min_ms": 3000,
+          "max_ms": 8000,
+          "max_refs": 2,
+          "audio": [
+            "mute"
+          ]
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "段",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 55
+      },
+      {
+        "segment_no": 2,
+        "model_id": "ty-standard",
+        "name": "天悦 · 标准",
+        "kind": "video",
+        "provider": "天悦模拟目录",
+        "amount_minor": 90,
+        "capabilities": {
+          "ratios": [
+            "9:16",
+            "16:9"
+          ],
+          "resolutions": [
+            "720p",
+            "1080p"
+          ],
+          "hd_minor": 30,
+          "min_ms": 5000,
+          "max_ms": 15000,
+          "max_refs": 6,
+          "audio": [
+            "mute",
+            "dialogue"
+          ]
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "段",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 90
+      }
+    ]
+  },
+  "removed": [
+    "ty-fast",
+    "ty-pro",
+    "ty-pending",
+    "ty-image",
+    "ty-image-plus",
+    "text-lite",
+    "text-plus",
+    "vision-base",
+    "vision-still",
+    "vision-plus"
+  ],
+  "blocked": [
+    {
+      "code": "MODEL_DURATION",
+      "message": "第 1 段 · 请将本段调整为 3–8 秒，或改选支持当前时长的型号。",
+      "segment_no": 1
+    },
+    {
+      "code": "MODEL_UNAVAILABLE",
+      "message": "第 2 段 · 型号已下架或不可用，请手动选用当前目录中的型号。",
+      "segment_no": 2
+    }
+  ],
+  "manual_replacement": {
+    "revision": 3,
+    "scenario": "removed",
+    "simulated": true,
+    "currency": "CNY",
+    "amount_minor": 272,
+    "issues": [],
+    "charges": [
+      {
+        "role": "control",
+        "agent": "control",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "writer",
+        "agent": "writer",
+        "model_id": "text-plus",
+        "amount_minor": 8
+      },
+      {
+        "role": "writer",
+        "agent": "script_review",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "director",
+        "agent": "director",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "director",
+        "agent": "prompt",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "quality",
+        "agent": "vision",
+        "model_id": "vision-base",
+        "amount_minor": 10
+      },
+      {
+        "role": "editing",
+        "agent": "editing",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "quality",
+        "agent": "quality",
+        "model_id": "vision-base",
+        "amount_minor": 10
+      },
+      {
+        "role": "data",
+        "agent": "data",
+        "model_id": "text-lite",
+        "amount_minor": 4
+      },
+      {
+        "role": "video",
+        "agent": "video",
+        "model_id": "ty-fast",
+        "amount_minor": 55,
+        "segment_no": 1
+      },
+      {
+        "role": "video",
+        "agent": "video",
+        "model_id": "ty-pro",
+        "amount_minor": 165,
+        "segment_no": 2
+      }
+    ],
+    "agents": {
+      "control": {
+        "id": "control",
+        "label": "总控",
+        "role": "control",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "selection": {
+        "id": "selection",
+        "label": "选品",
+        "role": "control",
+        "kind": "vision",
+        "input": "image",
+        "active": false,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "research": {
+        "id": "research",
+        "label": "市场调研",
+        "role": "data",
+        "kind": "vision",
+        "input": "video",
+        "active": false,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "writer": {
+        "id": "writer",
+        "label": "编剧",
+        "role": "writer",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-plus",
+        "name": "简言 Pro",
+        "provider": "文字中转模拟",
+        "amount_minor": 8,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1.5
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 1
+        },
+        "available": true,
+        "base_minor": 8
+      },
+      "script_review": {
+        "id": "script_review",
+        "label": "剧本评审",
+        "role": "writer",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "director": {
+        "id": "director",
+        "label": "导演",
+        "role": "director",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "prompt": {
+        "id": "prompt",
+        "label": "提示词",
+        "role": "director",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "media": {
+        "id": "media",
+        "label": "资产与生图",
+        "role": "media",
+        "kind": "image",
+        "input": null,
+        "active": false,
+        "model_id": "ty-image",
+        "name": "天悦 · 图绘",
+        "provider": "天悦模拟目录",
+        "amount_minor": 18,
+        "capabilities": {
+          "ratios": [
+            "9:16",
+            "16:9"
+          ],
+          "resolutions": [
+            "720p",
+            "1080p"
+          ],
+          "hd_minor": 6
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 18
+      },
+      "vision": {
+        "id": "vision",
+        "label": "视觉审核",
+        "role": "quality",
+        "kind": "vision",
+        "input": "image",
+        "active": true,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "video": {
+        "id": "video",
+        "label": "视频生成",
+        "role": "video",
+        "kind": "video",
+        "input": null,
+        "active": true,
+        "model_id": "ty-standard",
+        "name": "ty-standard",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": false,
+        "base_minor": null,
+        "amount_minor": null
+      },
+      "editing": {
+        "id": "editing",
+        "label": "剪辑",
+        "role": "editing",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "quality": {
+        "id": "quality",
+        "label": "成片审核",
+        "role": "quality",
+        "kind": "vision",
+        "input": "video",
+        "active": true,
+        "model_id": "vision-base",
+        "name": "明察",
+        "provider": "视觉中转模拟",
+        "amount_minor": 10,
+        "capabilities": {
+          "inputs": [
+            "image",
+            "video"
+          ],
+          "fine_minor": 4
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "detail": "standard"
+        },
+        "available": true,
+        "base_minor": 10
+      },
+      "publisher": {
+        "id": "publisher",
+        "label": "发布运营",
+        "role": "data",
+        "kind": "text",
+        "input": null,
+        "active": false,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      },
+      "data": {
+        "id": "data",
+        "label": "数据分析",
+        "role": "data",
+        "kind": "text",
+        "input": null,
+        "active": true,
+        "model_id": "text-lite",
+        "name": "简言",
+        "provider": "文字中转模拟",
+        "amount_minor": 4,
+        "capabilities": {
+          "min_temperature": 0,
+          "max_temperature": 1
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "次",
+        "params": {
+          "temperature": 0.7
+        },
+        "available": true,
+        "base_minor": 4
+      }
+    },
+    "segments": [
+      {
+        "segment_no": 1,
+        "model_id": "ty-fast",
+        "name": "天悦 · 轻量",
+        "kind": "video",
+        "provider": "天悦模拟目录",
+        "amount_minor": 55,
+        "capabilities": {
+          "ratios": [
+            "9:16"
+          ],
+          "resolutions": [
+            "720p"
+          ],
+          "hd_minor": null,
+          "min_ms": 3000,
+          "max_ms": 8000,
+          "max_refs": 2,
+          "audio": [
+            "mute"
+          ]
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "段",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 55
+      },
+      {
+        "segment_no": 2,
+        "model_id": "ty-pro",
+        "name": "天悦 · 专业",
+        "kind": "video",
+        "provider": "天悦模拟目录",
+        "amount_minor": 165,
+        "capabilities": {
+          "ratios": [
+            "9:16",
+            "16:9"
+          ],
+          "resolutions": [
+            "720p",
+            "1080p"
+          ],
+          "hd_minor": 45,
+          "min_ms": 5000,
+          "max_ms": 20000,
+          "max_refs": 10,
+          "audio": [
+            "mute",
+            "dialogue"
+          ]
+        },
+        "simulated": true,
+        "currency": "CNY",
+        "unit": "段",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "available": true,
+        "base_minor": 165
+      }
+    ]
+  },
+  "approved_story": {
+    "product": {
+      "sku_id": "VEST-GRAY",
+      "name": "灰色无袖背心",
+      "variant": "灰色",
+      "image": 0,
+      "account_id": "AC-01",
+      "source": "演练商品",
+      "version": 1,
+      "brand": "",
+      "product_id": "DEMO-1",
+      "link": ""
+    },
+    "gaps": [
+      "展示的内里、贴片缺少同款证据，可补实物图并关联卖点"
+    ],
+    "changes": [
+      "开头改为无人静物镜头，移除原角色、台词与人物图",
+      "展示改拍可核实的外观，省略未证实的细节",
+      "展示已按本款核对并重写原文",
+      "按款号 VEST-GRAY 分段绑定参考图"
+    ],
+    "conflicts": [],
+    "exceptions": [],
+    "template_versions": [
+      {
+        "id": "OPEN-1",
+        "kind": "opening",
+        "version": 1,
+        "locks": []
+      },
+      {
+        "id": "SHOW-1",
+        "kind": "display",
+        "version": 1,
+        "locks": []
+      }
+    ],
+    "evidence_ids": [
+      "EX-VEST-GRAY"
+    ],
+    "segments": [
+      {
+        "segment_no": 1,
+        "kind": "opening",
+        "duration_ms": 7000,
+        "audio": "mute",
+        "captions": false,
+        "music": false,
+        "text": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+        "action": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+        "outfit": "",
+        "scene": "窗边自然光",
+        "person": false,
+        "asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "evidence_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "selling_points": [],
+        "references": [
+          {
+            "slot": "A1",
+            "asset_id": "EX-VEST-GRAY",
+            "sku_id": "VEST-GRAY",
+            "kind": "product",
+            "label": "灰色无袖背心 · 外观",
+            "source": "演练图册",
+            "approved": true,
+            "generated": false
+          }
+        ],
+        "model_id": "ty-fast",
+        "start_ms": 0,
+        "end_ms": 7000,
+        "camera": "全景缓推至近景",
+        "prompt": "天悦 · 轻量 · 9:16 · 720p · 7 秒\n单镜头 · 灰色无袖背心 · 灰色\n窗边自然光。全景缓推至近景。从轮廓缓慢推近，停在灰色无袖背心全貌。只拍商品，无人出镜。画面「从轮廓缓慢推近，停在灰色无袖背心全貌」。静音，无字幕，无配乐。\n本段参考图 A1=EX-VEST-GRAY"
+      },
+      {
+        "segment_no": 2,
+        "kind": "display",
+        "duration_ms": 11000,
+        "audio": "mute",
+        "captions": false,
+        "music": false,
+        "text": "俯拍灰色无袖背心，沿外轮廓平移",
+        "action": "沿轮廓平移",
+        "outfit": "",
+        "scene": "窗边自然光",
+        "person": false,
+        "asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "evidence_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "selling_points": [],
+        "references": [
+          {
+            "slot": "B1",
+            "asset_id": "EX-VEST-GRAY",
+            "sku_id": "VEST-GRAY",
+            "kind": "product",
+            "label": "灰色无袖背心 · 外观",
+            "source": "演练图册",
+            "approved": true,
+            "generated": false
+          }
+        ],
+        "model_id": "ty-standard",
+        "start_ms": 7000,
+        "end_ms": 18000,
+        "camera": "固定俯拍，沿商品轮廓横移，末帧定格",
+        "prompt": "天悦 · 标准 · 9:16 · 720p · 11 秒\n灰色无袖背心 · 灰色\n窗边自然光。固定俯拍，沿商品轮廓横移，末帧定格。沿轮廓平移。只拍商品，无人出镜。画面「俯拍灰色无袖背心，沿外轮廓平移」。静音，无字幕，无配乐。\n本段参考图 B1=EX-VEST-GRAY"
+      }
+    ],
+    "review": {
+      "threshold": 75,
+      "max_rounds": 2,
+      "score": 93,
+      "passed": true,
+      "rounds": [
+        {
+          "round": 1,
+          "score": 93,
+          "criteria": [
+            {
+              "label": "前三秒留人",
+              "score": 90,
+              "weight": 20
+            },
+            {
+              "label": "完播潜力",
+              "score": 90,
+              "weight": 15
+            },
+            {
+              "label": "购买转化",
+              "score": 94,
+              "weight": 15
+            },
+            {
+              "label": "合规",
+              "score": 100,
+              "weight": 15
+            },
+            {
+              "label": "生成可行性",
+              "score": 95,
+              "weight": 15
+            },
+            {
+              "label": "展示衔接",
+              "score": 95,
+              "weight": 10
+            },
+            {
+              "label": "原创性",
+              "score": 90,
+              "weight": 10
+            }
+          ],
+          "issues": [],
+          "strengths": [
+            "未命中绝对化承诺，细节能追查到相应证据。",
+            "开头与展示按同款衔接。"
+          ],
+          "passed": true,
+          "text": "从轮廓缓慢推近，停在灰色无袖背心全貌"
+        }
+      ],
+      "status": "passed"
+    },
+    "quote": {
+      "revision": 2,
+      "scenario": "base",
+      "simulated": true,
+      "currency": "CNY",
+      "amount_minor": 197,
+      "issues": [],
+      "charges": [
+        {
+          "role": "control",
+          "agent": "control",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "writer",
+          "agent": "writer",
+          "model_id": "text-plus",
+          "amount_minor": 8
+        },
+        {
+          "role": "writer",
+          "agent": "script_review",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "director",
+          "agent": "director",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "director",
+          "agent": "prompt",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "quality",
+          "agent": "vision",
+          "model_id": "vision-base",
+          "amount_minor": 10
+        },
+        {
+          "role": "editing",
+          "agent": "editing",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "quality",
+          "agent": "quality",
+          "model_id": "vision-base",
+          "amount_minor": 10
+        },
+        {
+          "role": "data",
+          "agent": "data",
+          "model_id": "text-lite",
+          "amount_minor": 4
+        },
+        {
+          "role": "video",
+          "agent": "video",
+          "model_id": "ty-fast",
+          "amount_minor": 55,
+          "segment_no": 1
+        },
+        {
+          "role": "video",
+          "agent": "video",
+          "model_id": "ty-standard",
+          "amount_minor": 90,
+          "segment_no": 2
+        }
+      ],
+      "agents": {
+        "control": {
+          "id": "control",
+          "label": "总控",
+          "role": "control",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "selection": {
+          "id": "selection",
+          "label": "选品",
+          "role": "control",
+          "kind": "vision",
+          "input": "image",
+          "active": false,
+          "model_id": "vision-base",
+          "name": "明察",
+          "provider": "视觉中转模拟",
+          "amount_minor": 10,
+          "capabilities": {
+            "inputs": [
+              "image",
+              "video"
+            ],
+            "fine_minor": 4
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "detail": "standard"
+          },
+          "available": true,
+          "base_minor": 10
+        },
+        "research": {
+          "id": "research",
+          "label": "市场调研",
+          "role": "data",
+          "kind": "vision",
+          "input": "video",
+          "active": false,
+          "model_id": "vision-base",
+          "name": "明察",
+          "provider": "视觉中转模拟",
+          "amount_minor": 10,
+          "capabilities": {
+            "inputs": [
+              "image",
+              "video"
+            ],
+            "fine_minor": 4
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "detail": "standard"
+          },
+          "available": true,
+          "base_minor": 10
+        },
+        "writer": {
+          "id": "writer",
+          "label": "编剧",
+          "role": "writer",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-plus",
+          "name": "简言 Pro",
+          "provider": "文字中转模拟",
+          "amount_minor": 8,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1.5
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 1
+          },
+          "available": true,
+          "base_minor": 8
+        },
+        "script_review": {
+          "id": "script_review",
+          "label": "剧本评审",
+          "role": "writer",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "director": {
+          "id": "director",
+          "label": "导演",
+          "role": "director",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "prompt": {
+          "id": "prompt",
+          "label": "提示词",
+          "role": "director",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "media": {
+          "id": "media",
+          "label": "资产与生图",
+          "role": "media",
+          "kind": "image",
+          "input": null,
+          "active": false,
+          "model_id": "ty-image",
+          "name": "天悦 · 图绘",
+          "provider": "天悦模拟目录",
+          "amount_minor": 18,
+          "capabilities": {
+            "ratios": [
+              "9:16",
+              "16:9"
+            ],
+            "resolutions": [
+              "720p",
+              "1080p"
+            ],
+            "hd_minor": 6
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "ratio": "9:16",
+            "resolution": "720p"
+          },
+          "available": true,
+          "base_minor": 18
+        },
+        "vision": {
+          "id": "vision",
+          "label": "视觉审核",
+          "role": "quality",
+          "kind": "vision",
+          "input": "image",
+          "active": true,
+          "model_id": "vision-base",
+          "name": "明察",
+          "provider": "视觉中转模拟",
+          "amount_minor": 10,
+          "capabilities": {
+            "inputs": [
+              "image",
+              "video"
+            ],
+            "fine_minor": 4
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "detail": "standard"
+          },
+          "available": true,
+          "base_minor": 10
+        },
+        "video": {
+          "id": "video",
+          "label": "视频生成",
+          "role": "video",
+          "kind": "video",
+          "input": null,
+          "active": true,
+          "model_id": "ty-standard",
+          "name": "天悦 · 标准",
+          "provider": "天悦模拟目录",
+          "amount_minor": 90,
+          "capabilities": {
+            "ratios": [
+              "9:16",
+              "16:9"
+            ],
+            "resolutions": [
+              "720p",
+              "1080p"
+            ],
+            "hd_minor": 30,
+            "min_ms": 5000,
+            "max_ms": 15000,
+            "max_refs": 6,
+            "audio": [
+              "mute",
+              "dialogue"
+            ]
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "段",
+          "params": {
+            "ratio": "9:16",
+            "resolution": "720p"
+          },
+          "available": true,
+          "base_minor": 90
+        },
+        "editing": {
+          "id": "editing",
+          "label": "剪辑",
+          "role": "editing",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "quality": {
+          "id": "quality",
+          "label": "成片审核",
+          "role": "quality",
+          "kind": "vision",
+          "input": "video",
+          "active": true,
+          "model_id": "vision-base",
+          "name": "明察",
+          "provider": "视觉中转模拟",
+          "amount_minor": 10,
+          "capabilities": {
+            "inputs": [
+              "image",
+              "video"
+            ],
+            "fine_minor": 4
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "detail": "standard"
+          },
+          "available": true,
+          "base_minor": 10
+        },
+        "publisher": {
+          "id": "publisher",
+          "label": "发布运营",
+          "role": "data",
+          "kind": "text",
+          "input": null,
+          "active": false,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        },
+        "data": {
+          "id": "data",
+          "label": "数据分析",
+          "role": "data",
+          "kind": "text",
+          "input": null,
+          "active": true,
+          "model_id": "text-lite",
+          "name": "简言",
+          "provider": "文字中转模拟",
+          "amount_minor": 4,
+          "capabilities": {
+            "min_temperature": 0,
+            "max_temperature": 1
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "次",
+          "params": {
+            "temperature": 0.7
+          },
+          "available": true,
+          "base_minor": 4
+        }
+      },
+      "segments": [
+        {
+          "segment_no": 1,
+          "model_id": "ty-fast",
+          "name": "天悦 · 轻量",
+          "kind": "video",
+          "provider": "天悦模拟目录",
+          "amount_minor": 55,
+          "capabilities": {
+            "ratios": [
+              "9:16"
+            ],
+            "resolutions": [
+              "720p"
+            ],
+            "hd_minor": null,
+            "min_ms": 3000,
+            "max_ms": 8000,
+            "max_refs": 2,
+            "audio": [
+              "mute"
+            ]
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "段",
+          "params": {
+            "ratio": "9:16",
+            "resolution": "720p"
+          },
+          "available": true,
+          "base_minor": 55
+        },
+        {
+          "segment_no": 2,
+          "model_id": "ty-standard",
+          "name": "天悦 · 标准",
+          "kind": "video",
+          "provider": "天悦模拟目录",
+          "amount_minor": 90,
+          "capabilities": {
+            "ratios": [
+              "9:16",
+              "16:9"
+            ],
+            "resolutions": [
+              "720p",
+              "1080p"
+            ],
+            "hd_minor": 30,
+            "min_ms": 5000,
+            "max_ms": 15000,
+            "max_refs": 6,
+            "audio": [
+              "mute",
+              "dialogue"
+            ]
+          },
+          "simulated": true,
+          "currency": "CNY",
+          "unit": "段",
+          "params": {
+            "ratio": "9:16",
+            "resolution": "720p"
+          },
+          "available": true,
+          "base_minor": 90
+        }
+      ]
+    },
+    "issues": [],
+    "duration_ms": 18000,
+    "ready": true
+  },
+  "handoffs": [
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 352,
+      "event_id": "E-352",
+      "occurred_at": "2026-12-13T09:09:59.160Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 1 段参考素材已核对 · ty-fast",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_no": 1,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-fast",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-1",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 353,
+      "event_id": "E-353",
+      "occurred_at": "2026-12-13T09:09:59.160Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 2 段参考素材已核对 · ty-standard",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_no": 2,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-standard",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-2",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 356,
+      "event_id": "E-356",
+      "occurred_at": "2026-12-13T09:09:59.160Z",
+      "event_type": "EditReady",
+      "from_role": "media",
+      "to_role": "editing",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 450,
+        "message": "2 段素材已按分镜顺序交给剪辑",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_count": 2,
+        "segments": [
+          {
+            "segment_no": 1,
+            "duration_ms": 7000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R1-b07a60686092be820928d4bb-1"
+          },
+          {
+            "segment_no": 2,
+            "duration_ms": 11000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R1-b07a60686092be820928d4bb-2"
+          }
+        ],
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 361,
+      "event_id": "E-361",
+      "occurred_at": "2026-12-13T09:09:59.173Z",
+      "event_type": "ReviewDecided",
+      "from_role": "human",
+      "to_role": "control",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 0,
+        "command_id": "91418524-2289-4027-9354-12432ecdf6f8",
+        "decision_id": "D-91418524-2289-4027-9354-12432ecdf6f8",
+        "work_id": "W-1002-01-001",
+        "revision": 1,
+        "cut_asset_id": "MOCK-CUT-W-1002-01-001-R1-b07a60686092be820928d4bb",
+        "round": 1,
+        "decision": "return",
+        "decided_at": "2026-12-13T09:09:59.173Z",
+        "feedback": "颜色不一致",
+        "at_ms": 7000,
+        "analysis": {
+          "segment_no": 2,
+          "reference_ids": [
+            "EX-VEST-GRAY"
+          ],
+          "hypothesis": "可能是款式图与镜头表现不一致",
+          "suggestion": "对照该款实物图逐项复核外观，移除未经核实的细节。"
+        },
+        "message": "人工退回，原版留档",
+        "simulated": true,
+        "charged_minor": 0
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 2,
+      "contract_version": "C1",
+      "event_seq": 367,
+      "event_id": "E-367",
+      "occurred_at": "2026-12-13T09:09:59.179Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 1 段参考素材已核对 · ty-fast",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 2,
+        "segment_no": 1,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-fast",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-1",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 2,
+      "contract_version": "C1",
+      "event_seq": 368,
+      "event_id": "E-368",
+      "occurred_at": "2026-12-13T09:09:59.180Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 2 段参考素材已核对 · ty-standard",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 2,
+        "segment_no": 2,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-standard",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-2",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 2,
+      "contract_version": "C1",
+      "event_seq": 371,
+      "event_id": "E-371",
+      "occurred_at": "2026-12-13T09:09:59.180Z",
+      "event_type": "EditReady",
+      "from_role": "media",
+      "to_role": "editing",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 450,
+        "message": "2 段素材已按分镜顺序交给剪辑",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 2,
+        "segment_count": 2,
+        "segments": [
+          {
+            "segment_no": 1,
+            "duration_ms": 7000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0-1"
+          },
+          {
+            "segment_no": 2,
+            "duration_ms": 11000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0-2"
+          }
+        ],
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-001",
+      "revision": 2,
+      "contract_version": "C1",
+      "event_seq": 376,
+      "event_id": "E-376",
+      "occurred_at": "2026-12-13T09:09:59.190Z",
+      "event_type": "ReviewDecided",
+      "from_role": "human",
+      "to_role": "control",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 0,
+        "command_id": "9447a391-3314-4452-b5d3-4618044e63bb",
+        "decision_id": "D-9447a391-3314-4452-b5d3-4618044e63bb",
+        "work_id": "W-1002-01-001",
+        "revision": 2,
+        "cut_asset_id": "MOCK-CUT-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0",
+        "round": 2,
+        "decision": "approve",
+        "decided_at": "2026-12-13T09:09:59.190Z",
+        "message": "人工通过，计入本款目标",
+        "simulated": true,
+        "charged_minor": 0
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-002",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 383,
+      "event_id": "E-383",
+      "occurred_at": "2026-12-13T09:09:59.205Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 1 段参考素材已核对 · ty-fast",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_no": 1,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-fast",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-1",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-002",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 384,
+      "event_id": "E-384",
+      "occurred_at": "2026-12-13T09:09:59.205Z",
+      "event_type": "SegmentReady",
+      "from_role": "media",
+      "to_role": "video",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 600,
+        "message": "第 2 段参考素材已核对 · ty-standard",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_no": 2,
+        "reference_asset_id": "EX-VEST-GRAY",
+        "reference_asset_ids": [
+          "EX-VEST-GRAY"
+        ],
+        "model_id": "ty-standard",
+        "params": {
+          "ratio": "9:16",
+          "resolution": "720p"
+        },
+        "prompt_ref": "P-0001-2",
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    },
+    {
+      "account_id": "AC-01",
+      "batch_id": "B-1002",
+      "plan_version": 1,
+      "scope_id": "S-1002-01",
+      "sku_id": "VEST-GRAY",
+      "work_id": "W-1002-01-002",
+      "revision": 1,
+      "contract_version": "C1",
+      "event_seq": 387,
+      "event_id": "E-387",
+      "occurred_at": "2026-12-13T09:09:59.205Z",
+      "event_type": "EditReady",
+      "from_role": "media",
+      "to_role": "editing",
+      "payload": {
+        "currency": "CNY",
+        "amount_minor": 0,
+        "duration_ms": 450,
+        "message": "2 段素材已按分镜顺序交给剪辑",
+        "simulated": true,
+        "charged_minor": 0,
+        "shot_plan_version": 1,
+        "segment_count": 2,
+        "segments": [
+          {
+            "segment_no": 1,
+            "duration_ms": 7000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-1"
+          },
+          {
+            "segment_no": 2,
+            "duration_ms": 11000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-2"
+          }
+        ],
+        "story_id": "P-0001",
+        "models_revision": 2,
+        "charges": []
+      }
+    }
+  ],
+  "manifest": {
+    "account_id": "AC-01",
+    "batch_id": "B-1002",
+    "plan_version": 1,
+    "scope_id": "S-1002-01",
+    "sku_id": "VEST-GRAY",
+    "contract_version": "C1",
+    "product": "灰色无袖背心",
+    "variant": "灰色",
+    "simulated": true,
+    "published": false,
+    "currency": "CNY",
+    "charged_minor": 0,
+    "estimate_minor": 591,
+    "story_id": "P-0001",
+    "models_revision": 2,
+    "template_versions": [
+      {
+        "id": "OPEN-1",
+        "kind": "opening",
+        "version": 1,
+        "locks": []
+      },
+      {
+        "id": "SHOW-1",
+        "kind": "display",
+        "version": 1,
+        "locks": []
+      }
+    ],
+    "evidence_ids": [
+      "EX-VEST-GRAY"
+    ],
+    "references": [
+      {
+        "segment_no": 1,
+        "model_id": "ty-fast",
+        "asset_ids": [
+          "EX-VEST-GRAY"
+        ]
+      },
+      {
+        "segment_no": 2,
+        "model_id": "ty-standard",
+        "asset_ids": [
+          "EX-VEST-GRAY"
+        ]
+      }
+    ],
+    "note": "离线模拟交付清单。编号均指向模拟记录，无视频文件，未发布，未扣费。",
+    "items": [
+      {
+        "work_id": "W-1002-01-001",
+        "slot_no": 1,
+        "revision": 2,
+        "cut_asset_id": "MOCK-CUT-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0",
+        "segments": [
+          {
+            "segment_no": 1,
+            "duration_ms": 7000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0-1"
+          },
+          {
+            "segment_no": 2,
+            "duration_ms": 11000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-001-R2-ab24bf25f5acc27fe88952e0-2"
+          }
+        ],
+        "simulated": true,
+        "decision_id": "D-9447a391-3314-4452-b5d3-4618044e63bb"
+      },
+      {
+        "work_id": "W-1002-01-002",
+        "slot_no": 2,
+        "revision": 1,
+        "cut_asset_id": "MOCK-CUT-W-1002-01-002-R1-cb91a61d800e0821ee123282",
+        "segments": [
+          {
+            "segment_no": 1,
+            "duration_ms": 7000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-1"
+          },
+          {
+            "segment_no": 2,
+            "duration_ms": 11000,
+            "audio": "mute",
+            "captions": false,
+            "music": false,
+            "asset_id": "MOCK-RAW-W-1002-01-002-R1-cb91a61d800e0821ee123282-2"
+          }
+        ],
+        "simulated": true,
+        "decision_id": null
+      }
+    ]
+  }
+}

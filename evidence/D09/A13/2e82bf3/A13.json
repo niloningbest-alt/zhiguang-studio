@@ -1,0 +1,194 @@
+{
+  "simulated": true,
+  "charged_minor": 0,
+  "low": {
+    "threshold": 75,
+    "max_rounds": 1,
+    "score": 44,
+    "passed": false,
+    "rounds": [
+      {
+        "round": 1,
+        "score": 44,
+        "criteria": [
+          {
+            "label": "前三秒留人",
+            "score": 35,
+            "weight": 20
+          },
+          {
+            "label": "完播潜力",
+            "score": 45,
+            "weight": 15
+          },
+          {
+            "label": "购买转化",
+            "score": 17,
+            "weight": 15
+          },
+          {
+            "label": "合规",
+            "score": 0,
+            "weight": 15
+          },
+          {
+            "label": "生成可行性",
+            "score": 95,
+            "weight": 15
+          },
+          {
+            "label": "展示衔接",
+            "score": 95,
+            "weight": 10
+          },
+          {
+            "label": "原创性",
+            "score": 35,
+            "weight": 10
+          }
+        ],
+        "issues": [
+          {
+            "code": "UNPROVEN_CLAIM",
+            "segment_no": 1,
+            "quote": "全网第一，保证有效，快买！",
+            "message": "存在绝对化或未经证实的承诺，改成可见外观。",
+            "suggestion": "建议改为「今天选哪件？看看灰色无袖背心。」"
+          }
+        ],
+        "strengths": [
+          "开头与展示按同款衔接。"
+        ],
+        "passed": false,
+        "text": "全网第一，保证有效，快买！"
+      }
+    ],
+    "status": "limit"
+  },
+  "wrong": [
+    {
+      "code": "SKU_MISMATCH",
+      "message": "第 2 段 · REF-5 不属于该款",
+      "suggestion": "换用 VEST-GRAY 已核实的参考图。",
+      "segment_no": 2,
+      "asset_id": "REF-5"
+    },
+    {
+      "code": "ASSET_UNREVIEWED",
+      "message": "第 2 段 · REF-5 尚未通过审核",
+      "suggestion": "请核对来源、外观和款式，审核通过后再使用。",
+      "segment_no": 2,
+      "asset_id": "REF-5"
+    },
+    {
+      "code": "EXTERIOR_MISSING",
+      "message": "第 2 段 · 缺少本款外观证据",
+      "suggestion": "请补充并审核同款实物外观图，生成图不能代替证据。",
+      "segment_no": 2
+    }
+  ],
+  "revised": {
+    "threshold": 75,
+    "max_rounds": 2,
+    "score": 94,
+    "passed": true,
+    "rounds": [
+      {
+        "round": 1,
+        "score": 94,
+        "criteria": [
+          {
+            "label": "前三秒留人",
+            "score": 95,
+            "weight": 20
+          },
+          {
+            "label": "完播潜力",
+            "score": 90,
+            "weight": 15
+          },
+          {
+            "label": "购买转化",
+            "score": 94,
+            "weight": 15
+          },
+          {
+            "label": "合规",
+            "score": 100,
+            "weight": 15
+          },
+          {
+            "label": "生成可行性",
+            "score": 95,
+            "weight": 15
+          },
+          {
+            "label": "展示衔接",
+            "score": 95,
+            "weight": 10
+          },
+          {
+            "label": "原创性",
+            "score": 90,
+            "weight": 10
+          }
+        ],
+        "issues": [],
+        "strengths": [
+          "未命中绝对化承诺，细节能追查到相应证据。",
+          "开头与展示按同款衔接。"
+        ],
+        "passed": true,
+        "text": "今天穿哪一件？就这件灰色无袖背心。"
+      }
+    ],
+    "status": "passed"
+  },
+  "references": [
+    [
+      {
+        "slot": "A1",
+        "asset_id": "EX-VEST-GRAY",
+        "sku_id": "VEST-GRAY",
+        "kind": "product",
+        "label": "灰色无袖背心 · 外观",
+        "source": "演练图册",
+        "approved": true,
+        "generated": false
+      },
+      {
+        "slot": "A2",
+        "asset_id": "REF-4",
+        "sku_id": null,
+        "kind": "person",
+        "label": "测试人物组",
+        "source": "演练授权",
+        "approved": true,
+        "generated": false
+      }
+    ],
+    [
+      {
+        "slot": "B1",
+        "asset_id": "EX-VEST-GRAY",
+        "sku_id": "VEST-GRAY",
+        "kind": "product",
+        "label": "灰色无袖背心 · 外观",
+        "source": "演练图册",
+        "approved": true,
+        "generated": false
+      },
+      {
+        "slot": "B2",
+        "asset_id": "REF-4",
+        "sku_id": null,
+        "kind": "person",
+        "label": "测试人物组",
+        "source": "演练授权",
+        "approved": true,
+        "generated": false
+      }
+    ]
+  ],
+  "after_withdrawal": "ASSET_WITHDRAWN"
+}

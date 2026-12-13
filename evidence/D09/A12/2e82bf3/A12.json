@@ -1,0 +1,42 @@
+{
+  "simulated": true,
+  "charged_minor": 0,
+  "before": [
+    "开头模板已锁定「开头」，本次改写影响该项"
+  ],
+  "after": [
+    "开头模板已锁定「开头」，本次改写影响该项"
+  ],
+  "approval": {
+    "command_id": "a355e2fd-62c3-4090-a3de-724d762e0cb8",
+    "scope": "once",
+    "conflicts": [
+      "开头模板已锁定「开头」，本次改写影响该项"
+    ]
+  },
+  "original_versions": [
+    {
+      "version": 1,
+      "name": "出门前的问答",
+      "text": "人物：夫妻\n场景：窗边自然光\n穿搭：红色长袖上衣\n台词：今天穿哪一件？就这件红色长袖上衣。\n动作：抬起袖口给镜头看\n时长：10 秒\n参考图：图 1",
+      "locks": [],
+      "folder": "示例",
+      "tags": "双人 · 对话"
+    },
+    {
+      "version": 2,
+      "name": "出门前的问答",
+      "text": "人物：夫妻\n场景：窗边自然光\n穿搭：红色长袖上衣\n台词：今天穿哪一件？就这件红色长袖上衣。\n动作：抬起袖口给镜头看\n时长：10 秒\n参考图：图 1",
+      "locks": [
+        "opening"
+      ],
+      "folder": "示例",
+      "tags": "双人 · 对话"
+    }
+  ],
+  "next_conflict": [
+    "开头模板已锁定「开头」，本次改写影响该项"
+  ],
+  "batches_created": 1,
+  "works_before_approval": 0
+}

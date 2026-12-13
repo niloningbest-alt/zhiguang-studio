@@ -1,0 +1,157 @@
+{
+  "simulated": true,
+  "charged_minor": 0,
+  "person_count": 0,
+  "before": [
+    {
+      "segment_no": 1,
+      "kind": "opening",
+      "duration_ms": 10000,
+      "audio": "dialogue",
+      "captions": false,
+      "music": false,
+      "text": "试试灰色无袖背心？",
+      "action": "转向镜头，展示灰色无袖背心的完整外观",
+      "outfit": "穿着灰色无袖背心",
+      "scene": "窗边自然光",
+      "person": true,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "A1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 0,
+      "end_ms": 10000,
+      "camera": "平视中景，跟随视线推近",
+      "prompt": ""
+    },
+    {
+      "segment_no": 2,
+      "kind": "display",
+      "duration_ms": 11000,
+      "audio": "mute",
+      "captions": false,
+      "music": false,
+      "text": "俯拍灰色无袖背心，沿外轮廓平移",
+      "action": "俯拍灰色无袖背心，沿外轮廓平移",
+      "outfit": "",
+      "scene": "窗边自然光",
+      "person": false,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "B1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 10000,
+      "end_ms": 21000,
+      "camera": "固定俯拍，沿商品轮廓横移，末帧定格",
+      "prompt": "天悦 · 标准 · 9:16 · 720p · 11 秒\n灰色无袖背心 · 灰色\n窗边自然光。固定俯拍，沿商品轮廓横移，末帧定格。俯拍灰色无袖背心，沿外轮廓平移。只拍商品，无人出镜。画面「俯拍灰色无袖背心，沿外轮廓平移」。静音，无字幕，无配乐。\n本段参考图 B1=EX-VEST-GRAY"
+    }
+  ],
+  "after": [
+    {
+      "segment_no": 1,
+      "kind": "opening",
+      "duration_ms": 10000,
+      "audio": "mute",
+      "captions": false,
+      "music": false,
+      "text": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+      "action": "从轮廓缓慢推近，停在灰色无袖背心全貌",
+      "outfit": "",
+      "scene": "窗边自然光",
+      "person": false,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "A1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 0,
+      "end_ms": 10000,
+      "camera": "全景缓推至近景",
+      "prompt": "天悦 · 标准 · 9:16 · 720p · 10 秒\n灰色无袖背心 · 灰色\n窗边自然光。全景缓推至近景。从轮廓缓慢推近，停在灰色无袖背心全貌。只拍商品，无人出镜。画面「从轮廓缓慢推近，停在灰色无袖背心全貌」。静音，无字幕，无配乐。\n本段参考图 A1=EX-VEST-GRAY"
+    },
+    {
+      "segment_no": 2,
+      "kind": "display",
+      "duration_ms": 11000,
+      "audio": "mute",
+      "captions": false,
+      "music": false,
+      "text": "俯拍灰色无袖背心，沿外轮廓平移",
+      "action": "俯拍灰色无袖背心，沿外轮廓平移",
+      "outfit": "",
+      "scene": "窗边自然光",
+      "person": false,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "B1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 10000,
+      "end_ms": 21000,
+      "camera": "固定俯拍，沿商品轮廓横移，末帧定格",
+      "prompt": "天悦 · 标准 · 9:16 · 720p · 11 秒\n灰色无袖背心 · 灰色\n窗边自然光。固定俯拍，沿商品轮廓横移，末帧定格。俯拍灰色无袖背心，沿外轮廓平移。只拍商品，无人出镜。画面「俯拍灰色无袖背心，沿外轮廓平移」。静音，无字幕，无配乐。\n本段参考图 B1=EX-VEST-GRAY"
+    }
+  ]
+}

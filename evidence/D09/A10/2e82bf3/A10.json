@@ -1,0 +1,141 @@
+{
+  "simulated": true,
+  "charged_minor": 0,
+  "templates": [
+    {
+      "account_id": "AC-01",
+      "id": "TPL-3",
+      "kind": "opening",
+      "versions": [
+        {
+          "version": 1,
+          "name": "合成 A",
+          "text": "人物：两人\r\n台词：试试红色长袖上衣？\r\n动作：卷袖口\r\n",
+          "locks": [],
+          "folder": "",
+          "tags": ""
+        }
+      ],
+      "favorite": false,
+      "name": "合成 A"
+    },
+    {
+      "account_id": "AC-01",
+      "id": "TPL-4",
+      "kind": "display",
+      "versions": [
+        {
+          "version": 1,
+          "name": "合成 B",
+          "text": "镜头：展示内里和腹部贴片，保持静音。",
+          "locks": [],
+          "folder": "",
+          "tags": ""
+        }
+      ],
+      "favorite": false,
+      "name": "合成 B"
+    }
+  ],
+  "evidence": {
+    "account_id": "AC-01",
+    "asset_id": "EX-VEST-GRAY",
+    "kind": "product",
+    "aspect": "exterior",
+    "sku_id": "VEST-GRAY",
+    "label": "灰色无袖背心 · 外观",
+    "source": "演练图册",
+    "image": 0,
+    "approved": true,
+    "status": "approved",
+    "generated": false,
+    "data_url": ""
+  },
+  "changes": [
+    "开头按灰色无袖背心调整穿搭和动作",
+    "开头已按本款核对并重写原文",
+    "展示改拍可核实的外观，省略未证实的细节",
+    "展示已按本款核对并重写原文",
+    "按款号 VEST-GRAY 分段绑定参考图"
+  ],
+  "segments": [
+    {
+      "segment_no": 1,
+      "kind": "opening",
+      "duration_ms": 10000,
+      "audio": "dialogue",
+      "captions": false,
+      "music": false,
+      "text": "试试灰色无袖背心？",
+      "action": "转向镜头，展示灰色无袖背心的完整外观",
+      "outfit": "穿着灰色无袖背心",
+      "scene": "窗边自然光",
+      "person": true,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "A1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 0,
+      "end_ms": 10000,
+      "camera": "平视中景，跟随视线推近",
+      "prompt": ""
+    },
+    {
+      "segment_no": 2,
+      "kind": "display",
+      "duration_ms": 11000,
+      "audio": "mute",
+      "captions": false,
+      "music": false,
+      "text": "俯拍灰色无袖背心，沿外轮廓平移",
+      "action": "俯拍灰色无袖背心，沿外轮廓平移",
+      "outfit": "",
+      "scene": "窗边自然光",
+      "person": false,
+      "asset_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "evidence_ids": [
+        "EX-VEST-GRAY"
+      ],
+      "selling_points": [],
+      "references": [
+        {
+          "slot": "B1",
+          "asset_id": "EX-VEST-GRAY",
+          "sku_id": "VEST-GRAY",
+          "kind": "product",
+          "label": "灰色无袖背心 · 外观",
+          "source": "演练图册",
+          "approved": true,
+          "generated": false
+        }
+      ],
+      "model_id": "ty-standard",
+      "start_ms": 10000,
+      "end_ms": 21000,
+      "camera": "固定俯拍，沿商品轮廓横移，末帧定格",
+      "prompt": "天悦 · 标准 · 9:16 · 720p · 11 秒\n灰色无袖背心 · 灰色\n窗边自然光。固定俯拍，沿商品轮廓横移，末帧定格。俯拍灰色无袖背心，沿外轮廓平移。只拍商品，无人出镜。画面「俯拍灰色无袖背心，沿外轮廓平移」。静音，无字幕，无配乐。\n本段参考图 B1=EX-VEST-GRAY"
+    }
+  ],
+  "gaps": [
+    "开头缺少人物图，请添加并审核人物参考图或改用无人展示",
+    "展示的内里、贴片缺少同款证据，可补实物图并关联卖点"
+  ]
+}
