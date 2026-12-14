@@ -2,6 +2,14 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-017 · 二版返工修复 · 已推送，未合并
+
+2026-12-13 北京时间 · 集成负责人 · ZG-03-F02。核实主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 和原分支 [ee4d013](https://github.com/niloningbest-alt/zhiguang-studio/commit/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5)，接手时没有开放合并请求。沿用 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review)，先补[复现用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/3dfd4f20c6a90626f9bf980ce17c3b2d479211f1)，再验证[运行代码 5e6df21](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e6df21d6a1a440734b23d9f23e9b06254a57bb7)。本次在 G3 范围内结束，未开始 D14。
+
+- 退回后目录调价，制作中心可以在建单前核价。只计算对应视频段和剪辑。批准前不预留，再调价或额度不足时整单不派发。
+- 中断后先核对原编号。确认属于同一笔纯本机演练，且原件和处理参数匹配时，才可确认恢复重新构图。缺少证据的旧单或外部任务继续保留预留。无自动补发，实扣为零。
+- [最终测试候选 ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516) 只补充慢速环境下的进度查询，程序不变。Windows 随包环境 91 项通过，原 83 项保留。合成文件、本机浏览器、未覆盖的手机真机及平台分别见[二版返工验证](../integration/G3-REWORK.md)。[本次差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5...fix/g3-recovery-review) · [交付记录](receipts/D13/交付记录.md)。下一步按授权复核本分支，保留旧版和配对数据。
+
 ## ZG-DEV-016 · D10–D13 复查修复 · 仅在独立分支
 
 2026-12-13 · 负责人为集成负责人，修复单 ZG-03-F01。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持 ZG-DEV-015。在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 推送了七项修复和回归。采用 [b60a03e](https://github.com/niloningbest-alt/zhiguang-studio/commit/b60a03ede6965e7309f42db2278485916a47d622) 验证程序，后续记录不改变运行代码。**未合入 main，未开始 D14。**

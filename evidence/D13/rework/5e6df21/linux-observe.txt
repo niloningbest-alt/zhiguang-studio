@@ -1,0 +1,52 @@
+price · 5e6df21 · 单独观察，未计入正式测试
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+DIAGNOSTIC_BEGIN
+OBS 105 {"v":1,"status":"rendering","hold":94,"sim":44}
+OBS 2295 {"v":1,"status":"cutting","hold":4,"sim":134}
+OBS 34824 {"v":1,"status":"cutting","hold":4,"sim":134}
+OBS 53244 {"v":1,"status":"review","hold":0,"sim":138}
+OBS 65 {"v":2,"status":"rendering","hold":124,"sim":138}
+OBS 35480 {"v":2,"status":"rendering","hold":124,"sim":138}
+OBS 63353 {"v":2,"status":"cutting","hold":4,"sim":258}
+OBS 70114 {"v":2,"status":"cutting","hold":4,"sim":258}
+OBS 105210 {"v":2,"status":"cutting","hold":4,"sim":258}
+OBS 123463 {"v":2,"status":"review","hold":0,"sim":262}
+✔ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (187210.401989ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189145.85438
+DIAGNOSTIC_EXIT=0
+
+recover · 5e6df21 · 单独观察，未计入正式测试
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+DIAGNOSTIC_BEGIN
+OBS 95 {"v":1,"status":"rendering","hold":94,"sim":44}
+OBS 2231 {"v":1,"status":"cutting","hold":4,"sim":134}
+OBS 34461 {"v":1,"status":"cutting","hold":4,"sim":134}
+OBS 55393 {"v":1,"status":"review","hold":0,"sim":138}
+OBS 174 {"v":2,"status":"checking","hold":94,"sim":138}
+OBS 40602 {"v":2,"status":"checking","hold":94,"sim":138}
+OBS 81337 {"v":2,"status":"checking","hold":94,"sim":138}
+OBS 130140 {"v":2,"status":"checking","hold":94,"sim":138}
+OBS 147828 {"v":2,"status":"unknown","hold":94,"sim":138,"code":"RECONCILE"}
+✖ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (216168.385204ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218599.932312
+DIAGNOSTIC_EXIT=1

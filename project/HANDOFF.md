@@ -212,3 +212,9 @@ dev-d10 [28c1945](https://github.com/niloningbest-alt/zhiguang-studio/commit/28c
 2026-12-13，集成负责人独立接手 ZG-03-F01。核对的主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 与 ZG-DEV-015 一致。保留旧分支、交付和本机数据。新成果仅在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review)，代码和回归脚本见 [b60a03e](https://github.com/niloningbest-alt/zhiguang-studio/commit/b60a03ede6965e7309f42db2278485916a47d622)。文档和证据另存后续提交。[本轮差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/5e8622523cab403acacbca9df8917d032d350820...fix/g3-recovery-review) · [完整复测](../integration/G3-REPAIR.md) · [兼容说明](../contracts/G3.md)
 
 重启不触发生成。待核对时，先从制作中心按原任务核对。查不到的预留继续保留，禁止人工补发或删账。有效调价只对未完成项重新核价、审批，允许撤销未派发项。试用版与旧版请分目录，停止运行后整套备份，需要回退就恢复配对目录。下次先核对分支是否已有后续成果与开放请求，再按新授权处理。未获合并、真实调用、发布或 D14 的本次授权。
+
+## ZG-DEV-017 · 二版返工的报价与原单恢复
+
+2026-12-13 · ZG-03-F02，集成负责人。接手 [ee4d013](https://github.com/niloningbest-alt/zhiguang-studio/commit/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5)，原修复分支已有 ZG-DEV-016。保留原记录，在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 先提交[复现用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/3dfd4f20c6a90626f9bf980ce17c3b2d479211f1)，再提交[候选程序及浏览器测试](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e6df21d6a1a440734b23d9f23e9b06254a57bb7)。[最终复测候选 ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516) 仅调整新增测试等待成片时的查询间隔。本次维护覆盖 G3 的现有返工链及直接依赖。没有移交其他负责人，没有合并主线，也没有开展 D14。
+
+退回后新报价可在本版建单前提出。用户批准才预留。中断时先按原号核对，只有验证为原本机重新构图任务才能确认恢复。无法核对的外部或旧任务保持未决，勿盲目补发、删账或把上版文件当作新结果。代码与资料请按版本配对保留。旧目录及真实数据未改动。下次接手请复查主线、修复分支、在途任务与授权边界。[复测及回退](../integration/G3-REWORK.md) · [接口](../contracts/G3.md) · [本次程序差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5...5e6df21d6a1a440734b23d9f23e9b06254a57bb7)

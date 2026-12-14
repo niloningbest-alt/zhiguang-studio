@@ -1,0 +1,20 @@
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+V2_BEGIN
+✖ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (312732.252212ms)
+✖ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (10436.834497ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326858.720491
+  Error: 等待本机任务超时
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: read ECONNRESET
+      code: 'ECONNRESET',
+V2_EXIT=1

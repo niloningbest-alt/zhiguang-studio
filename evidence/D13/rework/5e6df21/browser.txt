@@ -1,0 +1,61 @@
+ece6e48 · Windows x64 · Node 26.13.1 · FFmpeg 9.1 · Chrome 158.0.8127.108
+
+node integration/rework-browser.mjs
+V2 390-pair-1-price
+V2 390-pair-2-price
+V2 390-single-1-price
+V2 390-pair-1-recover
+V2 390-single-1-recover
+V2 1440-pair-1-price
+V2 1440-pair-2-price
+V2 1440-single-1-price
+V2 1440-pair-1-recover
+V2 1440-single-1-recover
+V2 OK 10 cases 20 downloads
+
+node integration/g3-browser.mjs
+G3 pair-390-V1
+G3 pair-390-V2
+G3 single-390-V1
+G3 silent-390-V1
+G3 pair-1440-V1
+G3 pair-1440-V2
+G3 single-1440-V1
+G3 silent-1440-V1
+G3 OK 8 MP4
+
+node integration/repair-browser.mjs
+OK 390 recover
+OK 390 price
+OK 390 base
+OK 1440 recover
+OK 1440 price
+OK 1440 base
+
+node integration/g2-browser.mjs
+24 个页面宽度组合无横向溢出
+7 + 11 秒，两种模型，退回第二段、重审、补 1 条、导出 2 条、刷新、协作记录、两种汇总均为 804 分，实扣 0
+角色独立配置、模拟刷新下架、时长冲突、旧任务快照
+TXT 导入、锁定暂停、单次例外、低分剧本上限、手选异款图被拒
+本机图片缩略、审核后双段复用、创意扩写、单段 8 秒审片
+G2 SQLite OK
+
+node integration/browser.mjs
+布局 320 通过
+布局 390 通过
+布局 768 通过
+布局 1024 通过
+布局 1280 通过
+布局 1440 通过
+初始 24/4/3/9
+通过未领 25/4/2/9
+已领两条 25/6/2/7
+九条已领 25/13/2/0
+电脑刷新 25/13/2/0
+手机宽度刷新 25/13/2/0
+界面完成退回到导出、刷新恢复 1440
+界面完成退回到导出、刷新恢复 390
+浏览器联调通过
+
+node integration/portable-check.mjs
+独立预览通过，返工、确认、领取、交付 10 条、刷新恢复、无 HTTP 请求

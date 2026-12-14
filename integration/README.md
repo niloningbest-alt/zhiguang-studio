@@ -1,6 +1,6 @@
 # G3 本机演练与复测
 
-[独立分支修复复测与回退](G3-REPAIR.md) · [原版试用步骤与证据](G3-REPORT.md) · [交接](../project/HANDOFF.md) · [C1](../contracts/G3.md)
+[二版返工复测与回退](G3-REWORK.md) · [前七项修复复测](G3-REPAIR.md) · [原版试用步骤与证据](G3-REPORT.md) · [交接](../project/HANDOFF.md) · [C1](../contracts/G3.md)
 
 ### Windows 使用
 

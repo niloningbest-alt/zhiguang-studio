@@ -1,0 +1,46 @@
+{
+  "candidate": "5e6df21d6a1a440734b23d9f23e9b06254a57bb7",
+  "width": 390,
+  "action": "recover",
+  "movies": [
+    {
+      "file": "Zhiguang-5e6df21-V2-21s.mp4",
+      "sha256": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+      "bytes": 10732782,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "avg_frame_rate": "25/1",
+          "duration": "21.000000",
+          "nb_read_frames": "525"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "avg_frame_rate": "0/0",
+          "duration": "21.000000",
+          "nb_read_frames": "985"
+        }
+      ],
+      "opening_pcm_peak": 14441,
+      "display_pcm_peak": 0
+    },
+    {
+      "file": "Zhiguang-5e6df21-V2-11s.mp4",
+      "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+      "bytes": 5570625,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "avg_frame_rate": "25/1",
+          "duration": "11.000000",
+          "nb_read_frames": "275"
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 
 ## 试用 G3 本机工作台
 
-**本分支提供 [ZG-DEV-016 修复候选版](integration/G3-REPAIR.md)**，主线仍为 ZG-DEV-015。请将试用包解压到新目录，关闭其他版本的服务窗口后再启动。请勿覆盖旧目录。
+**本分支最新为 [ZG-DEV-017 二版返工修复](integration/G3-REWORK.md)**，承接 [ZG-DEV-016](integration/G3-REPAIR.md)，主线仍为 ZG-DEV-015。请将试用包解压到新目录，关闭其他版本的服务窗口后再启动。请勿覆盖旧目录。
 
 **D00–D13 已合入 main，第三轮本机文件联调通过。** [样片、截图与测试报告](integration/G3-REPORT.md) · [启动、复测和回退](integration/README.md) · [交接记录](project/HANDOFF.md)
 

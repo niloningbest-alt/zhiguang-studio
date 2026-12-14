@@ -1,0 +1,53 @@
+ee4d013 · Windows x64 · Node 26.13.1 · FFmpeg 9.1 · node --test
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43424.151
+
+3dfd4f2 · 同一运行程序，加入复现测试 · node --test integration/rework.test.mjs
+✖ 二版核价 · pair 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (5672.2177ms)
+✖ 二版核价 · pair 在 12100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (2896.1108ms)
+✖ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (1727.3498ms)
+✖ 二版恢复 · pair 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (4664.0014ms)
+✖ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (2973.7408ms)
+✖ 二版恢复 · 缺原件、原件变化、处理信息或身份不匹配均不执行，恢复原文件后方可授权 (2944.9753ms)
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (38900.4588ms)
+✖ 二版恢复 · 点本机恢复时先重查原结果，迟到结果优先，不启动其他生成器 (5946.9567ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65831.7585
+
+  AssertionError [ERR_ASSERTION]: Requote JOB_STATE · 未派发的返工应能先报价
+  AssertionError [ERR_ASSERTION]: Requote JOB_STATE · 未派发的返工应能先报价
+  AssertionError [ERR_ASSERTION]: Requote JOB_STATE · 未派发的返工应能先报价
+  AssertionError [ERR_ASSERTION]: 核对两次后仍预留 94 分，必须提供可验证的本机恢复入口
+  AssertionError [ERR_ASSERTION]: 核对两次后仍预留 94 分，必须提供可验证的本机恢复入口
+
+5e6df21 · Windows Node 26.13.1 / FFmpeg 9.1
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130901.7479
+
+5e6df21 · Windows Node 24.22.3 / FFmpeg 7.1.1
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168911.4008
