@@ -273,11 +273,22 @@ function checkOriginal(state,b,s,r,j){
     !r.raw.some(a=>a.segment_no===j.segment_no),'EVIDENCE_MISMATCH','已登记或分段配置不符')
   const prior=s.local.runs.find(x=>x.revision===j.revision-1)
   const previous=prior?.raw.find(a=>a.segment_no===j.segment_no)
+  const excludedDigests=new Set()
   if(j.revision>1){
-    guard(prior?.status==='returned'&&previous?.sha256&&affected(s)===j.segment_no,'EVIDENCE_MISMATCH','缺少上版对应原片')
-    sameBinding(previous,{...ctx,revision:j.revision-1})
+    guard(prior?.status==='returned'&&previous?.sha256&&prior.cut?.sha256&&affected(s)===j.segment_no,
+      'EVIDENCE_MISMATCH','缺少上版原片或成片核对记录')
+    const priorCtx={...ctx,revision:j.revision-1}
+    sameBinding(previous,priorCtx)
+    sameBinding(prior.cut,priorCtx)
+    excludedDigests.add(previous.sha256)
+    // A returned single-shot cut can have the same duration as the expected raw.
+    // Compare actual file digests, including older cuts of this work, irrespective of filename.
+    for(const past of s.local.runs){
+      if(past.work_id===j.work_id&&past.revision<j.revision&&past.status==='returned'&&past.cut?.sha256)
+        excludedDigests.add(past.cut.sha256)
+    }
   }
-  return {job:j,ctx,shot,kit:s.story.kit,checking:true,previous_sha256:previous?.sha256}
+  return {job:j,ctx,shot,kit:s.story.kit,checking:true,excludedDigests}
 }
 function next(state,b,s,dir,kitDir){
   const r=current(s),l=state.budget,plan=s.story.plan
@@ -422,7 +433,7 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
         }
       }
       t.reason='MISMATCH'
-      guard((!j.local_sha256||raw.sha256===j.local_sha256)&&raw.sha256!==t.previous_sha256&&
+      guard((!j.local_sha256||raw.sha256===j.local_sha256)&&!t.excludedDigests?.has(raw.sha256)&&
         (j.local_processing?.kind!=='reframe'||raw.sha256!==j.local_processing.source_sha256),
         'ASSET_INVALID','不可用上版或未处理的原件替代返工结果')
       transaction(id,(state,b,s)=>{
@@ -430,7 +441,7 @@ export function worker(store,{dir,kitDir,render,editor=cut,lookup}){
         const checked=checkOriginal(state,b,s,current(s),job)
         guard(job.task_id===j.task_id&&['unknown','submitted'].includes(job.status)&&
           isDeepStrictEqual(job.local_processing,j.local_processing)&&job.local_sha256===j.local_sha256&&
-          checked.previous_sha256!==raw.sha256,'JOB_STATE','回执状态或处理身份已变更')
+          !checked.excludedDigests.has(raw.sha256),'JOB_STATE','回执状态或处理身份已变更')
         if(local)q.confirmLocalResult(state.budget,j.request_id,{task_id:j.task_id,sha256:raw.sha256,confirmation_id:confirmationId})
         else q.reconcile(state.budget,j.request_id,{source:'platform',task_id:j.task_id})
         accept(state,b,s,t,raw)
