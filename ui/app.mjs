@@ -478,6 +478,16 @@ async function submit(operation,extra={},scope=selected,file) {
     if(!res.ok || result.status!=='accepted') {
       popup.close()
       await sync(true)
+      if(['RETURNED_MEDIA','KIT_EXHAUSTED','MEDIA_CHANGED'].includes(result.code)){
+        const panel=document.querySelector('.local-box')
+        if(panel&&selected?.scope_id===c.scope_id){
+          const alert=document.createElement('p')
+          alert.setAttribute('role','alert')
+          alert.textContent=result.message
+          panel.querySelector('[role=alert]')?.remove()
+          panel.prepend(alert)
+        }
+      }
       flash(result.message+' · '+(result.hint||'请核对最新进度'))
       return
     }

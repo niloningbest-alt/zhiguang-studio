@@ -61,7 +61,7 @@ export async function nativeMedia(dbPath,engine,options={}){
   const temp=dbPath===':memory:'
   const dir=temp?await mkdtemp(join(tmpdir(),'zg-media-')):join(dirname(dbPath),'media')
   const kitDir=options.kitDir??fileURLToPath(new URL('../fixtures/kit/',import.meta.url))
-  const bound={...engine,apply:(state,c,t)=>applyLocal(dir,state,c,t)}
+  const bound={...engine,apply:(state,c,t)=>applyLocal(dir,state,c,t,options.render?null:kitDir)}
   let bg
   return {engine:bound,
     start(store){bg=worker(store,{dir,kitDir,render:options.render,editor:options.editor,lookup:options.lookup})},

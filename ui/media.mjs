@@ -45,6 +45,8 @@ export function localPanel(j,state){
   const canCancel=pending.length&&(r?.status==='error'||r?.status==='queued'&&j.paused)
   const stopped=['error','cancelled'].includes(r?.status)
   const beforeRun=kit&&redo&&!r&&w.status==='run'&&j.local?.runs.at(-1)?.status==='returned'
+  const returns=beforeRun?j.decisions.filter(d=>d.work_id===w.work_id&&d.decision==='return'&&d.analysis?.segment_no===redo).length:0
+  const needsSource=returns>=(j.story.kit==='pair'&&redo===2?2:3)
   const stale=(beforeRun||proposal)&&changed(state.studio.models,j.story.plan,proposal?.quote??quote)
   const needsQuote=stale||r?.status==='cancelled'||proposal||['PRICE_CHANGED','MODEL_UNAVAILABLE'].includes(r?.error?.code)
   const photos=new Set(state.studio.library.assets.filter(a=>a.original&&a.approved).map(a=>a.asset_id))
@@ -59,6 +61,8 @@ export function localPanel(j,state){
       return `<div class="raw-row"><b>0${s.segment_no}　${s.audio==='mute'?'静音':'对白'} · ${s.duration_ms/1000} 秒</b><span>${use?'复用已核验片段':a?'原片已入库':active?'等待回收':kit?'合成测试源':'待导入'}</span>
       ${!kit&&!active&&r?.status!=='unknown'&&!use&&!missing.length&&!j.paused&&w.status==='run'?`<label>确认有权使用并${a?'替换':'导入'}本段 <input data-raw="${s.segment_no}" type="file" accept="video/mp4"></label>`:''}</div>`
     }).join('')}
+    ${needsSource?`<p class="amber">第 ${redo} 段的内置镜头已用完。请先补充新素材，或回创作台改用自选原片。没有新素材不会预留费用。</p>`:''}
+    ${!kit&&redo&&!r?'<p>请上传问题段的新原片。此段已退回的原片和本作品已退回的成片不能重复使用。</p>':''}
     ${r?.error?`<p role="alert">${esc(r.error.code)} · ${esc(r.error.message)}</p>`:''}
     ${r?.status==='unknown'?`<p class="pending-order">待核对 · ${unknown?.segment_no?'第 '+unknown.segment_no+' 段':'本机剪辑'} · 本项 ${amount(unknown?.amount_minor??j.local.totals.reserved_minor)}<br>任务 ${esc(unknown?.task_id||'尚无编号')}<br>请求 ${esc(unknown?.request_id||'待核对')}</p>
       ${j.paused?'点「核对原任务并恢复」查询结果。':`<div class="actions">
