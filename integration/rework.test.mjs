@@ -208,12 +208,52 @@ test('二版恢复 · 无本机证明的旧任务继续预留，迟到的原结�
   assert.equal((await copy.order('ResumeLocal',ids(j))).status,'rejected')
   file=join(h.dir,mediaName(run(start).raw[0]))
   await pending(copy)
+  file=join(h.dir,mediaName(run(start).cut))
+  await pending(copy)
   const original=await h.until(s=>s.works[0].status==='wait')
   file=join(h.dir,mediaName(run(original).raw[0]))
   assert.equal((await copy.order('Reconcile')).status,'accepted')
   const done=await verifyReview(copy,start,1,94)
   assert.equal(run(done).raw[0].sha256,run(original).raw[0].sha256)
   assert.deepEqual(ids(video(done)),ids(j))
+})
+test('二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达',async t=>{
+  const {base,h,start,restore,initial}=await interrupted(t,'single')
+  const j=video(initial),old=run(start).cut
+  assert.equal(old.duration_ms,11000)
+  assert.notEqual(old.sha256,run(start).raw[0].sha256)
+  let proof
+  const copy=await base.fork({lookup:async()=>proof})
+  await restore(copy)
+  assert.equal((await pending(copy,'Resume')).can_resume_local,true)
+  // A single-shot cut also passes duration and codec checks, even under a new filename.
+  const file=join(copy.root,'late.mp4')
+  await copyFile(join(h.dir,mediaName(old)),file)
+  proof={...ids(j),file,sha256:old.sha256,bytes:old.bytes}
+  const c=await intention(copy,'ResumeLocal',ids(j))
+  const ack=await copy.send(c)
+  assert.equal(ack.status,'accepted')
+  const blocked=await copy.until(s=>['unknown','review'].includes(s.local.runs.at(-1).status),{waitForMedia:true})
+  const observed={status:run(blocked).status,raw:run(blocked).raw.length,hold:blocked.balance.reserved_minor,
+    cost:blocked.balance.simulated_minor,paid:blocked.balance.paid_minor,
+    receipts:jobs(blocked).filter(x=>x.receipt_id).length,
+    reviews:blocked.events.filter(e=>e.work_id===j.work_id&&e.revision===2&&e.event_type==='ReviewRequested').length}
+  assert.deepEqual(observed,{status:'unknown',raw:0,hold:94,cost:138,paid:0,receipts:0,reviews:0})
+  assert.equal(video(blocked).status,'unknown')
+  assert.equal(await digest(file),old.sha256)
+  assert.deepEqual(await copy.send(c),ack)
+  await copy.restart()
+  await pending(copy)
+  const original=await h.until(s=>s.works[0].status==='wait',{waitForMedia:true})
+  const valid=run(original).raw[0]
+  proof={...ids(j),file:join(h.dir,mediaName(valid)),sha256:valid.sha256,bytes:valid.bytes}
+  assert.equal((await copy.order('Reconcile')).status,'accepted')
+  const done=await verifyReview(copy,start,1,94)
+  assert.equal(run(done).raw[0].sha256,valid.sha256)
+  assert.notEqual(valid.sha256,old.sha256)
+  assert.deepEqual(ids(video(done)),ids(j))
+  await evidence('v2-returned-cut',{blocked:observed,old_cut_sha256:old.sha256,accepted_sha256:valid.sha256,
+    before:ids(j),after:ids(video(done)),settled:done.balance.simulated_minor,remaining:done.balance.reserved_minor})
 })
 test('二版恢复 · 点本机恢复时先重查原结果，迟到结果优先，不启动其他生成器',async t=>{
   const {base,h,start,restore,initial}=await interrupted(t,'single')
