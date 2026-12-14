@@ -1,0 +1,138 @@
+{
+  "commit": "3e99d19d0bfb247178f42689cab329760cb52d39",
+  "tree": "84972418362919358a35850ecb97d56a87228c3d",
+  "environment": "Windows Chrome, synthetic 11s MP4, local lookup stub only. No external traffic or charges.",
+  "chrome": "158.0.8127.108",
+  "cases": [
+    {
+      "width": 390,
+      "kit": "single",
+      "segment": 1,
+      "action": "late-cut",
+      "blocked": {
+        "status": "unknown",
+        "raw": 0,
+        "hold": 94,
+        "simulated": 138,
+        "paid": 0,
+        "receipts": 0
+      },
+      "alert": "RECONCILE · 第 1 段已保留预留，不会自动重发。返回的任务、文件或版本不符。请取回原任务对应的有效结果后再核对。",
+      "attempts": [
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518"
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": "3d8054eac5c54d958d6d70bff297d9c2057bca283498471ef69a61e55df56ef2"
+        }
+      ],
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 232,
+      "by_role": 232,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "platform",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "single",
+      "segment": 1,
+      "action": "late-cut",
+      "blocked": {
+        "status": "unknown",
+        "raw": 0,
+        "hold": 94,
+        "simulated": 138,
+        "paid": 0,
+        "receipts": 0
+      },
+      "alert": "RECONCILE · 第 1 段已保留预留，不会自动重发。返回的任务、文件或版本不符。请取回原任务对应的有效结果后再核对。",
+      "attempts": [
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": null
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518"
+        },
+        {
+          "request_id": "W-1002-01-001-V2-video-1",
+          "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+          "sha256": "3d8054eac5c54d958d6d70bff297d9c2057bca283498471ef69a61e55df56ef2"
+        }
+      ],
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 232,
+      "by_role": 232,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "platform",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    }
+  ]
+}

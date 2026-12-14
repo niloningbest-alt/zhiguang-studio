@@ -2,6 +2,14 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-018 · G3 返工回执复核 · 修复分支已交付
+
+2026-12-14 北京时间 · ZG-03-F03 · 集成负责人。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持不动。[fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 从 [ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516) 接手，先补[回归断言](https://github.com/niloningbest-alt/zhiguang-studio/commit/a19ac4da3736e92d66eec4b096f3945cda614d2f)，程序候选 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)。归档上次交接后，在 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747) 统一两处测试等待视频的方式，并在这个候选上重新运行全套及三组浏览器验证。后续只有交接与测试证据。**未合并，D14 未开始。**
+
+- 退回后调价和确认恢复本机任务的入口在接手版已有，按原有审批规则复核通过。补上 11 秒旧成片误收的校验。无效结果不登记、不剪辑、不结算，保留原预留。有效回执到达后才按原请求继续。
+- Windows 本机返工专项 9/9。Node 26.13.1 搭配 FFmpeg 9.1、Node 24.22.3 搭配 FFmpeg 7.1.1 分别通过全套 92/92。390 和 1440 像素的返工、恢复、账本和下载见[验收详情](../integration/G3-RECOVERY.md)。Linux 仿真只跑两条专项。首轮单核未完成首版剪辑，四核还暴露一处测试轮询超时。四核最终候选两条均通过。真实平台、真实扣费与手机真机未测。旧包不含本次改动。
+- 本次还整理了上一窗口留下的 ZG-DEV-017 草稿和分环境记录。旧版 83、91 项结果分开保留。接手时没有开放的合并请求。下一步由集成负责人按授权处理分支，继续保留主线、旧版本和配对数据。
+
 ## ZG-DEV-017 · 二版返工修复 · 已推送，未合并
 
 2026-12-13 北京时间 · 集成负责人 · ZG-03-F02。核实主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 和原分支 [ee4d013](https://github.com/niloningbest-alt/zhiguang-studio/commit/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5)，接手时没有开放合并请求。沿用 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review)，先补[复现用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/3dfd4f20c6a90626f9bf980ce17c3b2d479211f1)，再验证[运行代码 5e6df21](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e6df21d6a1a440734b23d9f23e9b06254a57bb7)。本次在 G3 范围内结束，未开始 D14。

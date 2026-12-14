@@ -1,0 +1,33 @@
+3e99d19d0bfb247178f42689cab329760cb52d39 · 本机 Chrome · 390 × 844 和 1440 × 1000
+
+03-rework · node integration/rework-browser.mjs
+V2 390-pair-1-price
+V2 390-pair-2-price
+V2 390-single-1-price
+V2 390-pair-1-recover
+V2 390-single-1-recover
+V2 1440-pair-1-price
+V2 1440-pair-2-price
+V2 1440-single-1-price
+V2 1440-pair-1-recover
+V2 1440-single-1-recover
+V2 OK 10 cases 20 downloads
+
+04-g3 · node integration/g3-browser.mjs
+G3 pair-390-V1
+G3 pair-390-V2
+G3 single-390-V1
+G3 silent-390-V1
+G3 pair-1440-V1
+G3 pair-1440-V2
+G3 single-1440-V1
+G3 silent-1440-V1
+G3 OK 8 MP4
+
+05-repair · node integration/repair-browser.mjs
+OK 390 recover
+OK 390 price
+OK 390 base
+OK 1440 recover
+OK 1440 price
+OK 1440 base

@@ -30,6 +30,10 @@ Windows x64 · 2026-12-13 · 离线工作台的第二种包装方式
 
 Windows 离线回归使用 `node integration/quick-check.mjs 工具目录 FFmpeg压缩包`，工具目录提供表中的三份合格程序。脚本在独立临时目录给外层启动器设置 ZG_TOOLS_OFFLINE=1，禁用下载，模拟坏缓存及中断后残留的半份程序。正式试用无需设置此项。详见[同版记录](../G3-REPAIR.md)。
 
+## 当前分支 · ZG-DEV-018
+
+本轮仅更新分支源码。下列历史包不含旧成片拒收修复。验证当前版本请按[独立复测步骤](../G3-RECOVERY.md)使用本次程序与配套测试素材。
+
 ## 二版返工 · ZG-DEV-017
 
 使用本分支的 [发行白名单](../package.ps1)，保留新增的 core/local-video.mjs。试用包 Zhiguang-Studio-G3-Rework-5e6df21.zip 使用原轻量包的合成动画、测试参考图、工具版本和指纹。解压到全新目录，先关闭旧服务，双击最外层 Start.cmd。不要覆盖或迁移旧数据库。[二版操作和同版验证](../G3-REWORK.md)。

@@ -4,15 +4,15 @@ v24.22.3
 ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
 ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
 V2_BEGIN
-[32m✔ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 [90m(216391.185421ms)[39m[39m
-[32m✔ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 [90m(232792.017022ms)[39m[39m
-[34mℹ tests 2[39m
-[34mℹ suites 0[39m
-[34mℹ pass 2[39m
-[34mℹ fail 0[39m
-[34mℹ cancelled 0[39m
-[34mℹ skipped 0[39m
-[34mℹ todo 0[39m
-[34mℹ duration_ms 451283.353063[39m
+✔ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (216391.185421ms)
+✔ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (232792.017022ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 451283.353063
 V2_EXIT=0
 [  485.305290] reboot: Restarting system

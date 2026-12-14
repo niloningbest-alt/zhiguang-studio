@@ -1,5 +1,7 @@
 # 织光 Studio · 二版返工复测与回退
 
+此页保留历史结果，当前版本见 [ZG-DEV-018 返工回执验证](G3-RECOVERY.md)。
+
 **ZG-DEV-017 · ZG-03-F02 · 2026-12-13 · 集成负责人**。只在 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 处理两项 G3 返工问题。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持不动，未合并，未开展 D14。接手时修复分支 [ee4d013](https://github.com/niloningbest-alt/zhiguang-studio/commit/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5) 已含 [ZG-DEV-016](G3-REPAIR.md)，无开放合并请求，工作区干净。先提交[八项复现用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/3dfd4f20c6a90626f9bf980ce17c3b2d479211f1)，再提交[修复及浏览器用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e6df21d6a1a440734b23d9f23e9b06254a57bb7)。运行程序为 `5e6df21`。随后 [ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516) 只调整返工测试等待成片时的轮询。以下保留两次历史记录，启动包仍对应 5e6df21。
 
 [相对上次交接的程序差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5...5e6df21d6a1a440734b23d9f23e9b06254a57bb7) · [交接](../project/HANDOFF.md) · [C1 兼容说明](../contracts/G3.md) · [完整证据目录](../evidence/D13/rework/5e6df21/)

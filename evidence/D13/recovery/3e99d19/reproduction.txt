@@ -1,0 +1,89 @@
+接手 ece6e484e075528c85d8ae33a7c308e835f75516 · Windows Node 26.13.1 · FFmpeg 9.1
+✔ 二版核价 · pair 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (10133.145ms)
+✔ 二版核价 · pair 在 12100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (6215.5292ms)
+✔ 二版核价 · single 在 2100ms 退回后才涨价，未建单也可审批，预算和重放受保护 (5392.3667ms)
+✔ 二版恢复 · pair 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (11028.0097ms)
+✔ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (10904.4701ms)
+✔ 二版恢复 · 缺原件、原件变化、处理信息或身份不匹配均不执行，恢复原文件后方可授权 (9065.525ms)
+✔ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (10171.8775ms)
+✔ 二版恢复 · 点本机恢复时先重查原结果，迟到结果优先，不启动其他生成器 (7125.7717ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70165.7867
+
+仅加断言 a19ac4da3736e92d66eec4b096f3945cda614d2f · node --test --test-name-pattern="退回成片|无本机证明" integration/rework.test.mjs
+本机路径和调用栈已删去，以下为失败原文。
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (8680.009ms)
+✖ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (5545.7741ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14341.9167
+
+✖ failing tests:
+
+test at integration\rework.test.mjs:200:1
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (8680.009ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'review'
+  - 'unknown'
+
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'review',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at integration\rework.test.mjs:220:1
+✖ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (5545.7741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   cost: 232,
+  +   hold: 0,
+  -   cost: 138,
+  -   hold: 94,
+      paid: 0,
+  +   raw: 1,
+  +   receipts: 2,
+  +   reviews: 1,
+  +   status: 'review'
+  -   raw: 0,
+  -   receipts: 0,
+  -   reviews: 0,
+  -   status: 'unknown'
+    }
+
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'review', raw: 1, hold: 0, cost: 232, paid: 0, receipts: 2, reviews: 1 },
+    expected: { status: 'unknown', raw: 0, hold: 94, cost: 138, paid: 0, receipts: 0, reviews: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+已修复 3e99d19d0bfb247178f42689cab329760cb52d39 · 相同两项重新运行
+✔ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (9473.3461ms)
+✔ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (6907.6657ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16499.2096

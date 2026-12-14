@@ -1,0 +1,24 @@
+{
+  "at_ms": 12100,
+  "segment_no": 2,
+  "entries": [
+    {
+      "role": "video",
+      "agent": "video",
+      "model_id": "ty-standard",
+      "amount_minor": 120,
+      "segment_no": 2
+    },
+    {
+      "role": "editing",
+      "agent": "editing",
+      "model_id": "text-lite",
+      "amount_minor": 4
+    }
+  ],
+  "before": 228,
+  "proposal_hold": 0,
+  "refused_jobs": 0,
+  "after": 352,
+  "paid": 0
+}

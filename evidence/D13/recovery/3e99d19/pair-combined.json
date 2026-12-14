@@ -1,0 +1,226 @@
+{
+  "commit": "3e99d19d0bfb247178f42689cab329760cb52d39",
+  "steps": [
+    {
+      "action": "first",
+      "status": "review",
+      "work": "wait",
+      "revision": 1,
+      "simulated_minor": 228,
+      "hold": 0,
+      "paid": 0,
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ],
+        [
+          1,
+          "RAW-42668e25-7e6f-4a9e-b044-a26565d42add",
+          "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0"
+        ]
+      ],
+      "cut": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+      "can_resume": false
+    },
+    {
+      "action": "before_approval",
+      "status": "returned",
+      "work": "run",
+      "revision": 2,
+      "simulated_minor": 228,
+      "hold": 0,
+      "paid": 0,
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ],
+        [
+          1,
+          "RAW-42668e25-7e6f-4a9e-b044-a26565d42add",
+          "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0"
+        ]
+      ],
+      "cut": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+      "can_resume": false
+    },
+    {
+      "action": "source_missing",
+      "status": "unknown",
+      "work": "run",
+      "revision": 2,
+      "simulated_minor": 228,
+      "hold": 124,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ]
+      ],
+      "can_resume": false,
+      "message": "第 1 段已保留预留，不会自动重发。本机演练原件缺失或已变化。请恢复同版启动包的演练原件，再按原编号核对。"
+    },
+    {
+      "action": "returned_old_opening",
+      "status": "unknown",
+      "work": "run",
+      "revision": 2,
+      "simulated_minor": 228,
+      "hold": 124,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ]
+      ],
+      "can_resume": false,
+      "message": "第 1 段已保留预留，不会自动重发。返回的任务、文件或版本不符。请取回原任务对应的有效结果后再核对。"
+    },
+    {
+      "action": "returned_old_21s_cut",
+      "status": "unknown",
+      "work": "run",
+      "revision": 2,
+      "simulated_minor": 228,
+      "hold": 124,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ]
+      ],
+      "can_resume": false,
+      "message": "第 1 段已保留预留，不会自动重发。返回的任务、文件或版本不符。请取回原任务对应的有效结果后再核对。"
+    },
+    {
+      "action": "original_restored_wait_for_consent",
+      "status": "unknown",
+      "work": "run",
+      "revision": 2,
+      "simulated_minor": 228,
+      "hold": 124,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ]
+      ],
+      "can_resume": true,
+      "message": "第 1 段已保留预留，不会自动重发。原结果尚未登记，已核对本机原件和处理记录。可确认按原编号恢复重新构图，不会另收费。"
+    },
+    {
+      "action": "late_result_used",
+      "status": "review",
+      "work": "wait",
+      "revision": 2,
+      "simulated_minor": 352,
+      "hold": 0,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "settled"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ],
+        [
+          1,
+          "RAW-e76518e7-9735-41ab-bb6b-9f9e8a714a6f",
+          "84837883f4c28af11fdafbf6a3f3324e5456d758f5eed96418b8080dba0bfdf0"
+        ]
+      ],
+      "cut": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+      "can_resume": false
+    },
+    {
+      "action": "repeat_and_restart",
+      "status": "review",
+      "work": "wait",
+      "revision": 2,
+      "simulated_minor": 352,
+      "hold": 0,
+      "paid": 0,
+      "video": {
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "settled"
+      },
+      "raw": [
+        [
+          2,
+          "RAW-edd486e7-b371-42a8-9539-55a030f595be",
+          "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+        ],
+        [
+          1,
+          "RAW-e76518e7-9735-41ab-bb6b-9f9e8a714a6f",
+          "84837883f4c28af11fdafbf6a3f3324e5456d758f5eed96418b8080dba0bfdf0"
+        ]
+      ],
+      "cut": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+      "can_resume": false
+    }
+  ],
+  "lookups": [
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": null
+    },
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0"
+    },
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1"
+    },
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": null
+    },
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": "84837883f4c28af11fdafbf6a3f3324e5456d758f5eed96418b8080dba0bfdf0"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "blocked": {
+    "status": "unknown",
+    "raw": 0,
+    "hold": 94,
+    "cost": 138,
+    "paid": 0,
+    "receipts": 0,
+    "reviews": 0
+  },
+  "old_cut_sha256": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+  "accepted_sha256": "8fd9c1eff854f4ca1fb0b79c0ef903038f27c8e7c2f68a7ca4fc4d89f334ec09",
+  "before": {
+    "request_id": "W-1002-01-001-V2-video-1",
+    "task_id": "OFFLINE-W-1002-01-001-V2-video-1"
+  },
+  "after": {
+    "request_id": "W-1002-01-001-V2-video-1",
+    "task_id": "OFFLINE-W-1002-01-001-V2-video-1"
+  },
+  "settled": 232,
+  "remaining": 0
+}

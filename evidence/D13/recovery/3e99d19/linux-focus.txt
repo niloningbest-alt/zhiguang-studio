@@ -1,0 +1,112 @@
+同一程序和回归用例。Windows 上的 QEMU TCG，隔离临时文件系统，仅启用回环。
+命令 node --test --test-reporter=spec --test-name-pattern="退回成片|无本机证明" integration/rework.test.mjs
+
+单核，1280 MiB 内存，400 MiB 临时目录
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+Candidate 3e99d19d0bfb247178f42689cab329760cb52d39 tree 84972418362919358a35850ecb97d56a87228c3d
+BEGIN_F03
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (251498.160488ms)
+✖ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (219776.81519ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475380.697803
+
+✖ failing tests:
+
+test at integration/rework.test.mjs:200:1
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (251498.160488ms)
+  Error: {"code":"CUT_FAILED","segment_no":0,"message":"样片无法编码或复核，请检查本机编码器和磁盘空间"}
+      at Object.until (file:///candidate/integration/local-testkit.mjs:72:44)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async returned (file:///candidate/integration/rework.test.mjs:35:15)
+      at async interrupted (file:///candidate/integration/rework.test.mjs:117:19)
+      at async TestContext.<anonymous> (file:///candidate/integration/rework.test.mjs:201:40)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at integration/rework.test.mjs:220:1
+✖ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (219776.81519ms)
+  Error: {"code":"CUT_FAILED","segment_no":0,"message":"样片无法编码或复核，请检查本机编码器和磁盘空间"}
+      at Object.until (file:///candidate/integration/local-testkit.mjs:72:44)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async returned (file:///candidate/integration/rework.test.mjs:35:15)
+      at async interrupted (file:///candidate/integration/rework.test.mjs:117:19)
+      at async TestContext.<anonymous> (file:///candidate/integration/rework.test.mjs:221:40)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+F03_EXIT=1
+[  535.722389] reboot: Restarting system
+
+四核，1792 MiB 内存，768 MiB 临时目录。MEDIA 行为每 3 秒观察到的 FFmpeg 进程变化，时间为来宾系统启动后的秒数。中间一次测试名因启动脚本编码而未命中，未计入结果。下方按用例名与 tests 2 核实。
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+Candidate 3e99d19d0bfb247178f42689cab329760cb52d39 tree 84972418362919358a35850ecb97d56a87228c3d
+CPUs
+4
+BEGIN_F03
+MEDIA t=22.24 ffmpeg= /proc/212/comm
+MEDIA t=25.29 ffmpeg=
+MEDIA t=28.31 ffmpeg= /proc/268/comm
+MEDIA t=31.36 ffmpeg= /proc/284/comm
+MEDIA t=74.23 ffmpeg= /proc/327/comm
+MEDIA t=80.37 ffmpeg= /proc/344/comm
+MEDIA t=86.54 ffmpeg= /proc/344/comm /proc/591/comm
+MEDIA t=89.62 ffmpeg= /proc/344/comm
+MEDIA t=92.72 ffmpeg= /proc/344/comm /proc/693/comm
+MEDIA t=101.99 ffmpeg= /proc/344/comm
+MEDIA t=148.04 ffmpeg= /proc/1571/comm
+MEDIA t=154.14 ffmpeg= /proc/1589/comm
+MEDIA t=157.20 ffmpeg= /proc/1605/comm
+MEDIA t=219.08 ffmpeg=
+MEDIA t=222.14 ffmpeg= /proc/1655/comm
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (205102.197982ms)
+MEDIA t=225.18 ffmpeg=
+MEDIA t=234.35 ffmpeg= /proc/1734/comm
+MEDIA t=237.38 ffmpeg=
+MEDIA t=240.41 ffmpeg= /proc/1767/comm
+MEDIA t=296.22 ffmpeg= /proc/1814/comm
+MEDIA t=299.28 ffmpeg= /proc/1830/comm
+MEDIA t=305.47 ffmpeg= /proc/1830/comm /proc/2045/comm
+MEDIA t=311.68 ffmpeg= /proc/1830/comm
+MEDIA t=317.88 ffmpeg= /proc/1830/comm /proc/2225/comm
+MEDIA t=324.08 ffmpeg= /proc/1830/comm
+MEDIA t=367.09 ffmpeg= /proc/3057/comm
+MEDIA t=373.19 ffmpeg= /proc/3075/comm
+MEDIA t=376.22 ffmpeg= /proc/3091/comm
+MEDIA t=428.25 ffmpeg= /proc/3137/comm
+MEDIA t=431.27 ffmpeg=
+MEDIA t=434.34 ffmpeg= /proc/3155/comm
+MEDIA t=437.37 ffmpeg= /proc/3172/comm
+MEDIA t=443.42 ffmpeg= /proc/3189/comm
+MEDIA t=495.32 ffmpeg= /proc/3235/comm
+✔ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (273501.445577ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480274.520082
+
+✖ failing tests:
+
+test at integration/rework.test.mjs:200:1
+✖ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (205102.197982ms)
+  Error: 等待本机任务超时
+      at Object.until (file:///candidate/integration/local-testkit.mjs:77:11)
+      at async TestContext.<anonymous> (file:///candidate/integration/rework.test.mjs:213:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+F03_EXIT=1
+[  497.385681] reboot: Restarting system

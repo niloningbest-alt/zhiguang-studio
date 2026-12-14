@@ -1,0 +1,122 @@
+{
+  "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+  "git_tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+  "runtime_commit": "3e99d19d0bfb247178f42689cab329760cb52d39",
+  "changed_test": "integration/rework.test.mjs",
+  "test_diff": "Two waits for encoding use the existing waitForMedia option. Assertions, application deadlines, max poll count and number of submissions unchanged.",
+  "environment": "Windows x64, synthetic fixtures and simulated CNY, UTC timestamps",
+  "stages": [
+    {
+      "id": "f-all",
+      "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+      "tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+      "start": "2026-12-14T09:40:30.266Z",
+      "command": "node --test",
+      "node": "v26.13.1",
+      "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+      "evidence": "1",
+      "code": 0,
+      "signal": null,
+      "end": "2026-12-14T09:42:07.387Z",
+      "elapsed_s": 97.121
+    },
+    {
+      "id": "f-win24",
+      "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+      "tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+      "start": "2026-12-14T09:42:18.6332507Z",
+      "node": "v24.22.3",
+      "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+      "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+      "command": "node --test",
+      "code": 0,
+      "end": "2026-12-14T09:45:26.3013068Z"
+    },
+    {
+      "id": "f-rework",
+      "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+      "tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+      "start": "2026-12-14T09:42:07.450Z",
+      "command": "node integration/rework-browser.mjs",
+      "node": "v26.13.1",
+      "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+      "evidence": "1",
+      "playwright": "1.62.1",
+      "code": 0,
+      "signal": null,
+      "end": "2026-12-14T09:46:55.649Z",
+      "elapsed_s": 288.199
+    },
+    {
+      "id": "f-g3",
+      "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+      "tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+      "start": "2026-12-14T09:46:55.715Z",
+      "command": "node integration/g3-browser.mjs",
+      "node": "v26.13.1",
+      "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+      "evidence": "1",
+      "playwright": "1.62.1",
+      "code": 0,
+      "signal": null,
+      "end": "2026-12-14T09:48:22.061Z",
+      "elapsed_s": 86.346
+    },
+    {
+      "id": "f-repair",
+      "commit": "14ea8fd055dc4d1adba9e6fb8224958a3dd6d747",
+      "tree": "a8be38d69ba336dc0b6e595f5c5bf3229a159753",
+      "start": "2026-12-14T09:48:22.133Z",
+      "command": "node integration/repair-browser.mjs",
+      "node": "v26.13.1",
+      "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+      "evidence": "1",
+      "playwright": "1.62.1",
+      "code": 0,
+      "signal": null,
+      "end": "2026-12-14T09:49:27.543Z",
+      "elapsed_s": 65.41
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "actor.png",
+      "bytes": 1511658,
+      "sha256": "9590afcb6113b99160b1ab81b6802ad40fdde7fe6fffd5c7e1d7386cebcfd0ef"
+    },
+    {
+      "file": "product.png",
+      "bytes": 1492263,
+      "sha256": "5e47b9388aec6d803301eff5eea5e3dce2f414e8a558af0926b605dd21e7411f"
+    },
+    {
+      "file": "dialogue.mp4",
+      "bytes": 3284663,
+      "sha256": "a5c06546bd5a3bc2bd58d45b333ecda6918964a8b961ab51ee68d5c4b82dd3e0"
+    },
+    {
+      "file": "show.mp4",
+      "bytes": 3786229,
+      "sha256": "cc7d95cec51ca0153aef09882e355b4760cdfd244b1625a8daf21c569895bdfb"
+    },
+    {
+      "file": "show2.mp4",
+      "bytes": 3857669,
+      "sha256": "6f5c2a79b55634b03c8e8855cdb850f1a5dd1e43dc4e6cb1e208a0aa65da6b6f"
+    },
+    {
+      "file": "product.mp4",
+      "bytes": 3568203,
+      "sha256": "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d"
+    },
+    {
+      "file": "silent.mp4",
+      "bytes": 2104552,
+      "sha256": "1457d5f6504fe3c5294cc99d652df3688e7cea31d3721201fef28833d6c6fe20"
+    }
+  ]
+}

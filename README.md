@@ -8,7 +8,7 @@
 
 ## 试用 G3 本机工作台
 
-**本分支最新为 [ZG-DEV-017 二版返工修复](integration/G3-REWORK.md)**，承接 [ZG-DEV-016](integration/G3-REPAIR.md)，主线仍为 ZG-DEV-015。请将试用包解压到新目录，关闭其他版本的服务窗口后再启动。请勿覆盖旧目录。
+**本分支的 [ZG-DEV-018 返工复核](integration/G3-RECOVERY.md) 已通过 Windows 本机模拟测试，尚未合入主线。** 运行代码 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)，完整复测候选 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747)。修复了旧成片被当作返工原片的问题，保留[重新核价与本机恢复](integration/G3-REWORK.md)。旧启动包不含本次修复。请在独立目录使用此提交的源码和合成素材，按[复测说明](integration/README.md)操作。
 
 **D00–D13 已合入 main，第三轮本机文件联调通过。** [样片、截图与测试报告](integration/G3-REPORT.md) · [启动、复测和回退](integration/README.md) · [交接记录](project/HANDOFF.md)
 

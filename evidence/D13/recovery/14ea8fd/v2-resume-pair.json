@@ -1,0 +1,18 @@
+{
+  "kind": "reframe",
+  "hold": 94,
+  "before": {
+    "request_id": "W-1002-01-001-V2-video-1",
+    "task_id": "OFFLINE-W-1002-01-001-V2-video-1"
+  },
+  "after": {
+    "request_id": "W-1002-01-001-V2-video-1",
+    "task_id": "OFFLINE-W-1002-01-001-V2-video-1"
+  },
+  "source_sha256": "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+  "output_sha256": "1cdab1e7e2cd90f2386b5640743f2b71e54ba34298c207be0b547b179e1dd0ca",
+  "requests": 2,
+  "settled": 322,
+  "paid": 0,
+  "remaining": 0
+}

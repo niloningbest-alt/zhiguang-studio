@@ -1,0 +1,81 @@
+QEMU TCG · 四核，1792 MiB 内存，768 MiB 临时目录，回环网络。MEDIA 行按每三秒采样，记录 FFmpeg 进程变化与启动后的秒数。
+node --test --test-reporter=spec --test-name-pattern="退回成片|无本机证明" integration/rework.test.mjs
+
+Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+Candidate 14ea8fd055dc4d1adba9e6fb8224958a3dd6d747 tree a8be38d69ba336dc0b6e595f5c5bf3229a159753
+CPUs
+4
+BEGIN_F03
+MEDIA t=65.05 ffmpeg= /proc/188/comm
+MEDIA t=68.20 ffmpeg=
+MEDIA t=74.48 ffmpeg= /proc/214/comm
+MEDIA t=85.72 ffmpeg=
+MEDIA t=88.92 ffmpeg= /proc/240/comm
+MEDIA t=91.99 ffmpeg=
+MEDIA t=95.03 ffmpeg= /proc/258/comm
+MEDIA t=98.22 ffmpeg=
+MEDIA t=104.57 ffmpeg= /proc/277/comm
+MEDIA t=107.73 ffmpeg= /proc/293/comm
+MEDIA t=284.86 ffmpeg=
+MEDIA t=291.23 ffmpeg= /proc/377/comm
+MEDIA t=300.88 ffmpeg=
+MEDIA t=303.96 ffmpeg= /proc/396/comm /proc/397/comm
+MEDIA t=307.08 ffmpeg= /proc/396/comm /proc/547/comm
+MEDIA t=310.82 ffmpeg= /proc/396/comm
+MEDIA t=320.48 ffmpeg= /proc/396/comm /proc/698/comm
+MEDIA t=326.81 ffmpeg= /proc/396/comm
+MEDIA t=336.29 ffmpeg= /proc/396/comm /proc/863/comm
+MEDIA t=360.17 ffmpeg= /proc/396/comm
+MEDIA t=408.10 ffmpeg=
+MEDIA t=411.27 ffmpeg= /proc/1634/comm
+MEDIA t=417.61 ffmpeg=
+MEDIA t=423.74 ffmpeg= /proc/1654/comm
+MEDIA t=436.83 ffmpeg= /proc/1673/comm
+MEDIA t=530.09 ffmpeg=
+MEDIA t=533.80 ffmpeg= /proc/1732/comm
+MEDIA t=543.05 ffmpeg=
+MEDIA t=546.11 ffmpeg= /proc/1752/comm
+MEDIA t=552.18 ffmpeg= /proc/1770/comm
+MEDIA t=558.31 ffmpeg= /proc/1787/comm
+MEDIA t=610.72 ffmpeg=
+MEDIA t=613.78 ffmpeg= /proc/1834/comm
+MEDIA t=616.81 ffmpeg=
+✔ 二版恢复 · 无本机证明的旧任务继续预留，迟到的原结果按原号结算，上版文件不可顶替 (555998.747873ms)
+MEDIA t=622.91 ffmpeg= /proc/1874/comm
+MEDIA t=625.96 ffmpeg=
+MEDIA t=629.01 ffmpeg= /proc/1914/comm
+MEDIA t=632.05 ffmpeg= /proc/1931/comm
+MEDIA t=635.11 ffmpeg= /proc/1947/comm
+MEDIA t=672.29 ffmpeg=
+MEDIA t=675.34 ffmpeg= /proc/1989/comm
+MEDIA t=681.58 ffmpeg= /proc/2006/comm
+MEDIA t=690.89 ffmpeg= /proc/2006/comm /proc/2286/comm
+MEDIA t=700.31 ffmpeg= /proc/2006/comm
+MEDIA t=703.42 ffmpeg= /proc/2006/comm /proc/2566/comm
+MEDIA t=715.88 ffmpeg= /proc/2006/comm
+MEDIA t=740.56 ffmpeg= /proc/3230/comm
+MEDIA t=746.66 ffmpeg=
+MEDIA t=749.74 ffmpeg= /proc/3249/comm
+MEDIA t=752.78 ffmpeg= /proc/3265/comm
+MEDIA t=802.29 ffmpeg=
+MEDIA t=805.53 ffmpeg= /proc/3311/comm
+MEDIA t=811.64 ffmpeg=
+MEDIA t=814.73 ffmpeg= /proc/3330/comm
+MEDIA t=820.85 ffmpeg= /proc/3348/comm
+MEDIA t=826.99 ffmpeg= /proc/3365/comm
+MEDIA t=873.36 ffmpeg= /proc/3409/comm
+MEDIA t=879.58 ffmpeg=
+✔ 二版恢复 · 11 秒退回成片不能当原片，保留预留直至同号有效结果到达 (262076.164213ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 825112.964921
+F03_EXIT=0
+[  881.454364] reboot: Restarting system
