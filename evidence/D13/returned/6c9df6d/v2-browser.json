@@ -1,0 +1,295 @@
+{
+  "chrome": "158.0.8127.108",
+  "cases": [
+    {
+      "width": 390,
+      "kit": "pair",
+      "segment": 1,
+      "action": "price",
+      "at_ms": 2100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 352,
+      "by_role": 352,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+          "duration_ms": 21000,
+          "bytes": 10732782
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "kit": "pair",
+      "segment": 2,
+      "action": "price",
+      "at_ms": 12100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 352,
+      "by_role": 352,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-2",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-2",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "8594b1dcd2efad237876d5f91ef7f495c5312682bf68441dc3bffbec38736f3f",
+          "duration_ms": 21000,
+          "bytes": 10734879
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "kit": "single",
+      "segment": 1,
+      "action": "price",
+      "at_ms": 2100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 262,
+      "by_role": 262,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "kit": "pair",
+      "segment": 1,
+      "action": "recover",
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 322,
+      "by_role": 322,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "local",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+          "duration_ms": 21000,
+          "bytes": 10732782
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "kit": "single",
+      "segment": 1,
+      "action": "recover",
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 232,
+      "by_role": 232,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "local",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "pair",
+      "segment": 1,
+      "action": "price",
+      "at_ms": 2100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 352,
+      "by_role": 352,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+          "duration_ms": 21000,
+          "bytes": 10732782
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "pair",
+      "segment": 2,
+      "action": "price",
+      "at_ms": 12100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 352,
+      "by_role": 352,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-2",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-2",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "8594b1dcd2efad237876d5f91ef7f495c5312682bf68441dc3bffbec38736f3f",
+          "duration_ms": 21000,
+          "bytes": 10734879
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "single",
+      "segment": 1,
+      "action": "price",
+      "at_ms": 2100,
+      "hold_before_confirmation": 0,
+      "cost": 124,
+      "by_sku": 262,
+      "by_role": 262,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "initial",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "pair",
+      "segment": 1,
+      "action": "recover",
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 322,
+      "by_role": 322,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "local",
+      "downloads": [
+        {
+          "sha256": "262abe0c3fdf04cfda86742d41486a8c448c212325237ee0b15114e417f317e1",
+          "duration_ms": 21000,
+          "bytes": 10752852
+        },
+        {
+          "sha256": "359c871b492c4e528a7385a34d547f4929149d6e66ceb8efe39f5f87d2c321da",
+          "duration_ms": 21000,
+          "bytes": 10732782
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "kit": "single",
+      "segment": 1,
+      "action": "recover",
+      "at_ms": 2100,
+      "hold_before_confirmation": 94,
+      "cost": 94,
+      "by_sku": 232,
+      "by_role": 232,
+      "paid": 0,
+      "reserved": 0,
+      "requests": 1,
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "source": "local",
+      "downloads": [
+        {
+          "sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+          "duration_ms": 11000,
+          "bytes": 5878149
+        },
+        {
+          "sha256": "32ae8202142a06787069b95243aff374622086a2a749b3a5034d3255db1df81c",
+          "duration_ms": 11000,
+          "bytes": 5570625
+        }
+      ]
+    }
+  ]
+}

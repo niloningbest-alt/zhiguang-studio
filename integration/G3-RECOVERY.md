@@ -1,5 +1,7 @@
 # 织光 Studio · 二版返工与原任务恢复
 
+> 本页保留原任务恢复专项记录。新增入口的拦截与当前验收结果见 [ZG-DEV-019](G3-RETURNED.md)。
+
 **ZG-DEV-018 · ZG-03-F03 · 2026-12-14 北京时间 · 集成负责人**
 
 [fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 的运行程序为 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)，最终联调候选为 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747)。Windows 两套工具链的全套测试均通过，验收范围为合成素材和模拟额度。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 未合并此分支。D14 未开始。后续提交只整理交接与证据。**此前的启动包没有本次旧成片拦截修复。**

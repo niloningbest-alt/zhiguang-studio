@@ -1,0 +1,64 @@
+[
+  {
+    "width": 390,
+    "mode": "recover",
+    "by_sku": 268,
+    "by_role": 268,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": [
+      "lookup-2",
+      "lookup-2",
+      "send-1"
+    ]
+  },
+  {
+    "width": 390,
+    "mode": "price",
+    "by_sku": 333,
+    "by_role": 333,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": []
+  },
+  {
+    "width": 390,
+    "mode": "base",
+    "by_sku": 268,
+    "by_role": 268,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": []
+  },
+  {
+    "width": 1440,
+    "mode": "recover",
+    "by_sku": 268,
+    "by_role": 268,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": [
+      "lookup-2",
+      "lookup-2",
+      "send-1"
+    ]
+  },
+  {
+    "width": 1440,
+    "mode": "price",
+    "by_sku": 333,
+    "by_role": 333,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": []
+  },
+  {
+    "width": 1440,
+    "mode": "base",
+    "by_sku": 268,
+    "by_role": 268,
+    "paid_minor": 0,
+    "reserved_minor": 0,
+    "trace": []
+  }
+]

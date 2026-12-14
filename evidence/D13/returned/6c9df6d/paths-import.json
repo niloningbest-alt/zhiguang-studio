@@ -1,0 +1,49 @@
+{
+  "rejection": "RETURNED_MEDIA",
+  "second": {
+    "revision": 2,
+    "status": "review",
+    "simulated": 0,
+    "reserved": 0,
+    "paid": 0,
+    "reviews": 2,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V2-editing-0",
+        "task": "OFFLINE-W-1002-01-001-V2-editing-0",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V2-editing-0"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "2018edd601b90ba436ec81dc1b91ceedc1d1efe44ea7d85f375c226944c058a2"
+      ]
+    ],
+    "cut": "8ad18a7135a154ec1f039a49771c2921fbbf11e2234fef6532b8aef453fc3cab"
+  },
+  "other": {
+    "revision": 1,
+    "status": "review",
+    "simulated": 0,
+    "reserved": 0,
+    "paid": 0,
+    "reviews": 1,
+    "jobs": [
+      {
+        "id": "W-1003-01-001-V1-editing-0",
+        "task": "OFFLINE-W-1003-01-001-V1-editing-0",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1003-01-001-V1-editing-0"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a"
+      ]
+    ],
+    "cut": "434b9d2fd72ce13de455a44541575f01e8e57cf9ef41d47b8663efd7e567f8b4"
+  }
+}

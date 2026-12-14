@@ -1,0 +1,93 @@
+{
+  "blocked": {
+    "revision": 3,
+    "status": "unknown",
+    "simulated": 322,
+    "reserved": 94,
+    "paid": 0,
+    "reviews": 2,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V3-editing-0",
+        "status": "queued"
+      },
+      {
+        "id": "W-1002-01-001-V3-video-2",
+        "task": "OFFLINE-W-1002-01-001-V3-video-2",
+        "status": "unknown"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45"
+      ]
+    ]
+  },
+  "local": {
+    "revision": 3,
+    "status": "review",
+    "simulated": 416,
+    "reserved": 0,
+    "paid": 0,
+    "reviews": 3,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V3-editing-0",
+        "task": "OFFLINE-W-1002-01-001-V3-editing-0",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V3-editing-0"
+      },
+      {
+        "id": "W-1002-01-001-V3-video-2",
+        "task": "OFFLINE-W-1002-01-001-V3-video-2",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V3-video-2"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45"
+      ],
+      [
+        2,
+        "faf9b5b0c77426ebdabc98af5cba3abb8b58609f509589856e307c83b2b2d551"
+      ]
+    ],
+    "cut": "1a513a2868b010198c668b4558de3ad173b1526fa68f212d5e353147b253eea2"
+  },
+  "late": {
+    "revision": 3,
+    "status": "review",
+    "simulated": 416,
+    "reserved": 0,
+    "paid": 0,
+    "reviews": 3,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V3-editing-0",
+        "task": "OFFLINE-W-1002-01-001-V3-editing-0",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V3-editing-0"
+      },
+      {
+        "id": "W-1002-01-001-V3-video-2",
+        "task": "OFFLINE-W-1002-01-001-V3-video-2",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V3-video-2"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45"
+      ],
+      [
+        2,
+        "faf9b5b0c77426ebdabc98af5cba3abb8b58609f509589856e307c83b2b2d551"
+      ]
+    ],
+    "cut": "1a513a2868b010198c668b4558de3ad173b1526fa68f212d5e353147b253eea2"
+  }
+}

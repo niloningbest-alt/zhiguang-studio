@@ -1,0 +1,87 @@
+02-all · 原调价测试在二版复制已退回的 silent.mp4，触发合法拒收，98/99。保留原断言，按反馈生成收紧构图的新镜头后见 v-all。
+✖ 修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余报价，不改历史或重发第二段 (6619.0341ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 98
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121822.8749
+✖ failing tests:
+✖ 修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余报价，不改历史或重发第二段 (6619.0341ms)
+  Error: {"code":"RECONCILE","segment_no":1,"request_id":"W-1002-01-001-V2-video-1","task_id":"OFFLINE-W-1002-01-001-V2-video-1","amount_minor":120,"can_resume_local":false,"message":"第 1 段已保留预留，不会自动重发。已拒收本作品退回过的旧片。请取回原任务对应的有效结果后再核对。"}
+
+09-win24 · 第二套 Windows 环境复现相同的调价测试素材冲突，98/99。修订测试素材后见 v-win24。
+✖ 修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余报价，不改历史或重发第二段 (9497.806ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 98
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218259.9462
+✖ failing tests:
+✖ 修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余报价，不改历史或重发第二段 (9497.806ms)
+  Error: {"code":"RECONCILE","segment_no":1,"request_id":"W-1002-01-001-V2-video-1","task_id":"OFFLINE-W-1002-01-001-V2-video-1","amount_minor":120,"can_resume_local":false,"message":"第 1 段已保留预留，不会自动重发。已拒收本作品退回过的旧片。请取回原任务对应的有效结果后再核对。"}
+
+base-all · Node fetch failed / bad port。未改程序，独立重跑见 again-all。
+✖ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (5351.1358ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 91
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87135.8251
+✖ failing tests:
+✖ 二版恢复 · single 默认重构图提交后中断，两次查询不自动生成，明确授权后同单继续 (5351.1358ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: bad port
+
+base-old · 首次未配齐独立验证脚本所需的 product.mp4，ENOENT。补齐同版合成素材后原脚本重跑见 again-old。
+✖ 旧片防替换 · 11 秒单段返工中断，按原任务核对时同时拒收首版原片和首版已退回成片 (208.8364ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 301.1506
+✖ failing tests:
+✖ 旧片防替换 · 11 秒单段返工中断，按原任务核对时同时拒收首版原片和首版已退回成片 (208.8364ms)
+    code: 'ENOENT',
+
+before-reuse · 仅加入复现测试。三次均触发退回旧片不得再次送审。见 comparison.json。
+✖ 历史文件 · 手动上传已退回的 11 秒成片，禁止当作二版原片 (6634.2768ms)
+✖ 历史文件 · 正常生成直接返回首版成片，未经过中断或查询也须拦截 (7123.601ms)
+✖ 历史文件 · 默认双段两次退回展示段，第三版不能绕回第一版 (13578.7933ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27821.093
+✖ failing tests:
+✖ 历史文件 · 手动上传已退回的 11 秒成片，禁止当作二版原片 (6634.2768ms)
+  AssertionError [ERR_ASSERTION]: 退回旧片不得再次送审
+    actual: 2,
+    expected: 1,
+✖ 历史文件 · 正常生成直接返回首版成片，未经过中断或查询也须拦截 (7123.601ms)
+  AssertionError [ERR_ASSERTION]: 退回旧片不得再次送审
+    actual: 2,
+    expected: 1,
+✖ 历史文件 · 默认双段两次退回展示段，第三版不能绕回第一版 (13578.7933ms)
+  AssertionError [ERR_ASSERTION]: 退回旧片不得再次送审
+    actual: 3,
+    expected: 2,
+
+v-extra · 补充浏览器检查未通过。390 像素下已显示素材耗尽提示，但脚本统计了全工作台送审事件，实得 7、预期 2。待按本作品限定范围核对并补齐 390、1440 两档。未重试，不能据此判断本作品多送审。
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  actual: 7,
+  expected: 2,

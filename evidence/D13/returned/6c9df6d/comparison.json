@@ -1,0 +1,202 @@
+{
+  "fixture": "integration/returned-reuse.test.mjs",
+  "before": "95e3d0b7ecff5b448767d57e8af3368c8da1c9fa",
+  "after": "6c9df6def8ec9c50662ee21d7915ebcb7b4b9d59",
+  "unit": "simulated CNY minor units",
+  "cases": {
+    "import": {
+      "before": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+            "raw": [
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          }
+        ],
+        "revision": 2,
+        "attempt_sha256": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+        "response": "accepted",
+        "result": "review",
+        "new_raw": [
+          "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a"
+        ],
+        "new_cut": "434b9d2fd72ce13de455a44541575f01e8e57cf9ef41d47b8663efd7e567f8b4",
+        "reviews_before": 1,
+        "reviews_after": 2,
+        "new_reviews": 1,
+        "before": 0,
+        "after": 0,
+        "simulated_delta": 0,
+        "reserved": 0,
+        "paid": 0,
+        "video_requests": 0,
+        "receipts": 1
+      },
+      "after": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+            "raw": [
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          }
+        ],
+        "revision": 2,
+        "attempt_sha256": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+        "response": "RETURNED_MEDIA",
+        "result": "not_started",
+        "new_raw": [],
+        "new_cut": null,
+        "reviews_before": 1,
+        "reviews_after": 1,
+        "new_reviews": 0,
+        "before": 0,
+        "after": 0,
+        "simulated_delta": 0,
+        "reserved": 0,
+        "paid": 0,
+        "video_requests": 0,
+        "receipts": 0
+      }
+    },
+    "render": {
+      "before": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+            "raw": [
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          }
+        ],
+        "revision": 2,
+        "attempt_sha256": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+        "response": "accepted",
+        "result": "review",
+        "new_raw": [
+          "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a"
+        ],
+        "new_cut": "434b9d2fd72ce13de455a44541575f01e8e57cf9ef41d47b8663efd7e567f8b4",
+        "reviews_before": 1,
+        "reviews_after": 2,
+        "new_reviews": 1,
+        "before": 138,
+        "after": 232,
+        "simulated_delta": 94,
+        "reserved": 0,
+        "paid": 0,
+        "video_requests": 1,
+        "receipts": 2
+      },
+      "after": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+            "raw": [
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          }
+        ],
+        "revision": 2,
+        "attempt_sha256": "d2b2c3acc0da8d425d620cf2ba5e094a2491e62da2a51e1cf7848467514ce04a",
+        "response": "accepted",
+        "result": "unknown",
+        "error": "第 1 段已保留预留，不会自动重发。已拒收本作品退回过的旧片。请取回原任务对应的有效结果后再核对。",
+        "new_raw": [],
+        "new_cut": null,
+        "reviews_before": 1,
+        "reviews_after": 1,
+        "new_reviews": 0,
+        "before": 138,
+        "after": 138,
+        "simulated_delta": 0,
+        "reserved": 94,
+        "paid": 0,
+        "video_requests": 1,
+        "receipts": 0
+      }
+    },
+    "pair": {
+      "before": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "2bd14e95b4866a0232b4601a75e9f687e2d4449bfc1e9997a68ce6539ada76b6",
+            "raw": [
+              "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          },
+          {
+            "revision": 2,
+            "cut": "cff7c5c8b88d627250b3c8485916a7190db84d3208b8f7cb7fbfdf3cab1855d2",
+            "raw": [
+              "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+              "2018edd601b90ba436ec81dc1b91ceedc1d1efe44ea7d85f375c226944c058a2"
+            ]
+          }
+        ],
+        "revision": 3,
+        "attempt_sha256": "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9",
+        "response": "accepted",
+        "result": "review",
+        "new_raw": [
+          "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+          "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+        ],
+        "new_cut": "2bd14e95b4866a0232b4601a75e9f687e2d4449bfc1e9997a68ce6539ada76b6",
+        "reviews_before": 2,
+        "reviews_after": 3,
+        "new_reviews": 1,
+        "before": 322,
+        "after": 416,
+        "simulated_delta": 94,
+        "reserved": 0,
+        "paid": 0,
+        "video_requests": 1,
+        "receipts": 2
+      },
+      "after": {
+        "history": [
+          {
+            "revision": 1,
+            "cut": "2bd14e95b4866a0232b4601a75e9f687e2d4449bfc1e9997a68ce6539ada76b6",
+            "raw": [
+              "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+              "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9"
+            ]
+          },
+          {
+            "revision": 2,
+            "cut": "cff7c5c8b88d627250b3c8485916a7190db84d3208b8f7cb7fbfdf3cab1855d2",
+            "raw": [
+              "dcd9db13a72f31f4117060059780c4fee560410a61152172db00858106cdcf45",
+              "2018edd601b90ba436ec81dc1b91ceedc1d1efe44ea7d85f375c226944c058a2"
+            ]
+          }
+        ],
+        "revision": 3,
+        "attempt_sha256": "ac7c4c89e6658dd3feade60e24799126dbb4ad41bb51348ac84964dd0a6bded9",
+        "response": "KIT_EXHAUSTED",
+        "result": "not_started",
+        "new_raw": [],
+        "new_cut": null,
+        "reviews_before": 2,
+        "reviews_after": 2,
+        "new_reviews": 0,
+        "before": 322,
+        "after": 322,
+        "simulated_delta": 0,
+        "reserved": 0,
+        "paid": 0,
+        "video_requests": 0,
+        "receipts": 0
+      }
+    }
+  }
+}

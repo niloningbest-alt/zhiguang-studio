@@ -1,0 +1,127 @@
+{
+  "note": "Unmodified G3 harness. Replay the exact bytes of the previous sample as a late result on the same job after a restart. No snapshot editing.",
+  "lookups": [
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d",
+      "returned_kind": "raw"
+    },
+    {
+      "request_id": "W-1002-01-001-V2-video-1",
+      "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+      "returned_sha256": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+      "returned_kind": "cut"
+    }
+  ],
+  "first": {
+    "raw": "8baa714208df3b3d84886228effff21b7ab7a0f53e1cf057a587f4ef0331e33d",
+    "cut": "1bf93e871c53449cf56d5c5b9808ce7cd3c1932c37889a8d0db04efe6641e518",
+    "bytes": 5878149,
+    "duration_ms": 11000,
+    "cut_asset_id": "CUT-4ed64541-3a3b-497b-a464-22a6f7c8d030",
+    "simulated_minor": 138
+  },
+  "restart": {
+    "work": "run",
+    "revision": 2,
+    "run": "unknown",
+    "raw": [],
+    "cut": null,
+    "simulated_minor": 138,
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "jobs": [
+      {
+        "agent": "editing",
+        "segment": 0,
+        "request_id": "W-1002-01-001-V2-editing-0",
+        "status": "queued",
+        "amount_minor": 4
+      },
+      {
+        "agent": "video",
+        "segment": 1,
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown",
+        "amount_minor": 90,
+        "source": "unavailable"
+      }
+    ],
+    "reviewEvents": 0,
+    "error": "第 1 段已保留预留，不会自动重发。请先按原编号核对任务。"
+  },
+  "raw_control": {
+    "work": "run",
+    "revision": 2,
+    "run": "unknown",
+    "raw": [],
+    "cut": null,
+    "simulated_minor": 138,
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "jobs": [
+      {
+        "agent": "editing",
+        "segment": 0,
+        "request_id": "W-1002-01-001-V2-editing-0",
+        "status": "queued",
+        "amount_minor": 4
+      },
+      {
+        "agent": "video",
+        "segment": 1,
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown",
+        "amount_minor": 90,
+        "source": "unavailable"
+      }
+    ],
+    "reviewEvents": 0,
+    "error": "第 1 段已保留预留，不会自动重发。已拒收本作品退回过的旧片。请取回原任务对应的有效结果后再核对。"
+  },
+  "correct_v2_raw": "3d8054eac5c54d958d6d70bff297d9c2057bca283498471ef69a61e55df56ef2",
+  "cut_replay": {
+    "work": "run",
+    "revision": 2,
+    "run": "unknown",
+    "raw": [],
+    "cut": null,
+    "simulated_minor": 138,
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "jobs": [
+      {
+        "agent": "editing",
+        "segment": 0,
+        "request_id": "W-1002-01-001-V2-editing-0",
+        "status": "queued",
+        "amount_minor": 4
+      },
+      {
+        "agent": "video",
+        "segment": 1,
+        "request_id": "W-1002-01-001-V2-video-1",
+        "task_id": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "unknown",
+        "amount_minor": 90,
+        "source": "unavailable"
+      }
+    ],
+    "reviewEvents": 0,
+    "error": "第 1 段已保留预留，不会自动重发。已拒收本作品退回过的旧片。请取回原任务对应的有效结果后再核对。"
+  },
+  "registered_raw_file_sha256": null,
+  "old_cut_stored_as_v2_raw": false,
+  "previous_job_unchanged": true,
+  "expected": {
+    "status": "unknown",
+    "v2_raw_count": 0,
+    "simulated_minor": 138,
+    "paid_minor": 0,
+    "reserved_minor": 94,
+    "v2_review_requests": 0
+  }
+}

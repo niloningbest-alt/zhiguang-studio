@@ -1,0 +1,47 @@
+[
+  {
+    "revision": 2,
+    "problem": 1,
+    "take": 2,
+    "retained": "RAW-c7bb37c3-4d07-4139-bda2-403052473c5b",
+    "raw": "1cdab1e7e2cd90f2386b5640743f2b71e54ba34298c207be0b547b179e1dd0ca",
+    "cut": "733817663320e44bfb61f6cb04447ef3ecd7d69666d08021767ef3c6fd8a95b0",
+    "reviews": 2,
+    "simulated": 352,
+    "reserved": 0,
+    "paid": 0
+  },
+  {
+    "revision": 3,
+    "problem": 2,
+    "take": 2,
+    "retained": "RAW-76c41e8a-1f26-4238-aff6-a93bbb95ec34",
+    "raw": "2018edd601b90ba436ec81dc1b91ceedc1d1efe44ea7d85f375c226944c058a2",
+    "cut": "f183331862fd29d051537fb71d8a389bc01fdd06d60f9b21f70a85607cbc4b28",
+    "reviews": 3,
+    "simulated": 476,
+    "reserved": 0,
+    "paid": 0
+  },
+  {
+    "revision": 4,
+    "problem": 1,
+    "take": 3,
+    "retained": "RAW-62059729-f3ad-4220-8187-63f22c3c613e",
+    "raw": "618c33fbab0aa551cdf074747a2e154ebe4feaffbf80af44d885b572ab65835f",
+    "cut": "7e35bc2af92af5dace49e37e94640da024c3102f44febebbc8905e357413395d",
+    "reviews": 4,
+    "simulated": 600,
+    "reserved": 0,
+    "paid": 0
+  },
+  {
+    "revision": 5,
+    "problem": 2,
+    "response": "KIT_EXHAUSTED",
+    "reviews": 4,
+    "simulated": 600,
+    "reserved": 0,
+    "paid": 0
+  }
+]

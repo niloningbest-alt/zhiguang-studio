@@ -219,6 +219,14 @@ dev-d10 [28c1945](https://github.com/niloningbest-alt/zhiguang-studio/commit/28c
 
 退回后新报价可在本版建单前提出。用户批准才预留。中断时先按原号核对，只有验证为原本机重新构图任务才能确认恢复。无法核对的外部或旧任务保持未决，勿盲目补发、删账或把上版文件当作新结果。代码与资料请按版本配对保留。旧目录及真实数据未改动。下次接手请复查主线、修复分支、在途任务与授权边界。[复测及回退](../integration/G3-REWORK.md) · [接口](../contracts/G3.md) · [本次程序差异](https://github.com/niloningbest-alt/zhiguang-studio/compare/ee4d013ae5ce94efee1fdd36dbb4243b661f48c5...5e6df21d6a1a440734b23d9f23e9b06254a57bb7)
 
+## ZG-DEV-019 · 同一作品退回文件校验
+
+2026-12-14 北京时间，ZG-03-F04，唯一负责人为集成负责人。接手主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820)、[fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) [a7776d4](https://github.com/niloningbest-alt/zhiguang-studio/commit/a7776d4d976ea86eb783d2418f6fd571f9445da1)，交接 ZG-DEV-018。分支领先主线 11 次提交，无开放合并请求。新目录按 Git 树核对 226 份文件，保留旧程序、原工作区未提交内容及所有历史记录。仅使用临时 SQLite、本机合成素材和模拟额度。
+
+1. [95e3d0b](https://github.com/niloningbest-alt/zhiguang-studio/commit/95e3d0b7ecff5b448767d57e8af3368c8da1c9fa) 在旧运行代码复现三个入口的误收。[df55e18](https://github.com/niloningbest-alt/zhiguang-studio/commit/df55e18121d16ef50fabb3f262a89e5f7d25ee83) 统一核验返工的实际文件和历史退回记录。[750dbcf](https://github.com/niloningbest-alt/zhiguang-studio/commit/750dbcf94b931a79770837a1c8d2f7b47c5b1a4e) 增加迟到结果、重启、合法复用和送审前文件被替换的回归。首次全套暴露一处旧测试回调重复交付原片，[6c9df6d](https://github.com/niloningbest-alt/zhiguang-studio/commit/6c9df6def8ec9c50662ee21d7915ebcb7b4b9d59) 按反馈生成真正收紧构图的镜头，保留原断言并增强摘要及账目检查。以最后这个候选为复验准据。
+2. 前端读服务端拒收原因。相同旧片不得再次送审。未派发时换新原片或补充演练素材。已提交的结果保留预留，核对原任务，禁止补发或自行退款。经确认的纯本机恢复仍按原处理记录执行。旧版已结算账目不回写。
+3. [验收及异常记录](../integration/G3-RETURNED.md) · [接口](../contracts/G3.md) · [交付单](receipts/D13/交付记录.md)。补充浏览器检查未通过。390 像素下已显示素材耗尽提示，但脚本统计了全工作台送审事件，实得 7、预期 2。待按本作品限定范围核对并补齐 390、1440 两档。未重试，不能据此判断本作品多送审。 修复分支已保存，未合并，D14 未开工。再次接手先核实最新分支、候选与在途任务。不要用旧包打开新库。需要回退时在新目录用 [a7776d4](https://github.com/niloningbest-alt/zhiguang-studio/commit/a7776d4d976ea86eb783d2418f6fd571f9445da1) 配套的升级前冷备隔离复查，保留当前数据库、媒体、任务与演练原件，不覆盖旧目录。
+
 ## ZG-DEV-018 · 二版返工回执与旧片拦截
 
 2026-12-14 北京时间。集成负责人单独负责 ZG-03-F03，范围为 G3 原单核对、直接依赖与验收。接手时主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820)，[fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 已到 [ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516)，领先主线 6 次提交。无开放合并请求。原修复工作区的 10 份修改文档及 16 份待归档资料均单独核对并保留，原地未改。新副本核对了 172 份受控文件。历史交接 ZG-DEV-017 的归档提交为 [60f2bdf](https://github.com/niloningbest-alt/zhiguang-studio/commit/60f2bdf8af62277f23b6693bf50e4e7414a6890f)。

@@ -1,0 +1,62 @@
+{
+  "sends": 3,
+  "blocked": {
+    "revision": 2,
+    "status": "unknown",
+    "simulated": 138,
+    "reserved": 94,
+    "paid": 0,
+    "reviews": 1,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V2-editing-0",
+        "status": "queued"
+      },
+      {
+        "id": "W-1002-01-001-V2-video-1",
+        "task": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "failed"
+      },
+      {
+        "id": "W-1002-01-001-V2-video-1-r12",
+        "task": "OFFLINE-W-1002-01-001-V2-video-1-r12",
+        "status": "unknown"
+      }
+    ],
+    "raw": []
+  },
+  "done": {
+    "revision": 2,
+    "status": "review",
+    "simulated": 232,
+    "reserved": 0,
+    "paid": 0,
+    "reviews": 2,
+    "jobs": [
+      {
+        "id": "W-1002-01-001-V2-editing-0",
+        "task": "OFFLINE-W-1002-01-001-V2-editing-0",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V2-editing-0"
+      },
+      {
+        "id": "W-1002-01-001-V2-video-1",
+        "task": "OFFLINE-W-1002-01-001-V2-video-1",
+        "status": "failed"
+      },
+      {
+        "id": "W-1002-01-001-V2-video-1-r12",
+        "task": "OFFLINE-W-1002-01-001-V2-video-1-r12",
+        "status": "settled",
+        "receipt": "RECEIPT-W-1002-01-001-V2-video-1-r12"
+      }
+    ],
+    "raw": [
+      [
+        1,
+        "faf9b5b0c77426ebdabc98af5cba3abb8b58609f509589856e307c83b2b2d551"
+      ]
+    ],
+    "cut": "d3b179690284ba658858ce667a9428aef09fa65c7c39451c457d14318ac34ae4"
+  }
+}

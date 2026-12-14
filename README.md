@@ -8,7 +8,9 @@
 
 ## 试用 G3 本机工作台
 
-**本分支的 [ZG-DEV-018 返工复核](integration/G3-RECOVERY.md) 已通过 Windows 本机模拟测试，尚未合入主线。** 运行代码 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)，完整复测候选 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747)。修复了旧成片被当作返工原片的问题，保留[重新核价与本机恢复](integration/G3-REWORK.md)。旧启动包不含本次修复。请在独立目录使用此提交的源码和合成素材，按[复测说明](integration/README.md)操作。
+**[ZG-DEV-019 返工校验](integration/G3-RETURNED.md) 已保存到原修复分支，未合并。补充浏览器检查的送审计数断言未通过，待按作品复核并补齐两档。** 运行代码 [df55e18](https://github.com/niloningbest-alt/zhiguang-studio/commit/df55e18121d16ef50fabb3f262a89e5f7d25ee83)，完整复测 [6c9df6d](https://github.com/niloningbest-alt/zhiguang-studio/commit/6c9df6def8ec9c50662ee21d7915ebcb7b4b9d59)。返工必须换掉问题段，已退回成片不能再次作为原片使用。合格段保留。演练素材用尽时先补充新片。以下旧启动包不含最新修复。
+
+**前次 [ZG-DEV-018 返工复核](integration/G3-RECOVERY.md) 已通过 Windows 本机模拟测试，尚未合入主线。** 运行代码 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)，完整复测候选 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747)。拦截了中断恢复时将旧成片当作返工原片的情况，保留[重新核价与本机恢复](integration/G3-REWORK.md)。旧启动包不含本次修复。请在独立目录使用此提交的源码和合成素材，按[复测说明](integration/README.md)操作。
 
 **D00–D13 已合入 main，第三轮本机文件联调通过。** [样片、截图与测试报告](integration/G3-REPORT.md) · [启动、复测和回退](integration/README.md) · [交接记录](project/HANDOFF.md)
 

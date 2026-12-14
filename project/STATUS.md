@@ -2,6 +2,14 @@
 
 [首页](../README.md) · [任务](tasks.tsv) · [验收](acceptance.tsv) · [交接](HANDOFF.md)
 
+## ZG-DEV-019 · G3 返工旧片校验 · 修复分支已保存，补测待完成
+
+2026-12-14 北京时间。ZG-03-F04 由集成负责人接手，范围为同一作品返工、费用、审片与直接依赖。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持不动。[fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 从 [a7776d4](https://github.com/niloningbest-alt/zhiguang-studio/commit/a7776d4d976ea86eb783d2418f6fd571f9445da1) 继续。先提交[三个复现用例](https://github.com/niloningbest-alt/zhiguang-studio/commit/95e3d0b7ecff5b448767d57e8af3368c8da1c9fa)，运行代码 [df55e18](https://github.com/niloningbest-alt/zhiguang-studio/commit/df55e18121d16ef50fabb3f262a89e5f7d25ee83)，最终同版复测候选 [6c9df6d](https://github.com/niloningbest-alt/zhiguang-studio/commit/6c9df6def8ec9c50662ee21d7915ebcb7b4b9d59)。后续提交仅含记录与脱敏证据。**未合并，D14 未开始。**
+
+- 手动上传、正常生成、失败重试、原单核对以及剪辑交付共用同一作品的退回记录。旧片不能绕过审核。双段只替换问题段，内置展示镜头用完会提示补充新片。
+- 三个复现用例修复后均无新增送审、结算或实扣。回执有疑问的原单保留 94 分模拟额度，待同号有效结果。退回后调价的 124 分审批与本机中断恢复继续通过。
+- [复现对照、完整测试和浏览器验证](../integration/G3-RETURNED.md) · [测试过程](../evidence/D13/returned/6c9df6d/runs.json) · [交付单](receipts/D13/交付记录.md)。仅用于 Windows 本机模拟验收。旧启动包未重建。补充浏览器检查未通过。390 像素下已显示素材耗尽提示，但脚本统计了全工作台送审事件，实得 7、预期 2。待按本作品限定范围核对并补齐 390、1440 两档。未重试，不能据此判断本作品多送审。 暂不合并，不启动第四轮。
+
 ## ZG-DEV-018 · G3 返工回执复核 · 修复分支已交付
 
 2026-12-14 北京时间 · ZG-03-F03 · 集成负责人。主线 [5e86225](https://github.com/niloningbest-alt/zhiguang-studio/commit/5e8622523cab403acacbca9df8917d032d350820) 保持不动。[fix/g3-recovery-review](https://github.com/niloningbest-alt/zhiguang-studio/tree/fix/g3-recovery-review) 从 [ece6e48](https://github.com/niloningbest-alt/zhiguang-studio/commit/ece6e484e075528c85d8ae33a7c308e835f75516) 接手，先补[回归断言](https://github.com/niloningbest-alt/zhiguang-studio/commit/a19ac4da3736e92d66eec4b096f3945cda614d2f)，程序候选 [3e99d19](https://github.com/niloningbest-alt/zhiguang-studio/commit/3e99d19d0bfb247178f42689cab329760cb52d39)。归档上次交接后，在 [14ea8fd](https://github.com/niloningbest-alt/zhiguang-studio/commit/14ea8fd055dc4d1adba9e6fb8224958a3dd6d747) 统一两处测试等待视频的方式，并在这个候选上重新运行全套及三组浏览器验证。后续只有交接与测试证据。**未合并，D14 未开始。**

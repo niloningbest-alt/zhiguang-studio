@@ -1,0 +1,14 @@
+{
+  "stage": "v-extra",
+  "status": "failed",
+  "detail": "补充浏览器检查未通过。390 像素下已显示素材耗尽提示，但脚本统计了全工作台送审事件，实得 7、预期 2。待按本作品限定范围核对并补齐 390、1440 两档。未重试，不能据此判断本作品多送审。",
+  "output": [
+    "V2 390-single-1-late-cut",
+    "V2 390-pair-2-exhaust",
+    "第 2 段缺少可用演练素材，已退回的旧片不能再用。请补充新素材 show3.mp4 或在创作台改用自选原片。 · 请核对提交内容与任务状态，修正后重新操作。",
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "7 !== 2",
+    "  actual: 7,",
+    "  expected: 2,"
+  ]
+}
