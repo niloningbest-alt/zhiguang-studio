@@ -220,9 +220,15 @@ test('D13 · A14 已审分镜经 D11 逆序登记，D12 对 A30 异常逐项拒�
 const latest=x=>x.batches.at(-1).scopes[0]
 async function suspended(t,editing=false,models){
   const trace=[],gate=Promise.withResolvers(),claimed=Promise.withResolvers()
-  const render=async({shot,file})=>{
+  const render=async({ctx,shot,file})=>{
     trace.push(shot.segment_no)
     if(!editing&&shot.segment_no===2){claimed.resolve();await gate.promise}
+    if(ctx.revision===2&&shot.segment_no===1){
+      // The repricing case asks for a tighter shot. Its first take was returned.
+      execFileSync(process.env.FFMPEG_PATH||'ffmpeg',['-nostdin','-v','error','-i',join(h.root,'silent.mp4'),
+        '-vf','crop=144:256,scale=180:320','-c:v','libx264','-preset','ultrafast','-f','mp4',file],{windowsHide:true})
+      return
+    }
     await copyFile(join(h.root,shot.segment_no===2?'product.mp4':'silent.mp4'),file)
   }
   const h=await setup(t,{render,editor:async args=>{
@@ -374,6 +380,16 @@ test('修复 2 · 调价拦截，撤销只退未领取项，重新确认剩余�
   const revised=await h.until(s=>s.works[0].status==='wait')
   assert.equal(revised.balance.simulated_minor,done.balance.simulated_minor+124)
   assert.deepEqual(trace,[2,1,1])
+  const [first,second]=latest(revised).local.runs
+  const segment=(r,n)=>r.raw.find(a=>a.segment_no===n)
+  assert.notEqual(segment(second,1).sha256,segment(first,1).sha256)
+  assert.equal(segment(second,2).asset_id,segment(first,2).asset_id)
+  assert.equal(segment(second,2).sha256,segment(first,2).sha256)
+  assert.equal(segment(second,2).reused_from_revision,1)
+  assert.ok(segment(second,2).reuse_approval)
+  assert.notEqual(second.cut.sha256,first.cut.sha256)
+  assert.equal(revised.balance.reserved_minor,0)
+  assert.equal(revised.balance.paid_minor,0)
 })
 
 test('修复 5 · PNG 同号连续及并发重放只存一个原件，过期与冲突不留垃圾',async t=>{
